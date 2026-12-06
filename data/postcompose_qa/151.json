@@ -1,0 +1,64 @@
+[
+  {
+    "ts": 1780296966,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.95,
+    "video_duration_s": 38.88,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows a person working on a laptop while discussing caching, but does not visually represent caching or its benefits",
+      "frame 2 displays code related to caching, which is relevant, but lacks context about speed and performance",
+      "frame 3 shows a motorcycle on a road, which is unrelated to the topic of caching or query performance",
+      "frame 4 is a generic call to action and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows a person working on a laptop while discussing caching, but does not visually represent caching or its benefits; frame 2 displays code related to caching, which is relevant, but lacks context about speed and performance; frame 3 shows a motorcycle on a road, which is unrelated to the topic of caching or query performance",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows a person working on a laptop while discussing caching, but does not visually represent caching or its benefits",
+            "frame 2 displays code related to caching, which is relevant, but lacks context about speed and performance",
+            "frame 3 shows a motorcycle on a road, which is unrelated to the topic of caching or query performance",
+            "frame 4 is a generic call to action and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1780305461,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.95,
+    "video_duration_s": 38.88,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 3 shows unrelated content (American flag and stadium) while narrator discusses caching requests",
+      "frame 4 is a generic call to action and does not relate to the topic of caching or query optimization"
+    ],
+    "vlm_cost_usd": 0.00178,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 3 shows unrelated content (American flag and stadium) while narrator discusses caching requests; frame 4 is a generic call to action and does not relate to the topic of caching or query optimization",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 3 shows unrelated content (American flag and stadium) while narrator discusses caching requests",
+            "frame 4 is a generic call to action and does not relate to the topic of caching or query optimization"
+          ]
+        }
+      }
+    ]
+  }
+]

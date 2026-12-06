@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780852108,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 29.54,
+    "video_duration_s": 31.46,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows hands typing on a laptop while narrator discusses chatbots being dead, but lacks visual context for 'не вручную обрабатываешь запросы'",
+      "frame 2 shows a headset and computer but does not visually represent 'нейросети' or their effectiveness",
+      "frame 3 shows two people discussing but does not connect to 'повышение удовлетворенности клиентов'",
+      "frame 4 is an unrelated end screen and does not match the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

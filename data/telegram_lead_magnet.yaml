@@ -1,0 +1,71 @@
+# Lead magnet content sent automatically when a user starts a DM with the
+# Telegram bot via the deep link `https://t.me/<botname>?start=<key>`.
+#
+# Each `key` (matched against the parameter after /start) maps to one or
+# more messages. The bot sends them in order.
+#
+# To get the bot's username:
+#   1) Open BotFather → your bot → "Bot Username"
+#   2) Set TELEGRAM_BOT_USERNAME=<that_username> in .env (without @)
+#
+# Without TELEGRAM_BOT_USERNAME, the deep link won't be inserted into video
+# descriptions; the existing channel link continues to work.
+
+# Default key — used when /start arrives without arguments OR with an
+# unknown argument. Always served.
+default:
+  - text: |
+      Привет! 👋
+
+      Спасибо что зашёл из шортса.
+
+      Здесь я выкладываю инструменты, промпты и AI-разборы которые
+      реально экономят часы каждую неделю. Подписывайся на канал и
+      получай сразу как только выходят:
+
+      👉 https://t.me/aidevshorts
+
+      Приятного! 🚀
+    parse_mode: HTML
+
+# Triggered when a new user joins our Telegram channel — but only delivered
+# if that user has previously /start'ed the bot (Telegram restricts cold DMs).
+welcome:
+  - text: |
+      🙌 Привет! Спасибо что подписался на канал.
+
+      Если хочешь забрать <b>5 промптов для AI-кодинга</b> — просто
+      отправь /promts. Они уже у меня готовы.
+
+      А чтобы получать DM как только выходит новый Short — оставайся
+      на связи. /stop в любой момент остановит уведомления.
+    parse_mode: HTML
+
+# Triggered by /start prompts — used in the YT description deep link.
+prompts:
+  - text: |
+      🎁 Промпт-пак для разработчика (бесплатно)
+
+      Вот 5 моих рабочих промптов для AI-ассистентов. Можно сразу
+      копировать в Cursor / Claude / ChatGPT:
+
+      <b>1. «Стажёр»</b> — заставляет AI сначала прочитать код, потом писать
+      <pre>Прежде чем писать код, прочитай эти файлы и покажи план изменений отдельным сообщением. Жди подтверждения.</pre>
+
+      <b>2. «Скептик»</b> — режет галлюцинации
+      <pre>Если ты не на 100% уверен в существовании метода/функции — скажи "Не знаю" вместо угадывания. Для каждой используемой API дай ссылку на доку.</pre>
+
+      <b>3. «Тестер»</b> — заставляет писать тесты до кода
+      <pre>Сначала напиши pytest для каждого требования. Покажи мне. Только после approval — реализацию.</pre>
+
+      <b>4. «Ревьюер»</b> — ищет дыры в собственном коде
+      <pre>Сделай self-review этого кода как сеньор-разработчик. Найди 3 проблемы безопасности, 3 проблемы перформанса, 3 архитектурных риска.</pre>
+
+      <b>5. «Документатор»</b> — пишет понятные README
+      <pre>Создай README для этого проекта в стиле "новый разработчик за 5 минут поймёт зачем это и как запустить". Без воды.</pre>
+
+      ─────
+
+      Подписывайся на канал чтобы не пропустить новые:
+      👉 https://t.me/aidevshorts
+    parse_mode: HTML

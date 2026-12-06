@@ -1,0 +1,53 @@
+# Configuration management
+pydantic-settings>=2.5.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+
+# Database
+sqlalchemy>=2.0.30
+alembic>=1.13.1
+
+# LLM APIs
+openai>=1.40.0
+anthropic>=0.34.0
+
+# Logging
+loguru>=0.7.2
+
+# YAML processing
+pyyaml>=6.0.2
+
+# Scheduling
+apscheduler>=3.10.4
+
+# Utilities
+python-dateutil>=2.9.0
+
+# TTS (Google Gemini AI Studio)
+google-genai>=2.0.0
+# TTS (ElevenLabs — expressive multi-voice, native RU via eleven_multilingual_v2)
+elevenlabs>=1.0.0
+# Fallback TTS (free, optional)
+edge-tts>=6.1.10
+
+# Video composition
+moviepy==1.0.3
+Pillow>=10.0.0
+numpy>=2.0
+imageio-ffmpeg>=0.4.9
+
+# Speech-to-text (karaoke subtitles)
+faster-whisper>=1.0.0
+
+# HTTP
+requests>=2.31.0
+
+# YouTube upload
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# Dashboard
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+jinja2>=3.1.3

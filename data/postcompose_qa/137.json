@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780041228,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.29,
+    "video_duration_s": 41.21,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person but does not relate to the concept of AI assistant or critical situations",
+      "frame 2 features unrelated stock footage of a desk and does not illustrate local data or algorithms",
+      "frame 3 shows pouring sand, which does not connect to the idea of surviving without connection",
+      "frame 4 is a call to action but lacks visual context related to the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

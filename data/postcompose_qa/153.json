@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780308442,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.95,
+    "video_duration_s": 33.88,
+    "karaoke_coverage": 0.993,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 mentions Netflix and caching, but frame 2 shows a generic person instead of relevant visuals about Netflix or caching",
+      "frame 3 discusses optimizing database queries, but the visual does not relate to Redis or database optimization",
+      "frame 4 is unrelated to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

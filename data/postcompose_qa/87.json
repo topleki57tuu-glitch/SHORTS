@@ -1,0 +1,68 @@
+[
+  {
+    "ts": 1781095631,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 39.56,
+    "video_duration_s": 39.58,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows hands typing on a laptop while narrator discusses old vs updated code, lacking direct visual representation of the topic",
+      "frame 2 shows the moon, which is unrelated to the discussion of code and syntax",
+      "frame 3 shows a video production setup, not relevant to the coding topic",
+      "frame 4 shows a hand gesture and a call to subscribe, which does not relate to the content about Python updates"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows hands typing on a laptop while narrator discusses old vs updated code, lacking direct visual representation of the topic; frame 2 shows the moon, which is unrelated to the discussion of code and syntax; frame 3 shows a video production setup, not relevant to the coding topic",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows hands typing on a laptop while narrator discusses old vs updated code, lacking direct visual representation of the topic",
+            "frame 2 shows the moon, which is unrelated to the discussion of code and syntax",
+            "frame 3 shows a video production setup, not relevant to the coding topic",
+            "frame 4 shows a hand gesture and a call to subscribe, which does not relate to the content about Python updates"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781096664,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.56,
+    "video_duration_s": 39.58,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person coding but does not illustrate the comparison between old code and updated Python 3.15",
+      "frame 2 features dancers and does not relate to the topic of coding or Python syntax",
+      "frame 3 shows people in an office setting but does not connect to the discussion of code performance or features",
+      "frame 4 depicts a person browsing records, which is unrelated to the theme of updating code or programming"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person coding but does not illustrate the comparison between old code and updated Python 3.15; frame 2 features dancers and does not relate to the topic of coding or Python syntax; frame 3 shows people in an office setting but does not connect to the discussion of code performance or features",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person coding but does not illustrate the comparison between old code and updated Python 3.15",
+            "frame 2 features dancers and does not relate to the topic of coding or Python syntax",
+            "frame 3 shows people in an office setting but does not connect to the discussion of code performance or features",
+            "frame 4 depicts a person browsing records, which is unrelated to the theme of updating code or programming"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779881216,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 46.38,
+    "video_duration_s": 48.29,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a phone with a blank screen while narrator discusses creativity loss, which is not visually represented",
+      "frame 2 shows abstract visuals of connections that do not directly relate to cross-domain links mentioned in the narration",
+      "frame 3 features a person and pouring substance, which does not align with the discussion on improving recommendation accuracy",
+      "frame 4 is unrelated to the content of the narration, focusing instead on a call to action"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

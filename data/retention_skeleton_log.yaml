@@ -1,0 +1,1992 @@
+videos:
+  '51':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '52':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '53':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '56':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '57':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '58':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '59':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '60':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '61':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '62':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '63':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '64':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '65':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '66':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '67':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '68':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '69':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '70':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '71':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '72':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '73':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '74':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '75':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '76':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '77':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '78':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '79':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '80':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '81':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '82':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '83':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '84':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '85':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '86':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '87':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '88':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '89':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '90':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '91':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '92':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '93':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '94':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '95':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '96':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '97':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '98':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '99':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '100':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '101':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '102':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '103':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '104':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '105':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '107':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '106':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '108':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '109':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '110':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '111':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '112':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '113':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '114':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '115':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '116':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '117':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '118':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '119':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '120':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '121':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '122':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '123':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '124':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '125':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '126':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '127':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '128':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '129':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '130':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '131':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 1
+      loop_ending: 1
+  '132':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '133':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '134':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '135':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '136':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '137':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '138':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '139':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '140':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '141':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '142':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '143':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '144':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '145':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '146':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '147':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '148':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '149':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '150':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '151':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '152':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '153':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '154':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '155':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '156':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '157':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '158':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '159':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '160':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '161':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '162':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '163':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '164':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '165':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '166':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '167':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '168':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '169':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '170':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '171':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '172':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '173':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '174':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '175':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '176':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '177':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '178':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '179':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '180':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '181':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '182':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '183':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '184':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '185':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '186':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '187':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '188':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '189':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '190':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '191':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '192':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '193':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '194':
+    total: 7
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '195':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '196':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '197':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '198':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '199':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '200':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '201':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '202':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '203':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '204':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '205':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '206':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '207':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '208':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '209':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '210':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '211':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '212':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '213':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '214':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '215':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '216':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '217':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '218':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '219':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '1':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '11':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '21':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '25':
+    total: 4
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '26':
+    total: 5
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 0
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '220':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '221':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '222':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '223':
+    total: 8
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 1
+      loop_ending: 1
+  '225':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '226':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 1
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 0
+      reveal_delay: 0
+      loop_ending: 1
+  '227':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '228':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1
+  '229':
+    total: 6
+    pillars:
+      hook: 1
+      pattern_interrupt: 1
+      open_loop: 0
+      fast_cuts: 1
+      micro_conflicts: 1
+      emotional_spike: 1
+      reveal_delay: 0
+      loop_ending: 1

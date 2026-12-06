@@ -1,0 +1,85 @@
+[
+  {
+    "ts": 1781193174,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.91,
+    "video_duration_s": 32.93,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows data on a screen while narrator discusses types of people regarding AI",
+      "frame 2 shows a meeting audience but does not relate to risk assessment or AI implementation",
+      "frame 3 displays charts that do not directly connect to the narrator's mention of auditing data and processes",
+      "frame 4 features a speaker but does not illustrate the importance of controlling technology or staying updated"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  },
+  {
+    "ts": 1781193753,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.91,
+    "video_duration_s": 32.93,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person using a laptop, but does not visually represent the fear or use of AI as mentioned in the narration",
+      "frame 2 features money and handcuffs, which does not relate to the discussion of AI risks or audits",
+      "frame 3 shows a person looking at a phone, but does not connect to the control of technologies or staying ahead of threats",
+      "frame 4 has a call to action but does not visually support the narrative about assessing risks or understanding threats from AI"
+    ],
+    "vlm_cost_usd": 0.00182,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person using a laptop, but does not visually represent the fear or use of AI as mentioned in the narration; frame 2 features money and handcuffs, which does not relate to the discussion of AI risks or audits; frame 3 shows a person looking at a phone, but does not connect to the control of technologies or staying ahead of threats",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person using a laptop, but does not visually represent the fear or use of AI as mentioned in the narration",
+            "frame 2 features money and handcuffs, which does not relate to the discussion of AI risks or audits",
+            "frame 3 shows a person looking at a phone, but does not connect to the control of technologies or staying ahead of threats",
+            "frame 4 has a call to action but does not visually support the narrative about assessing risks or understanding threats from AI"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781194318,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.91,
+    "video_duration_s": 32.93,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person but does not relate to the fear or use of AI mentioned in the narration",
+      "frame 2 depicts a meeting but does not illustrate the concept of risk assessment or data audit",
+      "frame 3 shows a child with a candle, which is unrelated to the discussion of technology and its control",
+      "frame 4 presents a graph but lacks context regarding technology updates or protection methods"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person but does not relate to the fear or use of AI mentioned in the narration; frame 2 depicts a meeting but does not illustrate the concept of risk assessment or data audit; frame 3 shows a child with a candle, which is unrelated to the discussion of technology and its control",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person but does not relate to the fear or use of AI mentioned in the narration",
+            "frame 2 depicts a meeting but does not illustrate the concept of risk assessment or data audit",
+            "frame 3 shows a child with a candle, which is unrelated to the discussion of technology and its control",
+            "frame 4 presents a graph but lacks context regarding technology updates or protection methods"
+          ]
+        }
+      }
+    ]
+  }
+]

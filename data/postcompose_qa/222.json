@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796467007,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 41.37,
+    "video_duration_s": 41.38,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.8,
+    "vlm_issues": [
+      "frame 1 shows a person analyzing a graph, but does not clearly relate to AI job loss",
+      "frame 2 features a presenter discussing negative consequences, but lacks specific mention of ethical norms",
+      "frame 3 discusses audits but does not visually represent teams monitoring AI decisions",
+      "frame 4 shows a graph but does not connect to the call to subscribe for more tips"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780686562,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.84,
+    "video_duration_s": 33.75,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person coding but does not visually represent the productivity increase mentioned in the narration",
+      "frame 2 features a presenter discussing research but lacks specific mention of tools like Copilot",
+      "frame 3 has a generic message that does not directly relate to the focus on improving code quality and reducing error correction time",
+      "frame 4 is unrelated to the content of the narration and serves as a call to action instead"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

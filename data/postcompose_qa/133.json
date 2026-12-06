@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1779968741,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 34.04,
+    "video_duration_s": 35.96,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a laptop with GitHub but lacks context about developer complaints",
+      "frame 2 shows masked individuals, which does not relate to GitHub issues or developer feedback",
+      "frame 3 shows unrelated content, not addressing the technical problems mentioned",
+      "frame 4 is a generic outro and does not connect to the narration about GitHub or developer productivity"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a laptop with GitHub but lacks context about developer complaints; frame 2 shows masked individuals, which does not relate to GitHub issues or developer feedback; frame 3 shows unrelated content, not addressing the technical problems mentioned",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a laptop with GitHub but lacks context about developer complaints",
+            "frame 2 shows masked individuals, which does not relate to GitHub issues or developer feedback",
+            "frame 3 shows unrelated content, not addressing the technical problems mentioned",
+            "frame 4 is a generic outro and does not connect to the narration about GitHub or developer productivity"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+- id: vote_two
+  min_dur_s: 0
+  text_en: Drop a 1 or 2 — which one resonates?
+  text_ru: Пиши «1» или «2» — какой вариант ближе?
+  tone: vote
+- id: challenge_try
+  min_dur_s: 0
+  text_en: Try it and tell me what you got 👇
+  text_ru: Попробуй сам и напиши, что получилось 👇
+  tone: challenge
+- id: question_use
+  min_dur_s: 15
+  text_en: Are you using this at work? Tell me below.
+  text_ru: А ты используешь это в работе? Расскажи в комментариях.
+  tone: question
+- id: agree_disagree
+  min_dur_s: 0
+  text_en: Agree or disagree? Drop your reasoning below.
+  text_ru: Согласен или нет? Аргументируй в комментах.
+  tone: vote
+- id: more_examples
+  min_dur_s: 22
+  text_en: What example should I cover next? Best one ships as Part 2.
+  text_ru: Какой ещё пример добавить? Самый огонь — в Part 2.
+  tone: challenge
+- id: rate_1_to_10
+  min_dur_s: 0
+  text_en: Rate 1-10 in the comments 👇
+  text_ru: Поставь оценку от 1 до 10 в комментах 👇
+  tone: vote

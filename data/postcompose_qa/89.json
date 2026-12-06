@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781097527,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 42.47,
+    "video_duration_s": 42.5,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person reading documents but does not visually represent the parsing of job vacancies",
+      "frame 2 shows a meeting but does not relate to the discussion of AI job requirements",
+      "frame 3 features a person in a mask, which does not connect to the theme of learning AI and machine learning",
+      "frame 4 shows a person with VR goggles, which does not align with the message about traditional skills and AI"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

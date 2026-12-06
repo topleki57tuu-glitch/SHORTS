@@ -1,0 +1,17 @@
+[
+  {
+    "ts": 1779894570,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 33.76,
+    "video_duration_s": 35.67,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.7,
+    "vlm_issues": [
+      "frame 1 shows a computer screen with no direct relation to Edgar Codd or SQL",
+      "frame 4 is unrelated to the content, promoting a social media account instead of discussing SQL"
+    ],
+    "vlm_cost_usd": 0.00177,
+    "anomalies": []
+  }
+]

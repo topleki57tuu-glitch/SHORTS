@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780244597,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.7,
+    "video_duration_s": 37.63,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person with a coffee cup while narrator discusses ignoring the query plan, which is not visually represented",
+      "frame 2 shows a person looking concerned but does not visually connect to the discussion about SQL query execution plans",
+      "frame 3 includes a code snippet but lacks a clear visual representation of optimizing SQL queries as mentioned in the narration",
+      "frame 4 is unrelated to the content of the narration and serves as a call to action instead of supporting the topic"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

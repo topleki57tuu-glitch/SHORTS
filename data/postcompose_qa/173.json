@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780566569,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.97,
+    "video_duration_s": 39.88,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a squirrel, which is unrelated to the topic of context managers in Python",
+      "frame 2 features a person speaking but does not visually represent the concept of context managers or memory management",
+      "frame 3 shows code but lacks a clear connection to the previous narration about simplifying code and improving readability"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

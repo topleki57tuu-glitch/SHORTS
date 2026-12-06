@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1781095132,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 53.71,
+    "video_duration_s": 53.75,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person working on a computer while discussing embeddings, which is relevant but lacks specific visual context about embeddings.",
+      "frame 2 features a dog, which is unrelated to the topic of embeddings or NLP.",
+      "frame 3 shows hands drawing on a tablet, which does not directly relate to the discussion of embeddings or their applications.",
+      "frame 4 shows a person on a phone, which does not visually connect to the topic of using embeddings in projects."
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person working on a computer while discussing embeddings, which is relevant but lacks specific visual context about embeddings.; frame 2 features a dog, which is unrelated to the topic of embeddings or NLP.; frame 3 shows hands drawing on a tablet, which does not directly relate to the discussion of embeddings or their applications.",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person working on a computer while discussing embeddings, which is relevant but lacks specific visual context about embeddings.",
+            "frame 2 features a dog, which is unrelated to the topic of embeddings or NLP.",
+            "frame 3 shows hands drawing on a tablet, which does not directly relate to the discussion of embeddings or their applications.",
+            "frame 4 shows a person on a phone, which does not visually connect to the topic of using embeddings in projects."
+          ]
+        }
+      }
+    ]
+  }
+]

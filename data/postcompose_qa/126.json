@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1779905259,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 33.94,
+    "video_duration_s": 35.88,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person pouring sand, which does not relate to SQL optimization",
+      "frame 2 shows a meeting scene that does not visually connect to SQL indexing",
+      "frame 3 includes code for creating an index but lacks visual context for the discussion on filtering and sorting"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

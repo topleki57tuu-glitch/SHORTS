@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780730124,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 27.3,
+    "video_duration_s": 29.21,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a general statement about skills but does not visually represent the concept of AI affecting skills",
+      "frame 2 shows a child with a robot, which does not directly relate to the loss of skills due to AI",
+      "frame 3 shows coding, which is relevant but lacks context about skill loss",
+      "frame 4 is unrelated to the narration content"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

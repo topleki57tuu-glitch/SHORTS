@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779948109,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.79,
+    "video_duration_s": 34.71,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.8,
+    "vlm_issues": [
+      "frame 1 shows a person working on a laptop while the narrator discusses using EXPLAIN, which is relevant but not specific to the command's output",
+      "frame 2 shows a command line with EXPLAIN but does not visually represent the concept of optimizing queries or performance improvement",
+      "frame 3 is generic footage of hands on a keyboard and does not relate to the specific SQL context",
+      "frame 4 is a call to action but does not connect to the previous content about SQL optimization"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

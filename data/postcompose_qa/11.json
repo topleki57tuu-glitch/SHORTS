@@ -1,0 +1,68 @@
+[
+  {
+    "ts": 1781091209,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 31.85,
+    "video_duration_s": 31.88,
+    "karaoke_coverage": 0.994,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows a martial arts scenario but does not visually represent the 'удар из-за угла'",
+      "frame 2 shows a punching bag, which is unrelated to the narration about injuries in combat sports",
+      "frame 3 features ice hockey players, which does not connect to the discussion of controlling force in martial arts",
+      "frame 4 shows a woman at a desk, which is not relevant to the topic of combat injuries or safety"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows a martial arts scenario but does not visually represent the 'удар из-за угла'; frame 2 shows a punching bag, which is unrelated to the narration about injuries in combat sports; frame 3 features ice hockey players, which does not connect to the discussion of controlling force in martial arts",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows a martial arts scenario but does not visually represent the 'удар из-за угла'",
+            "frame 2 shows a punching bag, which is unrelated to the narration about injuries in combat sports",
+            "frame 3 features ice hockey players, which does not connect to the discussion of controlling force in martial arts",
+            "frame 4 shows a woman at a desk, which is not relevant to the topic of combat injuries or safety"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781092656,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.85,
+    "video_duration_s": 31.88,
+    "karaoke_coverage": 0.994,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person in a kneeling position, not demonstrating a dangerous strike",
+      "frame 2 shows a boxer but does not illustrate the 'corner strike' concept",
+      "frame 3 features a woman on a video call, unrelated to the topic of controlling strength in combat",
+      "frame 4 is unrelated to martial arts and focuses on basketball, not addressing the narrator's message"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person in a kneeling position, not demonstrating a dangerous strike; frame 2 shows a boxer but does not illustrate the 'corner strike' concept; frame 3 features a woman on a video call, unrelated to the topic of controlling strength in combat",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person in a kneeling position, not demonstrating a dangerous strike",
+            "frame 2 shows a boxer but does not illustrate the 'corner strike' concept",
+            "frame 3 features a woman on a video call, unrelated to the topic of controlling strength in combat",
+            "frame 4 is unrelated to martial arts and focuses on basketball, not addressing the narrator's message"
+          ]
+        }
+      }
+    ]
+  }
+]

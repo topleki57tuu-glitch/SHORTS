@@ -1,0 +1,130 @@
+{
+  "learned": true,
+  "computed_at": "2026-12-06T12:22:15.519030+00:00",
+  "windows": [
+    "09:00-09:59",
+    "10:00-10:59",
+    "11:00-11:59",
+    "16:00-16:59",
+    "17:00-17:59",
+    "21:00-21:59"
+  ],
+  "top_hours": [
+    {
+      "hour": 17,
+      "n": 15,
+      "avg_views": 515.9,
+      "median_views": 390.0,
+      "total_views": 7738
+    },
+    {
+      "hour": 11,
+      "n": 6,
+      "avg_views": 466.0,
+      "median_views": 349.0,
+      "total_views": 2796
+    },
+    {
+      "hour": 10,
+      "n": 14,
+      "avg_views": 442.4,
+      "median_views": 381.5,
+      "total_views": 6193
+    },
+    {
+      "hour": 9,
+      "n": 26,
+      "avg_views": 373.5,
+      "median_views": 218.0,
+      "total_views": 9710
+    },
+    {
+      "hour": 16,
+      "n": 29,
+      "avg_views": 296.7,
+      "median_views": 209.0,
+      "total_views": 8604
+    },
+    {
+      "hour": 21,
+      "n": 28,
+      "avg_views": 281.9,
+      "median_views": 10.5,
+      "total_views": 7894
+    }
+  ],
+  "perf": {
+    "15": {
+      "n": 14,
+      "avg_views": 59.8,
+      "median_views": 6.0,
+      "total_views": 837
+    },
+    "16": {
+      "n": 29,
+      "avg_views": 296.7,
+      "median_views": 209.0,
+      "total_views": 8604
+    },
+    "21": {
+      "n": 28,
+      "avg_views": 281.9,
+      "median_views": 10.5,
+      "total_views": 7894
+    },
+    "22": {
+      "n": 1,
+      "avg_views": 22.0,
+      "median_views": 22.0,
+      "total_views": 22
+    },
+    "8": {
+      "n": 13,
+      "avg_views": 177.9,
+      "median_views": 11.0,
+      "total_views": 2313
+    },
+    "9": {
+      "n": 26,
+      "avg_views": 373.5,
+      "median_views": 218.0,
+      "total_views": 9710
+    },
+    "18": {
+      "n": 3,
+      "avg_views": 184.7,
+      "median_views": 9.0,
+      "total_views": 554
+    },
+    "19": {
+      "n": 1,
+      "avg_views": 11.0,
+      "median_views": 11.0,
+      "total_views": 11
+    },
+    "17": {
+      "n": 15,
+      "avg_views": 515.9,
+      "median_views": 390.0,
+      "total_views": 7738
+    },
+    "10": {
+      "n": 14,
+      "avg_views": 442.4,
+      "median_views": 381.5,
+      "total_views": 6193
+    },
+    "11": {
+      "n": 6,
+      "avg_views": 466.0,
+      "median_views": 349.0,
+      "total_views": 2796
+    },
+    "13": {
+      "n": 1,
+      "avg_views": 256.0,
+      "median_views": 256.0,
+      "total_views": 256
+    }
+  }
+}

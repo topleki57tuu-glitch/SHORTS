@@ -1,0 +1,54 @@
+items:
+- topic: 'Как GitHub стал стандартом, несмотря на жалобы разработчиков: плюсы и минусы.'
+  format_type: educational
+  _remix_of: 133
+  queued_at: 1780245112
+- topic: 'Как автономные агенты помощи при ЧС могут ошибаться: риски технологий в
+    спасении жизней.'
+  format_type: educational
+  _remix_of: 139
+  queued_at: 1780418387
+- topic: Как ИИ-спасатель помогает даже тогда, когда мы не готовы к ЧС без сети
+  format_type: educational
+  _remix_of: 106
+  queued_at: 1780480985
+- topic: 'Как неправильные индексы могут тормозить выполнение запросов: удивительные
+    факты.'
+  format_type: educational
+  _remix_of: 127
+  queued_at: 1780650625
+- topic: 'Финтюнинг или промпт-инжиниринг: когда медленный путь все же лучше?'
+  format_type: educational
+  _remix_of: 110
+  queued_at: 1780771737
+- topic: Почему полагаться на ИИ в поиске ошибок в коде может быть опасно?
+  format_type: educational
+  _remix_of: 180
+  queued_at: 1780908236
+- topic: 74% разработчиков игнорируют ИИ — но те, кто используют, работают в 2 раза
+    быстрее
+  format_type: educational
+  _remix_of: 181
+  queued_at: 1781100000
+- topic: ИИ находит баги лучше человека? Разбираем реальные кейсы 2026
+  format_type: comparison
+  _remix_of: 180
+  queued_at: 1781100100
+- topic: SQL-запрос, который тормозит 40% — и один трюк, который всё ускоряет
+  format_type: tutorial
+  _remix_of: 168
+  queued_at: 1781100200
+- topic: 'Как AI меняет подход к тестированию в PHP: от автоматизации до предсказаний
+    ошибок.'
+  format_type: educational
+  _remix_of: 145
+  queued_at: 1780995776
+- topic: 'Как кэширование запросов может ухудшить производительность: неожиданные
+    подводные камни.'
+  format_type: educational
+  _remix_of: 153
+  queued_at: 1781031720
+- topic: 'Как AI помогает защитить вашу личную информацию: неожиданные решения'
+  format_type: educational
+  _remix_of: 208
+  queued_at: 1781194393

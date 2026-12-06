@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Видео #{{ video_id }} · AI Shorts Factory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- WaveSurfer v7 — single 50KB ES module, renders TTS waveform in <canvas>. -->
+  <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+  <style>
+    /* Effects timeline */
+    .tl-row { position: relative; height: 22px; background: rgb(15 23 42 / .6); border-radius: 6px; overflow: hidden; }
+    .tl-seg { position: absolute; top: 0; bottom: 0; border-radius: 4px; font-size: 10px; color: #f1f5f9; padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: filter .15s; }
+    .tl-seg:hover { filter: brightness(1.4); }
+    .tl-axis { position: relative; height: 18px; font-size: 10px; color: #64748b; }
+    .tl-tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgb(51 65 85 / .5); padding-left: 3px; }
+    .tl-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #f43f5e; pointer-events: none; z-index: 10; box-shadow: 0 0 6px #f43f5e88; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 text-sm text-slate-400 hover:text-white">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Назад к дашборду
+      </a>
+      <div class="text-sm text-slate-500">Видео #{{ video_id }}</div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-8" id="root">
+
+    <!-- Audio + effects timeline (full width) -->
+    <section class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="timelineSection">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2 text-sm">
+          <i data-lucide="audio-waveform" class="w-4 h-4 text-fuchsia-300"></i>
+          <span class="font-medium">Аудио и эффекты</span>
+          <span id="tlMeta" class="text-xs text-slate-500"></span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="tlPlay" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 flex items-center gap-1 disabled:opacity-40" disabled>
+            <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Play</span>
+          </button>
+          <span id="tlTime" class="tabular-nums text-slate-400">00:00 / 00:00</span>
+        </div>
+      </div>
+
+      <!-- WaveSurfer canvas. Height tuned for compactness on a Shorts dashboard. -->
+      <div id="waveform" class="rounded-lg bg-slate-950/60 border border-slate-800 px-2 py-1 mb-1 min-h-[80px]"></div>
+      <div id="tlNoAudio" class="hidden text-xs text-slate-500 italic px-1 mb-2">Аудио недоступно — таймлайн строится только для сгенерированных видео.</div>
+
+      <!-- Time-axis (fills the space underneath the waveform). -->
+      <div id="tlAxis" class="tl-axis mt-1"></div>
+
+      <!-- Stack of effect rows. Built dynamically by render(). -->
+      <div id="tlRows" class="space-y-1.5 mt-2 relative"></div>
+
+      <!-- Optional retention curve overlay (shown when YT Analytics has samples). -->
+      <div id="tlRetention" class="hidden mt-3">
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-1">Удержание зрителей (YouTube Analytics)</div>
+        <canvas id="retentionCanvas" class="w-full bg-slate-950/60 rounded-md border border-slate-800" height="80"></canvas>
+        <div class="text-[10px] text-slate-600 mt-1">% зрителей, остающихся на каждом моменте видео. Красные провалы — где люди уходят.</div>
+      </div>
+
+      <!-- Legend. -->
+      <div class="flex flex-wrap gap-3 mt-3 text-[11px] text-slate-500">
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-fuchsia-500"></span> Сцена</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Бит сценария</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-500"></span> Субтитры</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Музыка / SFX</span>
+      </div>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-8">
+    <div class="space-y-4">
+      <div class="aspect-[9/16] bg-slate-900 rounded-xl overflow-hidden border border-slate-800" id="player"></div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-4" id="audioBox"></div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-4" id="thumbBox"></div>
+    </div>
+    <div class="space-y-4">
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="info"></div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="beatsBox"></div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="scriptBox">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-xs uppercase tracking-wider text-slate-500">Сценарий</div>
+          <div class="flex gap-2" id="scriptActions">
+            <button id="btnEditScript" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs flex items-center gap-1"><i data-lucide="pencil" class="w-3 h-3"></i>Изменить</button>
+            <button id="btnRerender" class="px-2 py-1 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-xs flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3 h-3"></i>Перерендер</button>
+          </div>
+        </div>
+        <pre id="script" class="whitespace-pre-wrap text-sm text-slate-200 leading-relaxed font-sans"></pre>
+        <div id="scriptEditor" class="hidden">
+          <textarea id="scriptText" class="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm font-sans text-slate-200" placeholder="Сценарий..."></textarea>
+          <div class="flex justify-end gap-2 mt-2">
+            <button id="btnCancelEdit" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-xs">Отмена</button>
+            <button id="btnSaveScript" class="px-3 py-1.5 rounded-md bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-xs">Сохранить</button>
+          </div>
+          <div id="scriptMsg" class="mt-2 text-xs"></div>
+        </div>
+        <div id="rerenderModal" class="hidden mt-3 p-3 rounded-lg bg-slate-950/80 border border-slate-700">
+          <div class="text-xs text-slate-400 mb-2">Что перегенерировать?</div>
+          <label class="flex items-center gap-2 text-sm mb-1"><input type="checkbox" id="rrScript"> Сценарий (LLM, дорого)</label>
+          <label class="flex items-center gap-2 text-sm mb-1"><input type="checkbox" id="rrAudio" checked> Аудио (TTS)</label>
+          <label class="flex items-center gap-2 text-sm mb-2"><input type="checkbox" id="rrVideo" checked> Видео (compose)</label>
+          <div class="flex justify-end gap-2">
+            <button id="btnCancelRerender" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-xs">Отмена</button>
+            <button id="btnConfirmRerender" class="px-3 py-1.5 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-xs">Запустить</button>
+          </div>
+          <div id="rerenderMsg" class="mt-2 text-xs"></div>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="stats"></div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="publishBox"></div>
+    </div>
+    </div>
+  </main>
+
+  <script>
+    const VIDEO_ID = {{ video_id }};
+    const fmtNum = (n) => (n||0).toLocaleString('ru-RU');
+    const fmtDate = (s) => s ? new Date(s).toLocaleString('ru-RU') : '—';
+
+    async function load() {
+      const v = await fetch('/api/videos/' + VIDEO_ID).then(r => r.json());
+      document.getElementById('player').innerHTML = v.video_url
+        ? `<video src="${v.video_url}" controls class="w-full h-full object-contain"></video>`
+        : `<div class="grid place-items-center w-full h-full text-slate-500 text-sm">Видео ещё не сгенерировано</div>`;
+
+      document.getElementById('audioBox').innerHTML = v.audio_url
+        ? `<div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Аудио</div><audio src="${v.audio_url}" controls class="w-full"></audio>`
+        : `<div class="text-sm text-slate-500">Аудио недоступно</div>`;
+
+      document.getElementById('info').innerHTML = `
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Информация</div>
+        <div class="space-y-1 text-sm">
+          <div><span class="text-slate-500">Тема:</span> ${(v.topic||'').replace(/</g,'&lt;')}</div>
+          <div><span class="text-slate-500">Формат:</span> ${v.format_type}</div>
+          <div><span class="text-slate-500">Статус:</span> ${v.status}</div>
+          <div><span class="text-slate-500">Создано:</span> ${fmtDate(v.created_at)}</div>
+          <div><span class="text-slate-500">Опубликовано:</span> ${fmtDate(v.published_at)}</div>
+          ${v.youtube_url ? `<div><a target="_blank" class="text-emerald-300 hover:underline" href="${v.youtube_url}">Открыть на YouTube →</a></div>` : ''}
+        </div>
+      `;
+
+      document.getElementById('script').textContent = v.script || '— нет —';
+
+      // Thumbnail preview
+      document.getElementById('thumbBox').innerHTML = v.thumb_url
+        ? `<div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Превью (обложка)</div><img src="${v.thumb_url}" class="w-full rounded-lg border border-slate-800">`
+        : `<div class="text-sm text-slate-500">Превью не сгенерировано</div>`;
+
+      // Narrative beats
+      const BEAT_LABELS = ['🎣 Хук', '🎯 Контекст', '💡 Бит 1', '🔄 Твист', '⚡ Бит 2', '🔗 Лупа'];
+      const beats = v.beats || [];
+      document.getElementById('beatsBox').innerHTML = `
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-3">Структура (${beats.length} битов)</div>
+        ${beats.length ? `<ol class="space-y-3 text-sm">
+          ${beats.map((b, i) => `
+            <li class="flex gap-3">
+              <span class="shrink-0 w-24 text-xs text-slate-500 pt-0.5">${BEAT_LABELS[i] || 'Бит ' + (i + 1)}</span>
+              <span class="flex-1 text-slate-200 leading-relaxed">${b.replace(/</g, '&lt;')}</span>
+            </li>
+          `).join('')}
+        </ol>` : '<div class="text-sm text-slate-500">Скрипт пока не структурирован</div>'}
+      `;
+
+      // Stats (YouTube Data API)
+      const s = v.stats || {};
+      const a = v.analytics || {};
+      const retPct = a.avg_view_percentage || 0;
+      const retDur = a.avg_view_duration || 0;
+      const retColor = retPct >= 70 ? 'text-emerald-300' : retPct >= 50 ? 'text-amber-300' : retPct > 0 ? 'text-rose-300' : 'text-slate-400';
+      document.getElementById('stats').innerHTML = `
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Метрики YouTube</div>
+        <div class="grid grid-cols-3 gap-3 text-center mb-4">
+          <div class="p-3 rounded-lg bg-slate-800/60"><div class="text-2xl font-semibold">${fmtNum(s.viewCount)}</div><div class="text-xs text-slate-500">просмотры</div></div>
+          <div class="p-3 rounded-lg bg-slate-800/60"><div class="text-2xl font-semibold">${fmtNum(s.likeCount)}</div><div class="text-xs text-slate-500">лайки</div></div>
+          <div class="p-3 rounded-lg bg-slate-800/60"><div class="text-2xl font-semibold">${fmtNum(s.commentCount)}</div><div class="text-xs text-slate-500">комментарии</div></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center pt-3 border-t border-slate-800">
+          <div class="p-3 rounded-lg bg-slate-800/30"><div class="text-xl font-semibold ${retColor}">${retPct ? retPct.toFixed(1) + '%' : '—'}</div><div class="text-xs text-slate-500">удержание</div></div>
+          <div class="p-3 rounded-lg bg-slate-800/30"><div class="text-xl font-semibold">${retDur ? retDur.toFixed(1) + 'с' : '—'}</div><div class="text-xs text-slate-500">ср. время</div></div>
+          <div class="p-3 rounded-lg bg-slate-800/30"><div class="text-xl font-semibold">${fmtNum(a.subscribers_gained)}</div><div class="text-xs text-slate-500">+подписок</div></div>
+        </div>
+      `;
+
+      // Publish config (shows final title + all A/B variants if present)
+      const pub = v.publish || {};
+      document.getElementById('publishBox').innerHTML = `
+        <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Публикация</div>
+        ${pub.title ? `
+          <div class="text-sm mb-2"><span class="text-slate-500">Итоговый тайтл:</span><br><span class="text-emerald-300">${(pub.title||'').replace(/</g,'&lt;')}</span></div>
+        ` : '<div class="text-sm text-slate-500">Ещё не опубликовано</div>'}
+        ${(pub.tags && pub.tags.length) ? `
+          <div class="text-xs text-slate-500 mt-3 mb-1">Теги</div>
+          <div class="flex flex-wrap gap-1">${pub.tags.slice(0, 20).map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-xs text-slate-300">#${t}</span>`).join('')}</div>
+        ` : ''}
+      `;
+
+      lucide.createIcons();
+    }
+
+    // ------------ Audio + effects timeline ------------
+    //
+    // Single-source-of-truth: `/api/videos/<id>/timeline` returns the
+    // duration, scene cuts, beats, captions, music/SFX summary, and an
+    // optional retention curve. We:
+    //   1) Init WaveSurfer with the audio URL — gives us a real
+    //      waveform and a precise playhead.
+    //   2) Render four overlay rows (scenes/beats/captions/music) on
+    //      top of a shared time axis. Each segment is clickable —
+    //      clicking it seeks WaveSurfer + the main video player.
+    //   3) Draw the retention curve as a tiny canvas chart below.
+    //
+    // Failure mode: if any of those artifacts is missing (audio not
+    // ready, beats not aligned), the corresponding row is just empty —
+    // no banner, no error, no broken UI.
+
+    const fmtTime = (t) => {
+      if (!isFinite(t)) return '00:00';
+      const m = Math.floor(t / 60), s = Math.floor(t % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    };
+
+    let WS = null;      // WaveSurfer instance
+    let TL = null;      // last fetched timeline payload
+
+    function buildAxis(duration) {
+      // 6-7 ticks across the width, snapped to integer seconds when
+      // possible. For a ~30s Short that gives ticks every ~5s.
+      const axis = document.getElementById('tlAxis');
+      if (!duration || duration <= 0) { axis.innerHTML = ''; return; }
+      const target = 6;
+      const step = Math.max(1, Math.round(duration / target));
+      let html = '';
+      for (let t = 0; t <= duration + 0.01; t += step) {
+        const pct = (t / duration) * 100;
+        if (pct > 100) break;
+        html += `<span class="tl-tick" style="left:${pct}%">${fmtTime(t)}</span>`;
+      }
+      axis.innerHTML = html;
+    }
+
+    function renderRow(label, segments, color, duration) {
+      // `segments` is [{start, end, text|label}, ...]. We render each
+      // as an absolutely-positioned div within a single 22-px row.
+      const segHtml = (segments || []).map(seg => {
+        const left = (Math.max(0, seg.start) / duration) * 100;
+        const width = Math.max(0.4, ((seg.end - seg.start) / duration) * 100);
+        const txt = (seg.text || seg.label || '').replace(/</g, '&lt;');
+        const tip = `${fmtTime(seg.start)}–${fmtTime(seg.end)} — ${txt}`;
+        return `<div class="tl-seg" style="left:${left}%;width:${width}%;background:${color}" title="${tip.replace(/"/g,'&quot;')}" data-t="${seg.start}">${txt}</div>`;
+      }).join('');
+      return `
+        <div class="flex items-center gap-2">
+          <span class="shrink-0 w-20 text-[10px] uppercase tracking-wider text-slate-500">${label}</span>
+          <div class="tl-row flex-1">${segHtml}</div>
+        </div>`;
+    }
+
+    function renderTimelineRows(tl) {
+      const duration = tl.duration_s || 0;
+      const rows = document.getElementById('tlRows');
+      if (!duration) {
+        rows.innerHTML = '<div class="text-xs text-slate-500 italic">Таймлайн строится после генерации аудио.</div>';
+        return;
+      }
+      // 4 layers, ordered by visual priority (cuts on top → captions below)
+      let html = '';
+      html += renderRow('Сцены', (tl.scenes || []).map(s => ({ start: s.start, end: s.end, label: '#' + (s.index + 1) })), 'rgb(217 70 239 / .6)', duration);
+      html += renderRow('Биты', (tl.beats || []).map(b => ({ start: b.start, end: b.end, text: b.label })), 'rgb(245 158 11 / .55)', duration);
+      html += renderRow('Субтитры', (tl.captions || []).map(c => ({ start: c.start, end: c.end, text: c.text })), 'rgb(14 165 233 / .55)', duration);
+      const music = tl.music && tl.music.track
+        ? [{ start: 0, end: duration, text: '🎵 ' + tl.music.track }]
+        : [];
+      const sfxSummary = tl.sfx
+        ? `SFX: ${tl.sfx.numeric + tl.sfx.cut + tl.sfx.overlay} (cut=${tl.sfx.cut}, num=${tl.sfx.numeric}, overlay=${tl.sfx.overlay})`
+        : '';
+      // Add a single "music + sfx summary" row.
+      const mrow = [...music, ...(sfxSummary ? [{ start: 0, end: duration, text: sfxSummary }] : [])];
+      // If both music and sfx-summary present, show on two stacked rows
+      // (each as a full-width band). Otherwise one row.
+      if (music.length || sfxSummary) {
+        html += renderRow('Аудио', music, 'rgb(16 185 129 / .55)', duration);
+        if (sfxSummary) {
+          html += renderRow('SFX', [{ start: 0, end: duration, text: sfxSummary }], 'rgb(16 185 129 / .35)', duration);
+        }
+      }
+      // Playhead overlay — a thin vertical line on top of all rows. We
+      // position it absolutely against the rows container.
+      html += '<div id="tlPlayhead" class="tl-playhead" style="left:0%;display:none"></div>';
+      rows.innerHTML = html;
+
+      // Click any segment → seek both WaveSurfer and the main <video>.
+      rows.querySelectorAll('.tl-seg').forEach(el => {
+        el.addEventListener('click', () => {
+          const t = parseFloat(el.dataset.t || '0');
+          seekTo(t);
+        });
+      });
+    }
+
+    function seekTo(t) {
+      const duration = (TL && TL.duration_s) || 0;
+      if (!duration) return;
+      const pct = Math.max(0, Math.min(1, t / duration));
+      if (WS) {
+        try { WS.seekTo(pct); } catch (e) {}
+      }
+      const videoEl = document.querySelector('#player video');
+      if (videoEl && isFinite(videoEl.duration)) {
+        // The main video and the audio share the same timeline by
+        // construction — same TTS audio drives both. Sync them.
+        videoEl.currentTime = t;
+      }
+    }
+
+    function updatePlayhead(t, duration) {
+      const ph = document.getElementById('tlPlayhead');
+      if (!ph || !duration) return;
+      const pct = Math.max(0, Math.min(100, (t / duration) * 100));
+      ph.style.display = '';
+      ph.style.left = pct + '%';
+      document.getElementById('tlTime').textContent = `${fmtTime(t)} / ${fmtTime(duration)}`;
+    }
+
+    function renderRetention(curve) {
+      const wrap = document.getElementById('tlRetention');
+      const canvas = document.getElementById('retentionCanvas');
+      if (!curve || !curve.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      // Render at the canvas' offsetWidth for a crisp line.
+      const cssW = canvas.clientWidth || canvas.offsetWidth || 600;
+      const cssH = canvas.height || 80;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+      canvas.style.width = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Y axis: watch_ratio is "% of viewers still watching this
+      // moment" relative to the most-watched moment. We normalise
+      // against a 0..1.5 band to leave headroom for spikes above 1.
+      const padT = 4, padB = 12, padL = 6, padR = 6;
+      const innerW = cssW - padL - padR;
+      const innerH = cssH - padT - padB;
+      const yMax = Math.max(1.05, ...curve.map(p => p.watch_ratio));
+      // Gridline at 1.0 (baseline = average viewer at this moment).
+      const yBase = padT + innerH - (innerH * (1.0 / yMax));
+      ctx.strokeStyle = 'rgba(148,163,184,.18)';
+      ctx.beginPath(); ctx.moveTo(padL, yBase); ctx.lineTo(padL + innerW, yBase); ctx.stroke();
+
+      // Line + colored fill — green where ratio > 1, red where < ~0.6.
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      curve.forEach((p, i) => {
+        const x = padL + (p.t_pct / 100) * innerW;
+        const y = padT + innerH - (innerH * (p.watch_ratio / yMax));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#67e8f9';
+      ctx.stroke();
+
+      // Mark low-retention zones — provals below 0.55 watch_ratio.
+      ctx.fillStyle = 'rgba(244,63,94,.18)';
+      let inZone = false, zoneStart = 0;
+      curve.forEach((p, i) => {
+        const low = p.watch_ratio < 0.55;
+        if (low && !inZone) { inZone = true; zoneStart = p.t_pct; }
+        if ((!low || i === curve.length - 1) && inZone) {
+          const endPct = low ? p.t_pct : (curve[i - 1] || p).t_pct;
+          const x0 = padL + (zoneStart / 100) * innerW;
+          const x1 = padL + (endPct / 100) * innerW;
+          ctx.fillRect(x0, padT, Math.max(2, x1 - x0), innerH);
+          inZone = false;
+        }
+      });
+
+      // X-axis tick labels at 0/25/50/75/100 %.
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px ui-sans-serif, system-ui';
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const x = padL + (pct / 100) * innerW;
+        ctx.fillText(pct + '%', x - 8, cssH - 1);
+      });
+    }
+
+    async function loadTimeline() {
+      let tl;
+      try {
+        tl = await fetch('/api/videos/' + VIDEO_ID + '/timeline').then(r => r.json());
+      } catch (e) {
+        document.getElementById('tlRows').innerHTML =
+          `<div class="text-xs text-rose-400">Не удалось загрузить таймлайн: ${e}</div>`;
+        return;
+      }
+      TL = tl;
+      const duration = tl.duration_s || 0;
+      document.getElementById('tlMeta').textContent = duration
+        ? `· ${duration.toFixed(1)}с · ${(tl.scenes||[]).length} сцен · ${(tl.beats||[]).length} битов`
+        : '';
+
+      // WaveSurfer init / re-init.
+      if (WS) { try { WS.destroy(); } catch (e) {} WS = null; }
+      const noAudio = document.getElementById('tlNoAudio');
+      const playBtn = document.getElementById('tlPlay');
+      if (tl.audio_url && window.WaveSurfer) {
+        noAudio.classList.add('hidden');
+        WS = WaveSurfer.create({
+          container: '#waveform',
+          waveColor: '#475569',
+          progressColor: '#a855f7',
+          cursorColor: '#f43f5e',
+          height: 70,
+          barWidth: 2,
+          barGap: 1,
+          barRadius: 1,
+          normalize: true,
+          interact: true,
+        });
+        WS.load(tl.audio_url);
+        WS.on('ready', () => {
+          playBtn.disabled = false;
+          updatePlayhead(0, WS.getDuration() || duration);
+        });
+        WS.on('audioprocess', (t) => updatePlayhead(t, WS.getDuration() || duration));
+        WS.on('seeking', (t) => updatePlayhead(t, WS.getDuration() || duration));
+        WS.on('play', () => { playBtn.querySelector('span').textContent = 'Pause'; });
+        WS.on('pause', () => { playBtn.querySelector('span').textContent = 'Play'; });
+        WS.on('finish', () => { playBtn.querySelector('span').textContent = 'Play'; });
+      } else {
+        noAudio.classList.remove('hidden');
+      }
+      playBtn.onclick = () => {
+        if (!WS) return;
+        WS.playPause();
+      };
+
+      buildAxis(duration);
+      renderTimelineRows(tl);
+      renderRetention(tl.retention_curve);
+      lucide.createIcons();
+    }
+
+    load();
+    loadTimeline();
+    setInterval(load, 30000);
+    // Timeline data refreshes less often — the artifacts are stable
+    // once the render finishes; retention curve only changes every
+    // few hours on YT's side.
+    setInterval(loadTimeline, 5 * 60 * 1000);
+    lucide.createIcons();
+
+    // ────── Phase C: edit script + re-render ──────
+    function $id(x) { return document.getElementById(x); }
+
+    $id('btnEditScript').addEventListener('click', () => {
+      $id('scriptText').value = $id('script').textContent === '— нет —' ? '' : $id('script').textContent;
+      $id('script').classList.add('hidden');
+      $id('scriptActions').classList.add('hidden');
+      $id('scriptEditor').classList.remove('hidden');
+      $id('scriptMsg').textContent = '';
+    });
+
+    $id('btnCancelEdit').addEventListener('click', () => {
+      $id('script').classList.remove('hidden');
+      $id('scriptActions').classList.remove('hidden');
+      $id('scriptEditor').classList.add('hidden');
+    });
+
+    $id('btnSaveScript').addEventListener('click', async () => {
+      const text = $id('scriptText').value;
+      const msg = $id('scriptMsg');
+      msg.className = 'mt-2 text-xs text-slate-400'; msg.textContent = 'Сохраняю…';
+      try {
+        const r = await fetch(`/api/videos/${VIDEO_ID}/script`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ script: text }),
+        });
+        if (!r.ok) {
+          const e = await r.json().catch(() => ({}));
+          msg.className = 'mt-2 text-xs text-rose-300';
+          msg.textContent = `Ошибка: ${e.detail || r.statusText}`;
+          return;
+        }
+        msg.className = 'mt-2 text-xs text-emerald-300';
+        msg.textContent = 'Сохранено. Кликни "Перерендер" чтобы пересобрать видео.';
+        $id('script').textContent = text;
+        setTimeout(() => $id('btnCancelEdit').click(), 1200);
+      } catch (e) {
+        msg.className = 'mt-2 text-xs text-rose-300';
+        msg.textContent = `Сетевая ошибка: ${e.message}`;
+      }
+    });
+
+    $id('btnRerender').addEventListener('click', () => {
+      $id('rerenderModal').classList.remove('hidden');
+      $id('rerenderMsg').textContent = '';
+    });
+
+    $id('btnCancelRerender').addEventListener('click', () => {
+      $id('rerenderModal').classList.add('hidden');
+    });
+
+    $id('btnConfirmRerender').addEventListener('click', async () => {
+      const body = {
+        fresh_script: $id('rrScript').checked,
+        fresh_audio: $id('rrAudio').checked,
+        fresh_video: $id('rrVideo').checked,
+      };
+      const msg = $id('rerenderMsg');
+      if (!body.fresh_script && !body.fresh_audio && !body.fresh_video) {
+        msg.className = 'mt-2 text-xs text-rose-300';
+        msg.textContent = 'Отметь хотя бы один пункт.';
+        return;
+      }
+      msg.className = 'mt-2 text-xs text-slate-400';
+      msg.textContent = 'Ставлю в очередь…';
+      try {
+        const r = await fetch(`/api/videos/${VIDEO_ID}/rerender`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          msg.className = 'mt-2 text-xs text-rose-300';
+          msg.textContent = `Ошибка: ${j.detail || r.statusText}`;
+          return;
+        }
+        msg.className = 'mt-2 text-xs text-emerald-300';
+        msg.textContent = `Поставлено в очередь (task #${j.task_id}, очищено: ${(j.cleared || []).join(', ')}).`;
+        setTimeout(() => { $id('btnCancelRerender').click(); load(); }, 1500);
+      } catch (e) {
+        msg.className = 'mt-2 text-xs text-rose-300';
+        msg.textContent = `Сетевая ошибка: ${e.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

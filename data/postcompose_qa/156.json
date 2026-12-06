@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780320573,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 40.08,
+    "video_duration_s": 42.0,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person with a camera, not directly related to autonomous agents saving lives",
+      "frame 2 features a person in an office setting, which does not illustrate the concept of autonomous agents or drones",
+      "frame 3 shows a futuristic robot but does not depict autonomous drones or their use in rescue operations",
+      "frame 4 is a call to action and does not relate to the narration about autonomous agents"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person with a camera, not directly related to autonomous agents saving lives; frame 2 features a person in an office setting, which does not illustrate the concept of autonomous agents or drones; frame 3 shows a futuristic robot but does not depict autonomous drones or their use in rescue operations",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person with a camera, not directly related to autonomous agents saving lives",
+            "frame 2 features a person in an office setting, which does not illustrate the concept of autonomous agents or drones",
+            "frame 3 shows a futuristic robot but does not depict autonomous drones or their use in rescue operations",
+            "frame 4 is a call to action and does not relate to the narration about autonomous agents"
+          ]
+        }
+      }
+    ]
+  }
+]

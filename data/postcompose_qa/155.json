@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780313525,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.34,
+    "video_duration_s": 39.25,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a group of people discussing, but does not visually represent the concept of Docker slowing down development",
+      "frame 2 shows shipping containers, which is unrelated to Docker and its impact on development",
+      "frame 3 has a focus on the word 'DOCKER' but lacks context about how Docker changes development",
+      "frame 4 is an unrelated call to action and does not connect to the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a group of people discussing, but does not visually represent the concept of Docker slowing down development; frame 2 shows shipping containers, which is unrelated to Docker and its impact on development; frame 3 has a focus on the word 'DOCKER' but lacks context about how Docker changes development",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a group of people discussing, but does not visually represent the concept of Docker slowing down development",
+            "frame 2 shows shipping containers, which is unrelated to Docker and its impact on development",
+            "frame 3 has a focus on the word 'DOCKER' but lacks context about how Docker changes development",
+            "frame 4 is an unrelated call to action and does not connect to the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

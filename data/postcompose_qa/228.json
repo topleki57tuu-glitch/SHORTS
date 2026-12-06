@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796557757,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.12,
+    "video_duration_s": 39.25,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a computer interface while narrator talks about time savings, which is not directly related",
+      "frame 2 shows a control knob but does not visually represent AI managing home settings like lighting or temperature",
+      "frame 3 shows two people reading, which does not connect to the narrator's mention of stress reduction or AI technology",
+      "frame 4 is a call to action but does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

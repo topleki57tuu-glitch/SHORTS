@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780312160,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.97,
+    "video_duration_s": 34.88,
+    "karaoke_coverage": 0.994,
+    "vlm_score": 0.7,
+    "vlm_issues": [
+      "frame 1 introduces the topic but lacks specific visuals related to indexing or caching",
+      "frame 2 shows abstract visuals that do not relate to query performance or application speed",
+      "frame 3 includes the EXPLAIN tool but does not visually connect to the previous discussion on optimization techniques"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

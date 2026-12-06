@@ -1,0 +1,1965 @@
+duels:
+- ts: 1778692249
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: everyone_wrong
+    hook: everyone_wrong hook test.
+    score: 8.5
+  - formula_id: promise_payoff
+    hook: promise_payoff hook test.
+    score: 8.5
+- ts: 1778695554
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: forbidden_trick hook test.
+    score: 8.5
+  - formula_id: prediction
+    hook: prediction hook test.
+    score: 8.5
+- ts: 1778732033
+  video_id: 45
+  winner_idx: 1
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что создать CRM на Python можно абсолютно бесплатно!
+    score: 6.0
+  - formula_id: prediction
+    hook: Через 2 года платные CRM исчезнут, потому что Python все изменит.
+    score: 8.0
+- ts: 1778739100
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: wait_what
+    hook: wait_what hook test.
+    score: 8.5
+  - formula_id: time_bomb
+    hook: time_bomb hook test.
+    score: 8.5
+- ts: 1778739152
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: everyone_wrong
+    hook: everyone_wrong hook test.
+    score: 8.5
+  - formula_id: math_check
+    hook: math_check hook test.
+    score: 8.5
+- ts: 1778741550
+  video_id: 46
+  winner_idx: 1
+  candidates:
+  - formula_id: shock_stat
+    hook: 78% стартаперов терпят неудачу, но один всё же взлетел.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я потратил год на провал, пока не понял секрет успеха Kling.
+    score: 8.0
+- ts: 1778750993
+  video_id: 47
+  winner_idx: 1
+  candidates:
+  - formula_id: named_entity
+    hook: В 2023 году Microsoft планирует купить новые ИИ-стартапы для независимости.
+    score: 6.0
+  - formula_id: secret_cost
+    hook: Каждый запрос к OpenAI стоит вам 5 минут креативности.
+    score: 7.0
+- ts: 1778760444
+  video_id: 48
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: как нагрузить браузер без JavaScript?'
+    score: 8.0
+  - formula_id: shock_stat
+    hook: 68% веб-разработчиков не знают, как нагрузить браузер без JavaScript.
+    score: 8.0
+- ts: 1778769796
+  video_id: 49
+  winner_idx: 1
+  candidates:
+  - formula_id: forbidden_trick
+    hook: Эксперты по безопасности скрывают этот приём защиты от атак ИИ.
+    score: 6.67
+  - formula_id: math_check
+    hook: Если твой AI не защищен, ты теряешь до 50% данных в год.
+    score: 7.0
+- ts: 1778778664
+  video_id: 50
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: Традиционные команды git — не то, что действительно нужно каждому разработчику.
+    score: 5.67
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что 3 команды git знают лишь 1% разработчиков.
+    score: 8.0
+- ts: 1778830805
+  video_id: 51
+  winner_idx: 1
+  candidates:
+  - formula_id: secret_cost
+    hook: Использование Java без Python отнимает у вас 30% продуктивности.
+    score: 7.0
+  - formula_id: prediction
+    hook: Через 5 лет Java-разработчики перейдут на Python, потому что он проще.
+    score: 8.0
+- ts: 1778831051
+  video_id: 52
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: тестирование с ИИ или традиционные методы? Ответ вас удивит!'
+    score: 6.67
+  - formula_id: forbidden_trick
+    hook: HR-эксперты скрывают, как ИИ тестирует сотрудников на самом деле.
+    score: 6.67
+- ts: 1778831534
+  video_id: 53
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 72% разработчиков не используют векторные базы данных в своих проектах.
+    score: 7.0
+  - formula_id: warning
+    hook: Если вы игнорируете векторные базы данных, вы рискуете потерять время.
+    score: 5.0
+- ts: 1778833799
+  video_id: 56
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 76% инженеров не понимают, что такое квантование в LLM.
+    score: 8.0
+  - formula_id: secret_cost
+    hook: Каждый раз, когда вы используете LLM, теряете 30% вычислительных ресурсов.
+    score: 7.0
+- ts: 1778835233
+  video_id: 57
+  winner_idx: 0
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: одни понимают prompt injection, другие — жертвы.'
+    score: 6.67
+  - formula_id: everyone_wrong
+    hook: Все думают, что prompt injection — это просто. На самом деле — это опасно.
+    score: 6.33
+- ts: 1778837848
+  video_id: 58
+  winner_idx: 0
+  candidates:
+  - formula_id: promise_payoff
+    hook: Опыт программиста влияет на код в 80% случаев... а в конце — секреты успешных
+      разработчиков!
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я кодил хаотично. Потом узнал о паттернах. Теперь пишу эффективно.
+    score: 6.0
+- ts: 1778838125
+  video_id: 59
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые все совершают при LoRA fine-tuning моделей.
+    score: 7.0
+  - formula_id: named_entity
+    hook: В 2021 году OpenAI представил LoRA для эффективного обучения моделей.
+    score: 5.0
+- ts: 1778839700
+  video_id: 60
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы думаете, что temperature — это просто температура, остановитесь.
+    score: 5.67
+  - formula_id: wait_what
+    hook: Температура в LLM управляет креативностью, а не температурой. И это не шутка.
+    score: 6.67
+- ts: 1778842390
+  video_id: 61
+  winner_idx: 1
+  candidates:
+  - formula_id: named_entity
+    hook: В 2022 году OpenAI представил контекстное окно для улучшения общения.
+    score: 5.0
+  - formula_id: math_check
+    hook: Если ты не знаешь про context window, теряешь 30% эффективности в LLM.
+    score: 7.0
+- ts: 1778842403
+  video_id: 61
+  winner_idx: 1
+  candidates:
+  - formula_id: named_entity
+    hook: В 2023 году OpenAI значительно расширил контекстное окно для моделей.
+    score: 5.33
+  - formula_id: prediction
+    hook: Через 5 лет контекстное окно станет ключом к революции в ИИ.
+    score: 8.0
+- ts: 1778842597
+  video_id: 62
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я не понимал LLM. Потом узнал про контекстное окно. Теперь все ясно!
+    score: 5.0
+  - formula_id: warning
+    hook: Если вы игнорируете контекст, остановитесь. Вот почему:.
+    score: 5.33
+- ts: 1778847958
+  video_id: 63
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет контекстное окно LLM изменит все аспекты общения.
+    score: 7.0
+  - formula_id: secret_cost
+    hook: Каждый запрос к LLM отнимает у вас 5 минут ясности мышления.
+    score: 7.0
+- ts: 1778850741
+  video_id: 64
+  winner_idx: 1
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 30 секунд: что такое контекстное окно в LLM?'
+    score: 6.67
+  - formula_id: secret_cost
+    hook: Каждое сообщение в чате теряет 20% информации из-за ограниченного контекста.
+    score: 7.0
+- ts: 1778851267
+  video_id: 65
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: Что такое context window в LLM? А в конце — его секреты!
+    score: 5.0
+  - formula_id: math_check
+    hook: Если ты не знаешь про context window, теряешь 20% эффективности. Считаем:.
+    score: 7.0
+- ts: 1778854925
+  video_id: 66
+  winner_idx: 0
+  candidates:
+  - formula_id: promise_payoff
+    hook: 1M токенов в контекстном окне — это много, но есть секрет!
+    score: 8.0
+  - formula_id: everyone_wrong
+    hook: Все думают, что 1M токенов — это много. На самом деле — нет.
+    score: 7.0
+- ts: 1778856486
+  video_id: 67
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что безопаснее: облачные LLM или локальные? Ответ вас удивит!'
+    score: 6.67
+  - formula_id: counter_intuitive
+    hook: Облачные LLM быстрее, но локальные гарантируют безопасность данных.
+    score: 6.0
+- ts: 1778923424
+  video_id: 68
+  winner_idx: 1
+  candidates:
+  - formula_id: wait_what
+    hook: Тесты могут быть проще, чем написание кода. И это не шутка.
+    score: 5.67
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: какие три фактора важны для тестирования?'
+    score: 6.33
+- ts: 1778932480
+  video_id: 69
+  winner_idx: 0
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что асинхронный код в 5 раз быстрее синхронного!
+    score: 7.0
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: те, кто любит асинхронный код, и те, кто страдает.'
+    score: 0.0
+- ts: 1778942362
+  video_id: 70
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Запуск ИИ-моделей на вашем ПК стоит вам 2 ГБ VRAM.
+    score: 7.0
+  - formula_id: stop_doing
+    hook: Перестань гадать, какие модели ИИ запустятся на твоем ПК. Узнай сейчас!
+    score: 5.67
+- ts: 1778951183
+  video_id: 71
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы доверяете любому AI-промпту, остановитесь. Вот почему:.
+    score: 6.0
+  - formula_id: promise_payoff
+    hook: Этот промпт улучшает ответы AI на 50%… а в конце — секретный трюк!
+    score: 8.0
+- ts: 1778952221
+  video_id: 72
+  winner_idx: 0
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что BERTopic может преобразовать текст в темы всего за
+      минуты.
+    score: 7.0
+  - formula_id: tier_list
+    hook: BERTopic — это B-tier. LLM — A. А S-tier для кластеризации текстов — кастомный
+      пайплайн!
+    score: 7.0
+- ts: 1778993659
+  video_id: 73
+  winner_idx: 1
+  candidates:
+  - formula_id: tier_list
+    hook: Fine-tuning — это B-tier. Prompt engineering — A. А S-tier — гибридный подход.
+    score: 6.0
+  - formula_id: secret_cost
+    hook: Каждый запрос к AI стоит вам 30 минут креативности.
+    score: 7.0
+- ts: 1779003130
+  video_id: 74
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Подписка на ChatGPT Plus стоит вам год лишнего времени на обучение.
+    score: 7.0
+  - formula_id: named_entity
+    hook: В 2023 году Мальта первой предоставила гражданам бесплатный ChatGPT Plus.
+    score: 7.0
+- ts: 1779012634
+  video_id: 75
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что удобнее: обычные функции или lambda в Python? Ответ вас удивит!'
+    score: 6.67
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что lambda-функции в Python могут сделать код короче.
+    score: 6.0
+- ts: 1779021383
+  video_id: 76
+  winner_idx: 0
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я думал, что Reasoning заменит LLM. Теперь я знаю правду.
+    score: 6.67
+  - formula_id: counter_intuitive
+    hook: Reasoning не заменит LLM, а лишь дополнит их.
+    score: 5.0
+- ts: 1779027455
+  video_id: 77
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 78% пользователей теряют время из-за слишком длинных промптов!
+    score: 7.0
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: длинные или короткие промпты? Ответ вас удивит!'
+    score: 6.67
+- ts: 1779030150
+  video_id: 78
+  winner_idx: 0
+  candidates:
+  - formula_id: named_entity
+    hook: В 2023 году MELT-1 сдыхает за 11 часов, а наш агент живёт 95.
+    score: 8.0
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что MELT-1 умирает за 11 часов, а наш агент — 95!
+    score: 8.0
+- ts: 1779039550
+  video_id: 79
+  winner_idx: 0
+  candidates:
+  - formula_id: two_camps
+    hook: 'Существует два типа программистов: те, кто использует AI, и те, кто отстает.'
+    score: 6.67
+  - formula_id: warning
+    hook: Если вы пишете код вручную, остановитесь. Вот почему:.
+    score: 6.0
+- ts: 1779044365
+  video_id: 80
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: как Weight Decay влияет на нейросети?'
+    score: 7.0
+  - formula_id: stop_doing
+    hook: Перестань игнорировать Weight Decay. Узнай, как это разрушает эмбеддинги!
+    score: 7.0
+- ts: 1779098557
+  video_id: 81
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что важнее: учить AI или углубляться в основную специальность? Ответ вас
+      удивит.'
+    score: 6.33
+  - formula_id: forbidden_trick
+    hook: 'Программисты скрывают: не все навыки AI стоят ваших усилий.'
+    score: 6.33
+- ts: 1779102891
+  video_id: 82
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: традиционное программирование или нейросети? Ответ вас
+      удивит!'
+    score: 6.33
+  - formula_id: everyone_wrong
+    hook: Все думают, что нейросети заменят программистов. На самом деле — они помогают
+      создавать.
+    score: 5.67
+- ts: 1779103789
+  video_id: 83
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый просмотр сериала отнимает у вас 30 минут жизни.
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я терял деньги на инвестициях. Потом узнал про диверсификацию. Теперь
+      зарабатываю!
+    score: 5.0
+- ts: 1779112598
+  video_id: 84
+  winner_idx: 1
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа новичков: одни быстро учат Python, другие теряются в коде.'
+    score: 6.67
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что 90% новичков игнорируют эту простую функцию в Python.
+    score: 8.0
+- ts: 1779130607
+  video_id: 85
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 3 года регулярки исчезнут, потому что программирование станет совсем
+      другим.
+    score: 7.0
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: те, кто любит регулярки, и те, кто страдает.'
+    score: 6.67
+- ts: 1779178795
+  video_id: 86
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я терял время на простые задачи. Потом узнал про embeddings. Теперь
+      задачи решаю за минуты!
+    score: 6.0
+  - formula_id: math_check
+    hook: Если ты не используешь embeddings, теряешь 20% эффективности в NLP. Считаем:.
+    score: 7.0
+- ts: 1779182912
+  video_id: 87
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: старый код или обновленный Python 3.15? Ответ вас удивит!'
+    score: 8.0
+  - formula_id: secret_cost
+    hook: Простое написание кода на Python 3.15 может экономить вам часы времени.
+    score: 6.0
+- ts: 1779183483
+  video_id: 88
+  winner_idx: 1
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет LLM изменят наше понимание интеллекта навсегда.
+    score: 7.0
+  - formula_id: math_check
+    hook: Если ты игнорируешь LLM, теряешь до 30% продуктивности в год.
+    score: 8.0
+- ts: 1779188163
+  video_id: 89
+  winner_idx: 0
+  candidates:
+  - formula_id: named_entity
+    hook: В 2023 году я спарсил 62 000 вакансий и ужаснулся.
+    score: 8.0
+  - formula_id: prediction
+    hook: Через 5 лет Python-вакансий станет на 30% меньше, потому что….
+    score: 8.0
+- ts: 1779192289
+  video_id: 90
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я тратил время на платные курсы, пока не нашёл бесплатные платформы.
+    score: 6.0
+  - formula_id: secret_cost
+    hook: Использование бесплатных платформ для ИИ отнимает у вас 3 часа в неделю.
+    score: 7.0
+- ts: 1779225540
+  video_id: 91
+  winner_idx: 1
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: какой контекст лучше для короткого видео?'
+    score: 6.0
+  - formula_id: shock_stat
+    hook: 72% людей считают длинный контекст лучшим, но это миф!
+    score: 7.0
+- ts: 1779302252
+  video_id: 92
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый проект без AI-агента стоит вам 20% потенциального успеха.
+    score: 7.0
+  - formula_id: tier_list
+    hook: AI-агенты для творчества — C-tier, для бизнеса — B. А S-tier — обучение!
+    score: 7.0
+- ts: 1779345172
+  video_id: 93
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 72% проектов не используют RAG, теряя уникальные возможности для успеха.
+    score: 7.0
+  - formula_id: wait_what
+    hook: RAG может удвоить продуктивность — и это не шутка.
+    score: 7.0
+- ts: 1779346485
+  video_id: 94
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань учить программирование лишь по книгам. Вот что делать вместо этого:.
+    score: 5.67
+  - formula_id: named_entity
+    hook: В 2020 году команда Facebook изменила подход к обучению программированию.
+    score: 6.0
+- ts: 1779348545
+  video_id: 95
+  winner_idx: 0
+  candidates:
+  - formula_id: personal_fail
+    hook: Я думал, локальные LLM заменят API, пока не осознал правду.
+    score: 7.0
+  - formula_id: math_check
+    hook: Если ты полагаешься на локальные LLM, ты теряешь 20% эффективности. Считаем:.
+    score: 7.0
+- ts: 1779352160
+  video_id: 96
+  winner_idx: 1
+  candidates:
+  - formula_id: secret_cost
+    hook: Использование ChatGPT без API ключа стоит вам минуту времени на настройку.
+    score: 6.0
+  - formula_id: promise_payoff
+    hook: Я объединил Claude Code и ChatGPT без API ключа, а в конце — секретный трюк!
+    score: 8.0
+- ts: 1779367106
+  video_id: 97
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: чем Qwen3.6-27B превосходит Claude?'
+    score: 8.0
+  - formula_id: promise_payoff
+    hook: Qwen3.6-27B обходит Claude по скорости… а в конце – секрет его алгоритма!
+    score: 8.0
+- ts: 1779370585
+  video_id: 98
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что все курсы по Python одинаковы. На самом деле — это не так.
+    score: 5.67
+  - formula_id: personal_fail
+    hook: Я потратил месяц на неправильный курс, пока не нашёл оптимальный.
+    score: 7.0
+- ts: 1779389113
+  video_id: 99
+  winner_idx: 0
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань недооценивать ИИ. Узнай, как GPT-4.5 обманул тест Тьюринга!
+    score: 8.0
+  - formula_id: counter_intuitive
+    hook: GPT-4.5 принята за человека, но это не значит, что она умна.
+    score: 7.0
+- ts: 1779390348
+  video_id: 100
+  winner_idx: 0
+  candidates:
+  - formula_id: tier_list
+    hook: C — это F-tier. Python — A. А настоящий S-tier — Go!
+    score: 7.0
+  - formula_id: two_camps
+    hook: 'Есть два типа программистов: те, кто понимает код, и те, кто нет.'
+    score: 5.0
+- ts: 1779432949
+  video_id: 101
+  winner_idx: 1
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что хуже: сбои в GitHub или уход разработчиков? Ответ шокирует!'
+    score: 6.0
+  - formula_id: named_entity
+    hook: В 2023 году Microsoft теряет GitHub из-за массовых сбоев.
+    score: 8.0
+- ts: 1779442081
+  video_id: 102
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы пишете сложные запросы, остановитесь. Вот один секрет!
+    score: 6.33
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: один SQL-запрос или сто? Ответ вас удивит!'
+    score: 8.0
+- ts: 1779448587
+  video_id: 103
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: как LLM улучшает рекомендации пользователей?'
+    score: 6.33
+  - formula_id: warning
+    hook: Если вы полагаетесь только на историю взаимодействий, остановитесь. Вот
+      почему:.
+    score: 5.67
+- ts: 1779464316
+  video_id: 104
+  winner_idx: 0
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: одни жертвуют графикой, другие — геймплеем.'
+    score: 5.67
+  - formula_id: before_after
+    hook: Раньше я игнорировал архитектуру, потом узнал компромиссы. Теперь игры сияют!
+    score: 5.0
+- ts: 1779471678
+  video_id: 105
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что мощнее: Gemini или GPT? Ответ вас шокирует!'
+    score: 6.67
+  - formula_id: promise_payoff
+    hook: Google выбрала лучшие ИИ для Android, а в конце — неожиданный финал!
+    score: 6.0
+- ts: 1779522335
+  video_id: 107
+  winner_idx: 0
+  candidates:
+  - formula_id: wait_what
+    hook: Claude пишет код быстрее, чем многие программисты — и это не шутка.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я тратил часы на код, пока не нашёл правильные инструменты.
+    score: 5.67
+- ts: 1779522372
+  video_id: 106
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 80% людей не готовы к ЧС без интернета!
+    score: 7.0
+  - formula_id: counter_intuitive
+    hook: ИИ‑спасатель без интернета — не фантастика, а реальность.
+    score: 6.67
+- ts: 1779531051
+  video_id: 108
+  winner_idx: 0
+  candidates:
+  - formula_id: personal_fail
+    hook: Я игнорировал обновления, пока не заразил 5500 репозиториев.
+    score: 8.0
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что Megalodon заразил 5500 репозиториев на GitHub!
+    score: 8.0
+- ts: 1779545925
+  video_id: 109
+  winner_idx: 0
+  candidates:
+  - formula_id: tier_list
+    hook: Reasoning-модели — это C-tier. Промпт-инжиниринг — B. А S-tier — адаптивные
+      нейросети.
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я терял время на ошибки. Потом узнал Reasoning-модели. Теперь всё
+      быстро!
+    score: 6.0
+- ts: 1779549300
+  video_id: 110
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Финтюнинг стоит вам 30% больше времени на разработку проектов.
+    score: 6.0
+  - formula_id: personal_fail
+    hook: Я слишком долго искал финтюнинг, пока не осознал силу промпт-инжиниринга.
+    score: 5.67
+- ts: 1779615271
+  video_id: 111
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: Разработчики скрывают три критических признака, когда код требует рефакторинга.
+    score: 7.0
+  - formula_id: math_check
+    hook: Если код больше 500 строк, ты теряешь 5 часов в неделю. Считаем:.
+    score: 7.0
+- ts: 1779615311
+  video_id: 111
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если ваш код вызывает ошибки каждый день — остановитесь. Вот почему:.
+    score: 6.67
+  - formula_id: forbidden_trick
+    hook: Разработчики скрывают три знака, что код требует срочного рефакторинга!
+    score: 7.0
+- ts: 1779620953
+  video_id: 112
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы полагаетесь на GitHub Copilot, остановитесь. Вот почему:.
+    score: 6.0
+  - formula_id: tier_list
+    hook: GitHub Copilot — это F-tier. Claude Code — A. Настоящий S-tier!
+    score: 8.0
+- ts: 1779623562
+  video_id: 113
+  winner_idx: 0
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: те, кто выбирает Claude, и те, кто ошибается.'
+    score: 7.0
+  - formula_id: secret_cost
+    hook: Выбор Qwen3.6-27B может стоить вам 30% производительности в реальных условиях.
+    score: 7.0
+- ts: 1779626035
+  video_id: 114
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый день ожидания доставки стоит вам 200 минут нерешительности.
+    score: 7.0
+  - formula_id: promise_payoff
+    hook: Figure 03 успешно прошёл 200 часов тестов… а в конце — уникальные результаты!
+    score: 7.0
+- ts: 1779627777
+  video_id: 115
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: сколько игр по Трансформерам вышло?'
+    score: 7.0
+  - formula_id: everyone_wrong
+    hook: Все думают, что Трансформеры только для детей. На самом деле — это сложная
+      вселенная!
+    score: 5.33
+- ts: 1779632340
+  video_id: 116
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я терял время на конфликты, пока не освоил git stash и cherry-pick.
+    score: 6.0
+  - formula_id: tier_list
+    hook: Git stash — это B-tier. Git cherry-pick — A. Настоящий S-tier!
+    score: 7.0
+- ts: 1779639879
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: quiz_pick hook test.
+    score: 8.5
+  - formula_id: personal_fail
+    hook: personal_fail hook test.
+    score: 8.5
+- ts: 1779639933
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: warning
+    hook: warning hook test.
+    score: 8.5
+  - formula_id: quiz_pick
+    hook: quiz_pick hook test.
+    score: 8.5
+- ts: 1779640212
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: time_bomb hook test.
+    score: 8.5
+  - formula_id: i_was_today_old
+    hook: i_was_today_old hook test.
+    score: 8.5
+- ts: 1779640621
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: quiz_pick hook test.
+    score: 8.5
+  - formula_id: personal_fail
+    hook: personal_fail hook test.
+    score: 8.5
+- ts: 1779651411
+  video_id: 0
+  winner_idx: 0
+  candidates:
+  - formula_id: stop_doing
+    hook: stop_doing hook test.
+    score: 8.5
+  - formula_id: time_bomb
+    hook: time_bomb hook test.
+    score: 8.5
+- ts: 1779699298
+  video_id: 117
+  winner_idx: 0
+  candidates:
+  - formula_id: named_entity
+    hook: В 2020 году Netflix изменил правила игры с рекомендательными моделями.
+    score: 6.0
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: ручной отбор или рекомендательные модели? Ответ вас удивит.'
+    score: 6.0
+- ts: 1779700988
+  video_id: 118
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что рекомендации основаны на предпочтениях. На самом деле —
+      на истории.
+    score: 6.33
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: как рекомендательные системы знают, что тебе нужно?'
+    score: 7.0
+- ts: 1779714411
+  video_id: 119
+  winner_idx: 0
+  candidates:
+  - formula_id: personal_fail
+    hook: Я часами мучился с кодом, пока не понял, как работают LLM.
+    score: 6.0
+  - formula_id: stop_doing
+    hook: Перестань игнорировать LLM. Узнай, как они меняют наш мир!
+    score: 5.67
+- ts: 1779794097
+  video_id: 120
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 75% рекомендаций не учитывают контекст, оставаясь неэффективными.
+    score: 7.0
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: одни понимают LLM, другие остаются в прошлом.'
+    score: 6.67
+- ts: 1779869531
+  video_id: 121
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: как LLM меняет рекомендательные системы?'
+    score: 6.67
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: одни используют LLM, другие остаются в прошлом.'
+    score: 6.33
+- ts: 1779879751
+  video_id: 122
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый клик на рекомендацию теряет у вас 30% креативности.
+    score: 7.0
+  - formula_id: stop_doing
+    hook: Перестань игнорировать LLM в рекомендациях. Вот как они меняют игру:.
+    score: 5.67
+- ts: 1779889187
+  video_id: 123
+  winner_idx: 0
+  candidates:
+  - formula_id: checklist_n
+    hook: 'Чек-лист из 7 пунктов: интеграция LLM в рекомендательную систему за 5 минут.'
+    score: 6.33
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на старые алгоритмы.
+    score: 5.33
+- ts: 1779893328
+  video_id: 124
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: SQL не является языком программирования, а ключом к вашим данным.
+    score: 5.67
+  - formula_id: named_entity
+    hook: В 1970 году Эдгар Код предложил язык, который изменил базы данных навсегда.
+    score: 7.0
+- ts: 1779896988
+  video_id: 125
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 72% программистов не знают, как оптимизировать свои SQL-запросы.
+    score: 7.0
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: сложный запрос или оптимизация индексов? Ответ вас удивит.'
+    score: 6.67
+- ts: 1779902706
+  video_id: 126
+  winner_idx: 0
+  candidates:
+  - formula_id: math_check
+    hook: Если ты не оптимизируешь SQL, теряешь до 30% производительности. Считаем:.
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше запросы тормозили, потом узнал про индексы, теперь они мгновенные!
+    score: 6.0
+- ts: 1779905505
+  video_id: 127
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые тормозят выполнение ваших запросов.
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я медленно анализировал запросы. Потом узнал про статистику. Теперь
+      быстро!
+    score: 5.0
+- ts: 1779947263
+  video_id: 128
+  winner_idx: 1
+  candidates:
+  - formula_id: checklist_n
+    hook: 'Чек-лист из 4 пунктов: анализируй SQL-запросы с помощью EXPLAIN за 3 минуты.'
+    score: 5.0
+  - formula_id: stop_doing_provocative
+    hook: Перестань игнорировать EXPLAIN для анализа своего SQL-запроса.
+    score: 6.0
+- ts: 1779951235
+  video_id: 129
+  winner_idx: 0
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань тратить время на поиски. Вот как ускорить всё в 10 раз!
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я искал информацию неделями. Потом узнал один запрос. Теперь мгновенно!
+    score: 5.67
+- ts: 1779953083
+  video_id: 130
+  winner_idx: 1
+  candidates:
+  - formula_id: named_entity
+    hook: В 2023 году AI API ключ упростил доступ к 300 нейросетям!
+    score: 7.0
+  - formula_id: forbidden_trick
+    hook: Эксперты по нейросетям скрывают, как получить +300 API ключей за рубли.
+    score: 8.0
+- ts: 1779962460
+  video_id: 131
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я игнорировал проблемы GitHub, пока не понял, что Microsoft теряет контроль.
+    score: 6.67
+  - formula_id: x_is_dead
+    hook: GitHub мёртв. Codeberg в 5 раз безопаснее. Вот цифры.
+    score: 7.0
+- ts: 1779964178
+  video_id: 132
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на GitHub без анализа его сбоев.
+    score: 5.67
+  - formula_id: everyone_wrong
+    hook: Все думают, что сбои на GitHub — это только баги. На самом деле — это управленческие
+      ошибки.
+    score: 6.67
+- ts: 1779967397
+  video_id: 133
+  winner_idx: 0
+  candidates:
+  - formula_id: tier_list
+    hook: GitHub — это F-tier. GitLab — A. А S-tier — Bitbucket.
+    score: 7.0
+  - formula_id: warning
+    hook: Если вы полагаетесь на GitHub, остановитесь. Вот почему:.
+    score: 6.0
+- ts: 1779973445
+  video_id: 134
+  winner_idx: 1
+  candidates:
+  - formula_id: wait_what
+    hook: Разработчики уходят, но инновации не остановятся — и это не шутка.
+    score: 5.67
+  - formula_id: secret_cost
+    hook: Каждый проект без разработчиков теряет 30% своей инновационной силы.
+    score: 7.0
+- ts: 1779978868
+  video_id: 135
+  winner_idx: 1
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что важнее: безопасность кода или доверие разработчиков? Ответ вас удивит.'
+    score: 6.33
+  - formula_id: checklist_n
+    hook: 'Чек-лист из 4 пунктов: как GitHub восстанавливает доверие за 2 минуты.'
+    score: 7.0
+- ts: 1779991440
+  video_id: 136
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что важнее: стабильность кода или гибкость разработки? Ответ вас удивит.'
+    score: 6.33
+  - formula_id: before_after
+    hook: Раньше я терял код на GitHub. Потом узнал о бэкапах. Теперь спокоен!
+    score: 4.0
+- ts: 1780040099
+  video_id: 137
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые вы не осознаете, используя ИИ‑спасатель.
+    score: 7.0
+  - formula_id: wait_what
+    hook: ИИ‑спасатель в кармане работает без интернета — и это не шутка.
+    score: 7.0
+- ts: 1780041978
+  video_id: 138
+  winner_idx: 0
+  candidates:
+  - formula_id: promise_payoff
+    hook: ИИ может спасти жизни в экстренных ситуациях, а в конце — реальный пример!
+    score: 6.33
+  - formula_id: wait_what
+    hook: ИИ может спасти жизни лучше, чем человек. И это не шутка.
+    score: 6.33
+- ts: 1780044236
+  video_id: 139
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я игнорировал ИИ, пока не осознал его силу в ЧС.
+    score: 6.67
+  - formula_id: x_is_dead
+    hook: ChatGPT мёртв. Claude в 5 раз точнее. Вот цифры.
+    score: 8.0
+- ts: 1780047524
+  video_id: 140
+  winner_idx: 0
+  candidates:
+  - formula_id: x_is_dead
+    hook: Photoshop мёртв. Canva в 5 раз быстрее создаёт дизайны. Вот цифры.
+    score: 7.0
+  - formula_id: checklist_n
+    hook: Чек-лист из 7 примеров ИИ-спасателя в действии за 30 секунд.
+    score: 7.0
+- ts: 1780060477
+  video_id: 141
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: ИИ‑спасатель не всегда быстрее человека. Вот почему это важно.
+    score: 6.67
+  - formula_id: named_entity
+    hook: В 2023 году ИИ‑спасатель научился справляться с любыми ЧС.
+    score: 7.0
+- ts: 1780070560
+  video_id: 142
+  winner_idx: 0
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что ИИ лишь технологии. На самом деле — это спасение жизней.
+    score: 5.33
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на людей в экстренных ситуациях.
+    score: 5.33
+- ts: 1780071547
+  video_id: 143
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет антивирусы не распознают Python-программы, потому что...
+    score: 8.0
+  - formula_id: tier_list
+    hook: Python — это B-tier. C++ — A. А настоящий S-tier — Go для безопасности.
+    score: 7.0
+- ts: 1780166523
+  video_id: 144
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы выбираете AI для Android, остановитесь. Вот что вы упускаете:.
+    score: 6.33
+  - formula_id: forbidden_trick
+    hook: Разработчики Android скрывают, почему GPT лучше Gemini для ваших проектов.
+    score: 7.0
+- ts: 1780168144
+  video_id: 145
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я писал код вручную. Потом открыл AI-агентов. Теперь экономлю часы!
+    score: 6.0
+  - formula_id: math_check
+    hook: Если ты не используешь AI в PHP, ты теряешь 20% времени!
+    score: 7.0
+- ts: 1780169823
+  video_id: 146
+  winner_idx: 1
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что безопаснее: Zero Trust или традиционная безопасность? Ответ вас удивит!'
+    score: 6.67
+  - formula_id: math_check
+    hook: Если ты не используешь Zero Trust, теряешь 30% безопасности AI-агентов.
+      Считаем:.
+    score: 7.0
+- ts: 1780218255
+  video_id: 147
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый запрос замедляет систему на 2 секунды, теряя вашу продуктивность.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я игнорировал скорость запросов, пока не заметил, как тормозила система.
+    score: 6.67
+- ts: 1780232629
+  video_id: 148
+  winner_idx: 1
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: какова идеальная статистика выполнения запросов?'
+    score: 6.0
+  - formula_id: prediction
+    hook: Через 5 лет статистика запросов полностью изменит подход к оптимизации.
+    score: 6.67
+- ts: 1780243445
+  video_id: 149
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань игнорировать план выполнения запросов. Это тормозит твою базу
+      данных.
+    score: 6.0
+  - formula_id: personal_fail
+    hook: Я игнорировал план запросов, пока не увидел, как это замедляет всё.
+    score: 6.67
+- ts: 1780251101
+  video_id: 150
+  winner_idx: 0
+  candidates:
+  - formula_id: youre_in_year
+    hook: Если ты ещё игнорируешь индексы — ты в 2021.
+    score: 7.0
+  - formula_id: prediction
+    hook: Через 5 лет индексы полностью изменят скорость выполнения запросов, потому
+      что….
+    score: 7.0
+- ts: 1780295144
+  video_id: 151
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что кэширование всегда ускоряет. На самом деле — не всегда.
+    score: 5.67
+  - formula_id: prediction
+    hook: Через 5 лет кэширование запросов будет обязательным для всех разработчиков.
+    score: 7.0
+- ts: 1780302012
+  video_id: 152
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: Создание проекта с нуля — это просто, а в конце дам секрет успеха!
+    score: 4.33
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что 80% стартапов проваливаются из-за одной ошибки.
+    score: 8.0
+- ts: 1780307200
+  video_id: 153
+  winner_idx: 1
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что кэширование запросов ускоряет выполнение в десять раз!
+    score: 6.0
+  - formula_id: named_entity
+    hook: В 2022 году Netflix ускорил загрузку на 50% с помощью кэширования.
+    score: 6.33
+- ts: 1780308621
+  video_id: 154
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань игнорировать медленные запросы. Вот как их ускорить:.
+    score: 5.0
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: индексы или кеширование? Ответ вас удивит!'
+    score: 6.67
+- ts: 1780312575
+  video_id: 155
+  winner_idx: 0
+  candidates:
+  - formula_id: counter_intuitive
+    hook: Docker не всегда ускоряет разработку, иногда он её замедляет.
+    score: 6.67
+  - formula_id: stop_doing_provocative
+    hook: Перестань считать Docker универсальным решением. Вот что вместо:.
+    score: 6.67
+- ts: 1780319486
+  video_id: 156
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет автономные агенты спасут тысячи жизней в ЧС.
+    score: 8.0
+  - formula_id: math_check
+    hook: Если у тебя нет автономного агента, ты теряешь 300 часов в год.
+    score: 8.0
+- ts: 1780324433
+  video_id: 157
+  winner_idx: 0
+  candidates:
+  - formula_id: x_is_dead
+    hook: Excel мёртв. Искусственный интеллект в 5 раз эффективнее в анализе данных.
+    score: 7.0
+  - formula_id: before_after
+    hook: Раньше я анализировал данные вручную. Теперь AI делает это за секунды!
+    score: 6.0
+- ts: 1780380729
+  video_id: 158
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый пропущенный сигнал сенсора стоит вам 30 минут безопасности.
+    score: 7.0
+  - formula_id: promise_payoff
+    hook: Узнайте, как сенсоры спасают жизни, а в конце — секреты их работы!
+    score: 6.0
+- ts: 1780384489
+  video_id: 159
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше роботы зависали на простых задачах. Теперь они действуют автономно
+      благодаря механике!
+    score: 6.0
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: механические конструкции или программное обеспечение?
+      Ответ вас удивит!'
+    score: 6.33
+- ts: 1780385957
+  video_id: 160
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет навигационные системы изменят наше восприятие реальности навсегда.
+    score: 7.0
+  - formula_id: three_mistakes
+    hook: Три ошибки, которые делают все в навигационных системах — вы в курсе?
+    score: 6.33
+- ts: 1780387340
+  video_id: 161
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на людей в ЧС. Используй автономных агентов!
+    score: 6.67
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: люди или автономные агенты в ЧС? Ответ вас удивит!'
+    score: 7.0
+- ts: 1780389661
+  video_id: 162
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань доверять AI без проверки. Вот что вместо:.
+    score: 6.33
+  - formula_id: tier_list
+    hook: Claude — это B-tier. Я — F. А вот настоящий S-tier — опыт.
+    score: 8.0
+- ts: 1780406483
+  video_id: 163
+  winner_idx: 0
+  candidates:
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: SQL-запросы извлекают данные за секунды вместо часов ручной работы.'
+    score: 6.0
+  - formula_id: everyone_wrong
+    hook: Все думают, что SQL — это сложно. На самом деле — это просто!
+    score: 5.67
+- ts: 1780416402
+  video_id: 164
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань игнорировать структуру SQL-запроса. Узнай, как сделать правильно!
+    score: 6.0
+  - formula_id: prediction
+    hook: Через 5 лет SQL-запросы изменят ваш подход к данным навсегда.
+    score: 7.0
+- ts: 1780425429
+  video_id: 165
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: Зачем знать SELECT и DELETE? В конце я раскрою секреты оптимизации запросов!
+    score: 5.33
+  - formula_id: secret_cost
+    hook: Каждое неправильное SQL-запрос тратит у вас 30 минут времени.
+    score: 7.0
+- ts: 1780470271
+  video_id: 166
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы не используете индексы в SQL — остановитесь. Вот почему:.
+    score: 6.33
+  - formula_id: promise_payoff
+    hook: Индексы могут ускорить запросы в 10 раз... а в конце — секрет оптимизации!
+    score: 8.0
+- ts: 1780472143
+  video_id: 167
+  winner_idx: 0
+  candidates:
+  - formula_id: math_check
+    hook: Если ты работаешь на сервере, теряешь до 20 часов в год!
+    score: 7.0
+  - formula_id: stop_doing
+    hook: Перестань использовать старые скрипты. Создай ИИ-агента вместо этого!
+    score: 6.67
+- ts: 1780497649
+  video_id: 168
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что оптимизация запросов — это сложно. На самом деле — это просто!
+    score: 5.67
+  - formula_id: youre_in_year
+    hook: Если ты ещё оптимизируешь запросы как в 2020 — ты в прошлом.
+    score: 7.0
+- ts: 1780500822
+  video_id: 169
+  winner_idx: 1
+  candidates:
+  - formula_id: x_is_dead
+    hook: EXPLAIN мёртв. SQL Optimizer в 5 раз эффективнее. Вот цифры.
+    score: 6.0
+  - formula_id: promise_payoff
+    hook: Сначала разберем EXPLAIN… а в конце — секрет оптимизации на 50%!
+    score: 7.0
+- ts: 1780553514
+  video_id: 170
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые все совершают при изучении Python.
+    score: 7.0
+  - formula_id: math_check
+    hook: Если ты знаешь только базовый Python, теряешь до 20% продуктивности.
+    score: 7.0
+- ts: 1780557181
+  video_id: 171
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: 'Декораторы Python: секрет, который опытные программисты скрывают от новичков.'
+    score: 6.67
+  - formula_id: warning
+    hook: Если вы не знаете о декораторах, ваш код может стать неуправляемым.
+    score: 5.0
+- ts: 1780558971
+  video_id: 172
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань загружать все данные в память. Используй генераторы вместо этого!
+    score: 6.0
+  - formula_id: everyone_wrong
+    hook: Все думают, что генераторы медленнее итераторов. На самом деле — наоборот!
+    score: 7.0
+- ts: 1780560448
+  video_id: 173
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: Контекстные менеджеры не всегда упрощают код, иногда они усложняют его.
+    score: 6.0
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: Контекстные менеджеры освобождают память на 50% за секунды.'
+    score: 7.0
+- ts: 1780578215
+  video_id: 174
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что метапрограммирование сложно. На самом деле — это просто!
+    score: 5.33
+  - formula_id: named_entity
+    hook: В 2020 году команда Facebook создала адаптивный код с метапрограммированием.
+    score: 6.0
+- ts: 1780581270
+  video_id: 175
+  winner_idx: 1
+  candidates:
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: функции высшего порядка упрощают код на 50% за 5 минут.'
+    score: 6.0
+  - formula_id: prediction
+    hook: Через 5 лет программирование без функций высшего порядка станет устаревшим.
+    score: 7.0
+- ts: 1780584447
+  video_id: 176
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы всё ещё пишете циклы вручную — остановитесь.
+    score: 6.0
+  - formula_id: promise_payoff
+    hook: Скрытые фишки Python ускоряют разработку… а в конце — суперсовет для оптимизации!
+    score: 6.33
+- ts: 1780639925
+  video_id: 177
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: Разработчики скрывают, как ИИ-ассистенты упрощают их жизнь на 50%.
+    score: 7.0
+  - formula_id: counter_intuitive
+    hook: ИИ-ассистенты не заменяют разработчиков, а делают их работу сложнее.
+    score: 6.0
+- ts: 1780641231
+  video_id: 178
+  winner_idx: 0
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что 70% разработчиков не готовятся к собеседованию.
+    score: 7.0
+  - formula_id: x_is_dead
+    hook: LinkedIn мёртв. Telegram в 5 раз эффективнее для поиска работы. Вот цифры.
+    score: 7.0
+- ts: 1780648710
+  video_id: 179
+  winner_idx: 0
+  candidates:
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: ИИ-ассистенты пишут код за 5 минут и находят ошибки.'
+    score: 7.0
+  - formula_id: quiz_pick
+    hook: 'Что полезнее: автозаполнение или код-ревью? Ответ вас удивит!'
+    score: 6.33
+- ts: 1780658125
+  video_id: 180
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые каждый программист делает в коде с ИИ.
+    score: 7.0
+  - formula_id: wait_what
+    hook: ИИ исправляет ошибки в коде лучше, чем опытный программист. И это не шутка.
+    score: 7.0
+- ts: 1780665094
+  video_id: 181
+  winner_idx: 0
+  candidates:
+  - formula_id: shock_stat
+    hook: 74% разработчиков не используют ИИ для ускорения своей работы.
+    score: 7.0
+  - formula_id: forbidden_trick
+    hook: Разработчики скрывают, как ИИ может сократить время разработки вдвое!
+    score: 7.0
+- ts: 1780685769
+  video_id: 182
+  winner_idx: 0
+  candidates:
+  - formula_id: promise_payoff
+    hook: ИИ-ассистенты упрощают кодинг… а в конце — секрет, как ускорить команду
+      вдвое!
+    score: 7.0
+  - formula_id: named_entity
+    hook: В 2023 году Microsoft внедрила ИИ для улучшения работы команд разработчиков.
+    score: 6.0
+- ts: 1780729566
+  video_id: 183
+  winner_idx: 0
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что ИИ улучшает навыки. На самом деле — он их угнетает.
+    score: 6.33
+  - formula_id: wait_what
+    hook: Искусственный интеллект может сделать нас глупее — и это не шутка.
+    score: 6.33
+- ts: 1780730615
+  video_id: 184
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань тратить часы на рутинную работу. Используй ИИ-ассистента вместо
+      этого!
+    score: 5.0
+  - formula_id: secret_cost
+    hook: Каждый час кодирования без ИИ-ассистента теряет 2 часа продуктивности.
+    score: 7.0
+- ts: 1780734580
+  video_id: 185
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я терял время на скучные ответы. Потом узнал function calling. Теперь
+      мгновенные результаты!
+    score: 5.0
+  - formula_id: wait_what
+    hook: Function calling делает ИИ умнее, чем вы думали! И это не шутка.
+    score: 6.67
+- ts: 1780735957
+  video_id: 186
+  winner_idx: 0
+  candidates:
+  - formula_id: youre_in_year
+    hook: Если ты ещё ищешь информацию в книгах — ты в 2020.
+    score: 7.0
+  - formula_id: secret_cost
+    hook: Каждый час работы без нейросетей отнимает у вас 2 часа времени.
+    score: 7.0
+- ts: 1780743003
+  video_id: 187
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: Нейросети не заменят людей, а лишь упростят их работу.
+    score: 4.0
+  - formula_id: warning
+    hook: Если вы всё ещё вручную обрабатываете данные — остановитесь.
+    score: 6.0
+- ts: 1780745192
+  video_id: 188
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый отчет без нейросетей стоит вам 30% времени на принятие решений.
+    score: 7.0
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: Нейросеть анализирует данные и принимает решения за 5 секунд.'
+    score: 7.0
+- ts: 1780751024
+  video_id: 189
+  winner_idx: 1
+  candidates:
+  - formula_id: everyone_wrong
+    hook: Все думают, что нейросети только для анализа данных. На самом деле — это
+      креативный инструмент!
+    score: 6.0
+  - formula_id: secret_cost
+    hook: Каждая рекламная рассылка стоит вам 3 минуты внимания и 5 долларов.
+    score: 7.0
+- ts: 1780751914
+  video_id: 190
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на традиционные методы рекламы.
+    score: 4.67
+  - formula_id: wait_what
+    hook: Нейросети могут предсказать поведение клиентов лучше, чем аналитики. И это
+      не шутка.
+    score: 6.67
+- ts: 1780754712
+  video_id: 191
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: Три ошибки в использовании нейросетей, которые ruin вашу рекламу.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я тратил деньги на рекламу, пока не открыл силу нейросетей.
+    score: 6.67
+- ts: 1780756156
+  video_id: 192
+  winner_idx: 1
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждая реклама в интернете стоит вам 20 минут внимания в день.
+    score: 6.0
+  - formula_id: tier_list
+    hook: Нейросети для анализа данных — это B-tier. Для креатива — A. S-tier — автоматизация
+      контента.
+    score: 7.0
+- ts: 1780756545
+  video_id: 193
+  winner_idx: 0
+  candidates:
+  - formula_id: personal_fail
+    hook: Я тратил тысячи на рекламу, пока не узнал о нейросетях.
+    score: 6.67
+  - formula_id: everyone_wrong
+    hook: Все думают, что нейросети лишь для анализа данных. На самом деле — они создают
+      креатив.
+    score: 5.67
+- ts: 1780756997
+  video_id: 194
+  winner_idx: 0
+  candidates:
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: какое применение нейросетей в рекламе самое удивительное?'
+    score: 7.0
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: Нейросети генерируют рекламные слоганы за 5 минут.'
+    score: 6.0
+- ts: 1780758295
+  video_id: 195
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing_provocative
+    hook: Перестань полагаться на старые рекламные стратегии.
+    score: 4.67
+  - formula_id: two_camps
+    hook: 'Есть два типа маркетологов: одни используют нейросети, другие остаются
+      в прошлом.'
+    score: 7.0
+- ts: 1780758713
+  video_id: 196
+  winner_idx: 1
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа маркетологов: одни используют нейросети, другие остаются
+      в прошлом.'
+    score: 6.33
+  - formula_id: math_check
+    hook: Если ты не используешь нейросети, теряешь 30% клиентов в год. Считаем:.
+    score: 8.0
+- ts: 1780759117
+  video_id: 197
+  winner_idx: 1
+  candidates:
+  - formula_id: checklist_n
+    hook: 'Чек-лист из 7 пунктов: нейросети в рекламе за 3 минуты.'
+    score: 6.67
+  - formula_id: math_check
+    hook: Если ты не используешь нейросети, теряешь 30% клиентов ежегодно. Считаем:.
+    score: 8.0
+- ts: 1780759524
+  video_id: 198
+  winner_idx: 1
+  candidates:
+  - formula_id: wait_what
+    hook: Нейросети могут предсказывать эмоции клиентов — и это не шутка.
+    score: 6.67
+  - formula_id: checklist_n
+    hook: 'Чек-лист из 7 пунктов: используем нейросети для роста продаж за 3 минуты.'
+    score: 7.0
+- ts: 1780760631
+  video_id: 199
+  winner_idx: 0
+  candidates:
+  - formula_id: math_check
+    hook: Если ты не используешь нейросети, теряешь 30% клиентов ежегодно. Считаем:.
+    score: 7.0
+  - formula_id: everyone_wrong
+    hook: Все думают, что нейросети только для анализа данных. На самом деле — они
+      продают.
+    score: 5.67
+- ts: 1780761035
+  video_id: 200
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет традиционный маркетинг исчезнет, потому что нейросети все заменят.
+    score: 8.0
+  - formula_id: personal_fail
+    hook: Я тратил бюджеты на рекламу, пока не открыл нейросети.
+    score: 6.67
+- ts: 1780769997
+  video_id: 201
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я потратил деньги на рекламу, пока не открыл силу нейросетей.
+    score: 6.33
+  - formula_id: tier_list
+    hook: Таргетинг — это B-tier. SEO — A. А S-tier — нейросети в рекламе!
+    score: 7.0
+- ts: 1780846226
+  video_id: 202
+  winner_idx: 1
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что важнее: теоретические знания или практический опыт для Python-собеседования?'
+    score: 6.33
+  - formula_id: time_bomb
+    hook: 'Угадай за 10 секунд: что такое GIL в Python?'
+    score: 7.0
+- ts: 1780848196
+  video_id: 203
+  winner_idx: 0
+  candidates:
+  - formula_id: math_check
+    hook: Если ты не используешь нейросети, теряешь до 30% эффективности в рекламе.
+    score: 7.0
+  - formula_id: wait_what
+    hook: Нейросети могут прогнозировать спрос лучше, чем эксперты. И это не шутка.
+    score: 6.67
+- ts: 1780851219
+  video_id: 204
+  winner_idx: 0
+  candidates:
+  - formula_id: x_is_dead
+    hook: Чат-боты мертвы. Нейросети в 5 раз эффективнее в обслуживании клиентов.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я игнорировал нейросети, пока не увидел, как они спасают бизнес.
+    score: 7.0
+- ts: 1780906896
+  video_id: 205
+  winner_idx: 1
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что нейросети могут предсказывать увольнения сотрудников.
+    score: 6.67
+  - formula_id: secret_cost
+    hook: Каждое собеседование обходится вам в 3 часа потерь продуктивности.
+    score: 7.0
+- ts: 1780916411
+  video_id: 206
+  winner_idx: 1
+  candidates:
+  - formula_id: stop_doing
+    hook: Перестань работать вручную. Вот как нейросети ускорят твой процесс:.
+    score: 5.67
+  - formula_id: warning
+    hook: Если вы все еще работаете без нейросетей — остановитесь. Вот почему:.
+    score: 6.0
+- ts: 1780924475
+  video_id: 207
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: Искусственный интеллект меняет мир… а в конце раскрою его тёмные секреты.
+    score: 6.0
+  - formula_id: youre_in_year
+    hook: Если ты ещё игнорируешь AI — ты в 2021.
+    score: 7.0
+- ts: 1780930425
+  video_id: 208
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: Эксперты по безопасности скрывают, как AI угрожает вашей личной информации.
+    score: 6.33
+  - formula_id: counter_intuitive
+    hook: AI не защищает вашу информацию, он может ее украсть.
+    score: 6.0
+- ts: 1780932386
+  video_id: 209
+  winner_idx: 1
+  candidates:
+  - formula_id: personal_fail
+    hook: Я доверял AI, пока не понял, как он манипулирует мнением.
+    score: 6.0
+  - formula_id: before_after
+    hook: Раньше я верил всему, что читала. Потом узнала о манипуляциях AI. Теперь
+      сомневаюсь.
+    score: 6.67
+- ts: 1780934612
+  video_id: 210
+  winner_idx: 1
+  candidates:
+  - formula_id: warning
+    hook: Если вы полагаетесь на AI для принятия решений — остановитесь.
+    score: 6.0
+  - formula_id: named_entity
+    hook: В 2021 году Tesla столкнулась с неожиданной ошибкой в своем AI.
+    score: 7.0
+- ts: 1780941933
+  video_id: 211
+  winner_idx: 0
+  candidates:
+  - formula_id: lifehack_payoff
+    hook: 'Лайфхак: AI выявляет дискриминацию в данных за 5 минут.'
+    score: 7.0
+  - formula_id: named_entity
+    hook: В 2022 году OpenAI представил модель, усиливающую предвзятости в данных.
+    score: 7.0
+- ts: 1780984048
+  video_id: 212
+  winner_idx: 1
+  candidates:
+  - formula_id: two_camps
+    hook: 'Есть два типа разработчиков: одни верят в LLM, другие сомневаются.'
+    score: 6.0
+  - formula_id: forbidden_trick
+    hook: Эксперты по ИИ скрывают, как LLM могут спасти вас в катастрофе.
+    score: 7.67
+- ts: 1780994208
+  video_id: 213
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: AI меняет наше поведение, а в конце раскрою, как остановиться.
+    score: 5.67
+  - formula_id: three_mistakes
+    hook: Три ошибки, из-за которых AI управляет вашим поведением.
+    score: 6.67
+- ts: 1781010263
+  video_id: 214
+  winner_idx: 0
+  candidates:
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что 80% людей не защищены от AI-угроз.
+    score: 7.0
+  - formula_id: secret_cost
+    hook: Каждый день с AI теряетесь в 30% креативности и продуктивности.
+    score: 7.0
+- ts: 1781020563
+  video_id: 215
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Использование AI в работе отнимает у вас 3 часа креативности в неделю.
+    score: 7.0
+  - formula_id: three_mistakes
+    hook: Три ошибки, которые все совершают, защищаясь от негативного влияния AI.
+    score: 7.0
+- ts: 1781029877
+  video_id: 216
+  winner_idx: 0
+  candidates:
+  - formula_id: forbidden_trick
+    hook: Эксперты по безопасности скрывают этот способ защиты от AI-угроз.
+    score: 7.67
+  - formula_id: two_camps
+    hook: 'Есть два типа людей: одни адаптируются к AI, другие боятся его.'
+    score: 6.33
+- ts: 1781076473
+  video_id: 217
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Каждый час общения с AI отнимает у вас 30 минут реального опыта.
+    score: 8.0
+  - formula_id: shock_stat
+    hook: 70% людей не знают, как защититься от угроз AI.
+    score: 7.0
+- ts: 1781078104
+  video_id: 218
+  winner_idx: 0
+  candidates:
+  - formula_id: three_mistakes
+    hook: 3 ошибки, которые большинство людей совершают при использовании AI.
+    score: 7.0
+  - formula_id: two_camps
+    hook: 'Есть два типа людей: одни используют AI, другие страдают от его последствий.'
+    score: 6.67
+- ts: 1781084400
+  video_id: 219
+  winner_idx: 0
+  candidates:
+  - formula_id: secret_cost
+    hook: Выбор инструмента для кодирования может стоить вам 5 часов бесполезного
+      времени.
+    score: 7.0
+  - formula_id: shock_stat
+    hook: 74% программистов выбирают инструменты для кодирования неправильно.
+    score: 7.0
+- ts: 1781192846
+  video_id: 220
+  winner_idx: 1
+  candidates:
+  - formula_id: promise_payoff
+    hook: Знания о рисках AI важны… а в конце — способ защиты от них!
+    score: 5.33
+  - formula_id: two_camps
+    hook: 'Есть два типа людей: те, кто боится AI, и те, кто использует.'
+    score: 6.0
+- ts: 1781202133
+  video_id: 221
+  winner_idx: 1
+  candidates:
+  - formula_id: shock_stat
+    hook: 78% людей не знают, как защититься от влияния ИИ.
+    score: 7.0
+  - formula_id: personal_fail
+    hook: Я доверял AI без проверки, пока не потерял важные данные.
+    score: 7.33
+- ts: 1796466210
+  video_id: 222
+  winner_idx: 0
+  candidates:
+  - formula_id: prediction
+    hook: Через 5 лет большинство рабочих мест исчезнут из-за AI, если не подготовитесь.
+    score: 8.0
+  - formula_id: personal_fail
+    hook: Я доверял AI бездумно, пока не потерял важные данные.
+    score: 6.67
+- ts: 1796480318
+  video_id: 223
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что выгоднее: бесплатные токены для Claude Code или платные подписки? Ответ
+      удивит.'
+    score: 7.0
+  - formula_id: warning
+    hook: Если вы игнорируете бесплатные токены, остановитесь. Вот почему:.
+    score: 5.33
+- ts: 1796552876
+  video_id: 225
+  winner_idx: 1
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что удобнее: текстовый редактор или полноценный IDE? Ответ вас удивит!'
+    score: 6.0
+  - formula_id: time_bomb
+    hook: Угадай за 5 секунд, как MCP превращает Claude в IDE!
+    score: 7.0
+- ts: 1796554299
+  video_id: 226
+  winner_idx: 0
+  candidates:
+  - formula_id: quiz_pick
+    hook: 'Что эффективнее: три промпта для Claude или два часа свободного времени?'
+    score: 8.0
+  - formula_id: before_after
+    hook: Раньше я тратил часы на задачи, теперь экономлю 2 часа с Claude!
+    score: 7.0
+- ts: 1796555147
+  video_id: 227
+  winner_idx: 1
+  candidates:
+  - formula_id: counter_intuitive
+    hook: AI-агенты в 2026 году не заменят людей, а станут нашими партнерами.
+    score: 6.0
+  - formula_id: prediction
+    hook: Через 3 года AI-агенты заменят 90% рутинных профессий, потому что….
+    score: 7.67
+- ts: 1796556653
+  video_id: 228
+  winner_idx: 1
+  candidates:
+  - formula_id: before_after
+    hook: Раньше я терял время на поездки, потом пришёл AI, теперь всё идеально!
+    score: 5.67
+  - formula_id: secret_cost
+    hook: Каждый час без AI-агента крадет у вас 30 минут свободного времени.
+    score: 8.0
+- ts: 1796558050
+  video_id: 229
+  winner_idx: 0
+  candidates:
+  - formula_id: named_entity
+    hook: В 2022 году OpenAI представил GPT-3, изменивший правила игры в AI.
+    score: 6.0
+  - formula_id: i_was_today_old
+    hook: Я сегодня узнал, что AI-агенты могут обучаться быстрее людей.
+    score: 6.0

@@ -1,0 +1,732 @@
+topics:
+  # ══ HIGH-PRIORITY BATCH (data-driven, Jun 2026) ══
+  # AI-инструменты (promise_payoff / shock_stat хуки)
+  - topic: "Claude против GPT: кто пишет код быстрее за 60 секунд"
+    format_type: comparison
+    hook_style: shocking
+    content_type: comparison
+    cta_type: comment
+  - topic: "Один .cursorrules файл, который заменяет 100 строк конфига"
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: "Как MCP превращает Claude в полноценный IDE за 5 минут"
+    format_type: educational
+    hook_style: curiosity
+    content_type: fact
+    cta_type: follow
+  - topic: "3 промпта для Claude, которые экономят 2 часа в день"
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: "Gemini 3 Pro vs Claude Sonnet 4.5: разбор на реальном проекте"
+    format_type: comparison
+    hook_style: shocking
+    content_type: comparison
+    cta_type: comment
+  # Python + практика (before_after / shock_stat хуки)
+  - topic: "До и после: рефакторинг Python-скрипта с помощью Claude"
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: "80% разработчиков неправильно используют async/await в Python"
+    format_type: educational
+    hook_style: shocking
+    content_type: myth_busting
+    cta_type: comment
+  - topic: "Один декоратор Python, который заменяет 50 строк кода"
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: "Как Polars убивает Pandas в 2026 — цифры шокируют"
+    format_type: comparison
+    hook_style: shocking
+    content_type: comparison
+    cta_type: comment
+  - topic: "3 паттерна Python, которые отличают senior от junior"
+    format_type: educational
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  # Провокации / engagement (two_camps / personal_fail хуки)
+  - topic: "Я перестал писать тесты руками — вот что произошло"
+    format_type: educational
+    hook_style: relatable
+    content_type: fact
+    cta_type: comment
+  - topic: "Программисты vs AI: кто напишет API быстрее за 5 минут"
+    format_type: comparison
+    hook_style: shocking
+    content_type: comparison
+    cta_type: comment
+  - topic: "Почему я бросил VS Code ради Cursor за один вечер"
+    format_type: educational
+    hook_style: relatable
+    content_type: comparison
+    cta_type: follow
+  - topic: "Stack Overflow мёртв? Что говорят цифры 2026"
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: comment
+  - topic: "Разработчик 2026 vs разработчик 2020: 5 ключевых отличий"
+    format_type: comparison
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  # Тренды / хайп (named_entity хуки с высоким весом)
+  - topic: "Что такое Context Engineering и почему это важнее промпт-инжиниринга"
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: "OpenAI vs Anthropic: война за разработчиков в 2026"
+    format_type: comparison
+    hook_style: shocking
+    content_type: comparison
+    cta_type: comment
+  - topic: "Как AI-агенты уже автоматизируют 60% рутины на GitHub"
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: follow
+  - topic: "Microsoft только что убил классическую разработку — разбор"
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: comment
+  - topic: "Автономный AI-агент написал мне весь бэкенд за 30 минут"
+    format_type: educational
+    hook_style: relatable
+    content_type: fact
+    cta_type: comment
+  # ══ END HIGH-PRIORITY BATCH ══
+  - topic: Зачем разработчику Cursor вместо VS Code
+    format_type: tutorial
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: save
+  - topic: Один промпт, который ускоряет Claude в 3 раза
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему GPT-4 проигрывает Claude на коде
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: follow
+  - topic: Что такое RAG за 30 секунд
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: 3 декоратора Python, которые экономят часы
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Почему async в Python — не всегда быстрее
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Как читать чужой код за 5 минут
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Главная ошибка джуниора в коде на Python
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: follow
+  - topic: Почему senior пишет меньше кода, чем junior
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: comment
+  - topic: Что такое vector database простыми словами
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Когда стоит писать тесты, а когда — нет
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: Как один промпт превращает ChatGPT в эксперта
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Чем embeddings отличаются от обычных слов
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему Rust медленнее C для веб-серверов
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: 3 команды git, которые знает 1% разработчиков
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Что такое context window и почему 1M токенов это много
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Главное отличие fine-tuning от prompt engineering
+    format_type: educational
+    hook_style: question
+    content_type: comparison
+    cta_type: follow
+  - topic: "Лайфхак: как сократить промпт на 40% без потери качества"
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему регулярки — это плохой выбор в 2026
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что такое temperature в LLM на примере
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Один SQL-запрос, который ускоряет всё в 10 раз
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему f-strings быстрее .format() в Python
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: follow
+  - topic: Как Claude пишет код лучше, если дать ему инструменты
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: fact
+    cta_type: save
+  - topic: Что такое REST на самом деле
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 признака, что код пора рефакторить
+    format_type: educational
+    hook_style: relatable
+    content_type: list
+    cta_type: save
+  - topic: Почему Docker не панацея и где он замедляет
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что такое function calling и зачем он LLM
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Один файл .cursorrules, меняющий всё
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Главная разница между map и list comprehension
+    format_type: educational
+    hook_style: question
+    content_type: comparison
+    cta_type: follow
+  - topic: Что делать, если LLM начал галлюцинировать
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему GraphQL победил REST не везде
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: Как Mixtral обходит GPT при 10× меньше параметров
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: follow
+  - topic: 3 ошибки в работе с asyncio, которые делают все
+    format_type: educational
+    hook_style: shocking
+    content_type: list
+    cta_type: save
+  - topic: "Что лучше: Polars или Pandas в 2026"
+    format_type: educational
+    hook_style: question
+    content_type: comparison
+    cta_type: comment
+  - topic: Зачем разработчику mojo и почему это будущее
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему git rebase лучше merge (но не всегда)
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: Один трюк, который превращает Whisper в реальное время
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Что такое MCP и как он меняет работу с Claude
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему type hints в Python — это не просто стиль
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: Как один Stable Diffusion заменяет фотобанк
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Что общего у Postgres и Redis
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: follow
+  - topic: 3 способа дебажить промпт быстрее
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Почему монорепы возвращаются в 2026
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: comment
+  - topic: Что делает SQL-запрос медленным на 1ТБ
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Один паттерн error handling, экономящий часы
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: fact
+    cta_type: save
+  - topic: Почему YAGNI важнее DRY
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: Что такое context engineering простыми словами
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему AI-агенты в 2026 не заменили разработчиков
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Главная фишка нового Claude Sonnet 4.5
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: follow
+  - topic: 3 признака, что pull request примут с первого раза
+    format_type: tutorial
+    hook_style: relatable
+    content_type: list
+    cta_type: save
+  - topic: Как ставить задачу AI-агенту, чтобы он не ломал проект
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: fact
+    cta_type: save
+  - topic: Почему хороший промпт начинается с ограничений
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: 3 проверки перед тем, как принять код от нейросети
+    format_type: tutorial
+    hook_style: relatable
+    content_type: list
+    cta_type: save
+  - topic: Как использовать git diff как инструмент мышления
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: fact
+    cta_type: save
+  - topic: Почему маленькие pull request проходят ревью быстрее
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: Что такое idempotency простыми словами
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как не потерять данные при миграции базы
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему retry без backoff ломает продакшен
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 вопроса, которые надо задать перед рефакторингом
+    format_type: educational
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Как писать README, который реально читают
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему комментарии часто хуже хороших имён
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: comment
+  - topic: Что такое feature flag и зачем он нужен
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как выкатывать фичу без ночного пожара
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему staging никогда не равен production
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 метрики, которые важнее количества строк кода
+    format_type: educational
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Как объяснить технический долг менеджеру
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему quick fix почти всегда становится архитектурой
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что такое observability без сложных слов
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как логи спасают больше времени, чем дебаггер
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: save
+  - topic: 3 ошибки в логировании, которые мешают расследовать баги
+    format_type: educational
+    hook_style: shocking
+    content_type: list
+    cta_type: save
+  - topic: Почему print debugging всё ещё работает
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Как найти баг, если он появляется раз в неделю
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Что такое race condition на бытовом примере
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему sleep в тестах — скрытая мина
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 способа сделать flaky тест стабильным
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Как писать тест, который ловит реальный баг
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему 100% coverage не означает качество
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что тестировать в API в первую очередь
+    format_type: tutorial
+    hook_style: question
+    content_type: fact
+    cta_type: save
+  - topic: Как contract tests экономят недели интеграций
+    format_type: educational
+    hook_style: shocking
+    content_type: fact
+    cta_type: follow
+  - topic: 3 антипаттерна в REST API
+    format_type: educational
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Почему 404 и 400 нельзя путать
+    format_type: educational
+    hook_style: question
+    content_type: comparison
+    cta_type: follow
+  - topic: Как проектировать endpoint, который не стыдно поддерживать
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Что такое pagination и почему limit offset тормозит
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему cursor pagination лучше для больших лент
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: save
+  - topic: 3 признака, что база данных стала бутылочным горлышком
+    format_type: educational
+    hook_style: shocking
+    content_type: list
+    cta_type: save
+  - topic: Как индекс в Postgres ускоряет запрос без магии
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Почему индекс может замедлить запись в базу
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что такое EXPLAIN ANALYZE и когда его запускать
+    format_type: tutorial
+    hook_style: question
+    content_type: fact
+    cta_type: save
+  - topic: Как найти N+1 запрос за 60 секунд
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: 3 ошибки в кэшировании, которые делают систему медленнее
+    format_type: educational
+    hook_style: shocking
+    content_type: list
+    cta_type: save
+  - topic: Почему cache invalidation называют сложной проблемой
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как Redis превращается из ускорителя в проблему
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Что такое TTL и почему он спасает память
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как очередь задач разгружает веб-приложение
+    format_type: educational
+    hook_style: curiosity
+    content_type: fact
+    cta_type: follow
+  - topic: Почему background job должна быть повторяемой
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: save
+  - topic: 3 ошибки в Celery, которые встречаются в продакшене
+    format_type: educational
+    hook_style: relatable
+    content_type: list
+    cta_type: save
+  - topic: Что такое dead letter queue простыми словами
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как Dockerfile может ускорить сборку в 5 раз
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему один COPY ломает кэш Docker
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: save
+  - topic: 3 команды Docker, которые помогают дебажить контейнер
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Что такое healthcheck и почему он важнее статуса running
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: Как Kubernetes скрывает простые проблемы за сложными словами
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: Почему liveness и readiness probe нельзя путать
+    format_type: educational
+    hook_style: question
+    content_type: comparison
+    cta_type: save
+  - topic: 3 причины, почему деплой падает только в пятницу
+    format_type: educational
+    hook_style: relatable
+    content_type: list
+    cta_type: comment
+  - topic: Как сделать rollback план за 10 минут
+    format_type: tutorial
+    hook_style: shocking
+    content_type: fact
+    cta_type: save
+  - topic: Почему CI должен падать быстро
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: 3 проверки в CI, которые окупаются сразу
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Как pre-commit hooks защищают от глупых ошибок
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему линтер — это договор команды, а не придирка
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: comment
+  - topic: Что такое semantic versioning на пальцах
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как changelog снижает количество вопросов после релиза
+    format_type: educational
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: 3 способа писать задачи так, чтобы их не переделывали
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Почему acceptance criteria важнее длинного описания
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: comparison
+    cta_type: follow
+  - topic: Как оценивать задачу, если требований почти нет
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему senior сначала удаляет неопределённость, а потом пишет код
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: comment
+  - topic: 3 сигнала, что задачу надо остановить и уточнить
+    format_type: educational
+    hook_style: curiosity
+    content_type: list
+    cta_type: save
+  - topic: Как AI помогает писать тест-кейсы без фантазий
+    format_type: tutorial
+    hook_style: question
+    content_type: fact
+    cta_type: save
+  - topic: Почему нейросети опасно давать слишком широкий контекст
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 способа уменьшить галлюцинации в кодогенерации
+    format_type: tutorial
+    hook_style: shocking
+    content_type: list
+    cta_type: save
+  - topic: Как просить LLM сначала найти файлы, а потом писать код
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: fact
+    cta_type: save
+  - topic: Почему AI-ассистент должен читать ошибки, а не угадывать
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: fact
+    cta_type: follow
+  - topic: Что такое tool use в AI-агентах на примере IDE
+    format_type: educational
+    hook_style: question
+    content_type: fact
+    cta_type: follow
+  - topic: Как разбить большую задачу для AI на безопасные шаги
+    format_type: tutorial
+    hook_style: relatable
+    content_type: fact
+    cta_type: save
+  - topic: Почему автогенерация кода без тестов — лотерея
+    format_type: educational
+    hook_style: counter_intuitive
+    content_type: myth_busting
+    cta_type: comment
+  - topic: 3 промпта для ревью pull request
+    format_type: tutorial
+    hook_style: curiosity
+    content_type: list
+    cta_type: save

@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1779966065,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.88,
+    "video_duration_s": 37.79,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows hands typing on a keyboard while narrator discusses GitHub failures, which is somewhat relevant but lacks specific context",
+      "frame 2 shows the moon, which is unrelated to the topic of GitHub and server issues",
+      "frame 3 shows a person at a computer but does not visually connect to the specific server issues mentioned in the narration",
+      "frame 4 is a generic call to action and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows hands typing on a keyboard while narrator discusses GitHub failures, which is somewhat relevant but lacks specific context; frame 2 shows the moon, which is unrelated to the topic of GitHub and server issues; frame 3 shows a person at a computer but does not visually connect to the specific server issues mentioned in the narration",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows hands typing on a keyboard while narrator discusses GitHub failures, which is somewhat relevant but lacks specific context",
+            "frame 2 shows the moon, which is unrelated to the topic of GitHub and server issues",
+            "frame 3 shows a person at a computer but does not visually connect to the specific server issues mentioned in the narration",
+            "frame 4 is a generic call to action and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

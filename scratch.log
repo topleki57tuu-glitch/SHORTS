@@ -1,0 +1,200 @@
+2026-06-10 13:16:10 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 2/3 in 4s
+2026-06-10 13:16:15 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 3/3 in 8s
+2026-06-10 13:16:15 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:20:58 | INFO     | __main__:main:250 - Starting AI Shorts Factory
+2026-06-10 13:20:58 | INFO     | core.heartbeat:start_background:85 - heartbeat: writing D:\SHORTS\logs\heartbeat.txt every 30s
+2026-06-10 13:20:58 | INFO     | __main__:_run_dashboard:235 - Dashboard: starting on http://127.0.0.1:8765 (workspace=default)
+2026-06-10 13:20:58 | INFO     | core.db:create_tables:40 - Database tables created successfully
+2026-06-10 13:20:58 | INFO     | core.telegram_bot:setup_commands_menu:439 - telegram_bot: command menu registered
+2026-06-10 13:20:58 | INFO     | core.telegram_bot:start_background:613 - telegram_bot: long-poll thread started (DM auto-engagement)
+2026-06-10 13:20:58 | INFO     | core.pipeline:initialize:51 - Initializing pipeline...
+2026-06-10 13:20:58 | INFO     | core.db:create_tables:40 - Database tables created successfully
+2026-06-10 13:20:58 | WARNING  | core.pipeline:_reset_zombie_tasks:69 - Pipeline: reset 1 zombie in_progress task(s) -> pending
+2026-06-10 13:20:59 | INFO     | core.scheduler:start:31 - Scheduler started
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:60 - Scheduled content generation every 144min (±15min jitter); first run: now
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:74 - Scheduled topic-performance refresh every 6h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:85 - Scheduled weekly report every 7d
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:98 - Scheduled weekly recap Short every 7d
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:111 - Scheduled title A/B swap every 1h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:123 - Scheduled publish-timing learner every 24h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:135 - Scheduled reply-to-viral mining every 24h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:147 - Scheduled comment-topic mining every 12h
+2026-06-10 13:20:59 | WARNING  | core.scheduler:_schedule_periodic_tasks:165 - competitor_mining not available: cannot import name 'YouTubeStats' from 'core.youtube_stats' (D:\SHORTS\core\youtube_stats.py)
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:177 - Scheduled thumbnail re-roll every 2h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:191 - Scheduled disk hygiene every 24h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:205 - Scheduled daily AI-news digest
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:217 - Scheduled experiments tick every 12h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:229 - Scheduled daily backup
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:243 - Scheduled health monitor every 15min
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:256 - Scheduled auto-remix sweep every 24h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:283 - Scheduled trending-audio refresh every 12h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:323 - Scheduled comment-pin sweep every 4h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:335 - Scheduled revenue tracker refresh every 12h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:348 - Scheduled viral-loop scan every 30min
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:360 - Scheduled reply→topic feed every 12h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:372 - Scheduled niche-pivot detector every 24h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:384 - Scheduled milestone watcher every 6h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:408 - Scheduled channel-trailer refresh every 7d
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:420 - Scheduled anomaly scan every 4h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:432 - Scheduled daily ops digest
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:444 - Scheduled A/B hook-length refresh nightly
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:456 - Scheduled topic clusters nightly
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:468 - Scheduled audience persona learning daily
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:480 - Scheduled view predictor refit daily
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:492 - Scheduled hindsight hook refresh daily
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:504 - Scheduled content gap finder every 12h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:516 - Scheduled comment-bait weight refresh every 6h
+2026-06-10 13:20:59 | INFO     | core.scheduler:_schedule_periodic_tasks:528 - Scheduled sponsor-slot snapshot every 6h
+2026-06-10 13:20:59 | INFO     | core.pipeline:initialize:56 - Pipeline initialized successfully
+2026-06-10 13:20:59 | INFO     | core.pipeline:run:107 - Pipeline started
+2026-06-10 13:20:59 | INFO     | core.pipeline:process_tasks:144 - Processing 3 pending tasks
+2026-06-10 13:20:59 | INFO     | core.pipeline:execute_task:149 - Executing task 396: generate
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:234 - [task 396] generate_full for topic: Как защититься от негативных последствий AI: Практические советы
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:246 - [task 396] resume: found existing video 218 (status=VideoStatus.FAILED, has_script=True, has_audio=True, has_video=False)
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:287 - [task 396] resume: reusing existing script (461 chars)
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:503 - [task 396] retention skeleton: 6/8 ({'hook': 1, 'pattern_interrupt': 1, 'open_loop': 0, 'fast_cuts': 1, 'micro_conflicts': 1, 'emotional_spike': 1, 'reveal_delay': 0, 'loop_ending': 1})
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:573 - [task 396] controversy: score=1 method=heuristic ok=True
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:616 - [task 396] resume: reusing existing TTS audio (3030KB)
+2026-06-10 13:21:03 | INFO     | core.pipeline:generate_full:678 - [task 396] 7 narrative beats
+2026-06-10 13:21:09 | INFO     | core.visual_keywords:scene_keywords:154 - Scene keywords (7): ['programmer coding on laptop', 'data analysis on screen', 'AI risk management dashboard', 'team collaboration meeting screen', 'data manipulation visualization screen', 'information verification process screen', 'critical thinking on laptop']
+2026-06-10 13:21:09 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'programmer coding on laptop'
+2026-06-10 13:21:09 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'data analysis on screen'
+2026-06-10 13:21:09 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'AI risk management dashboard'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'programmer coding on laptop' -> 'programmer coding on'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data analysis on screen' -> 'data analysis on'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'programmer coding on laptop' -> 'programmer coding'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data analysis on screen' -> 'data analysis'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'programmer coding on laptop' -> 'programmer'
+2026-06-10 13:21:10 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data analysis on screen' -> 'data'
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:149 - Pexels: page-rotate for 'programmer coding on laptop' page=4
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:149 - Pexels: page-rotate for 'data analysis on screen' page=2
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'AI risk management dashboard' -> 'AI risk management'
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:164 - Pexels: no fresh clips for 'programmer coding on laptop' or its variants; allowing reuse
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:164 - Pexels: no fresh clips for 'data analysis on screen' or its variants; allowing reuse
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s0.mp4
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s1.mp4
+2026-06-10 13:21:11 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s2.mp4
+2026-06-10 13:21:15 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 2.86s
+2026-06-10 13:21:15 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'team collaboration meeting screen'
+2026-06-10 13:21:16 | INFO     | core.pexels_service:fetch:126 - Pexels: deeper-pool hit for 'team collaboration meeting screen' (positions 8..25)
+2026-06-10 13:21:16 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s3.mp4
+2026-06-10 13:21:18 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 5.87s
+2026-06-10 13:21:18 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'data manipulation visualization screen'
+2026-06-10 13:21:19 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data manipulation visualization screen' -> 'data manipulation visualization'
+2026-06-10 13:21:19 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data manipulation visualization screen' -> 'data manipulation'
+2026-06-10 13:21:20 | INFO     | core.pexels_service:fetch:133 - Pexels: broadening 'data manipulation visualization screen' -> 'data'
+2026-06-10 13:21:20 | INFO     | core.pexels_service:fetch:149 - Pexels: page-rotate for 'data manipulation visualization screen' page=3
+2026-06-10 13:21:21 | INFO     | core.pexels_service:fetch:164 - Pexels: no fresh clips for 'data manipulation visualization screen' or its variants; allowing reuse
+2026-06-10 13:21:21 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s4.mp4
+2026-06-10 13:21:21 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 8.97s
+2026-06-10 13:21:21 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'information verification process screen'
+2026-06-10 13:21:22 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s5.mp4
+2026-06-10 13:21:25 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 6.04s
+2026-06-10 13:21:25 | INFO     | core.pexels_service:fetch:75 - Pexels: searching 'critical thinking on laptop'
+2026-06-10 13:21:25 | INFO     | core.pexels_service:fetch:182 - Pexels: downloading 540x960 -> pexels_218_s6.mp4
+2026-06-10 13:21:28 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 3.39s
+2026-06-10 13:21:31 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 9.61s
+2026-06-10 13:21:34 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_one took 6.62s
+2026-06-10 13:21:38 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.broll_fetch_all took 25.13s
+2026-06-10 13:21:38 | INFO     | core.transcriber:_try_load_sidecar:62 - transcriber: using 67 word timings from sidecar video_218.words.json (source=elevenlabs, speed=1.05); skipping Whisper
+2026-06-10 13:21:41 | INFO     | core.transcript_align:align_words:223 - transcript_align: snapped 1/67 Whisper words to script (min_similarity=0.62)
+2026-06-10 13:21:41 | INFO     | core.captions:write_srt_for_video:122 - captions: wrote D:\SHORTS\output\audio\video_218.srt (67 words, lang=ru)
+2026-06-10 13:21:45 | INFO     | core.upcoming_teaser:get_upcoming_card:162 - upcoming_teaser: card from queue -> 'Claude против GPT: кто пишет код быстрее за 60 секунд'
+2026-06-10 13:21:45 | INFO     | core.video_composer:compose:1165 - Video: composing video 218 (scenes=7)
+2026-06-10 13:21:46 | INFO     | core.music_mood:pick_music:182 - Music mood: hook='curiosity' fmt='educational' -> genre='synthwave' (unpenalized) track='avigeiaavetian_hologram_signal_synthwave.mp3' (w=0.45)
+2026-06-10 13:21:46 | INFO     | core.audio_duck:duck_music:82 - audio_duck: ducked music -> video_218_music.wav
+2026-06-10 13:21:46 | INFO     | core.video_composer:compose:1306 - Music: mixed 'avigeiaavetian_hologram_signal_synthwave.mp3' (sidechain-ducked)
+2026-06-10 13:21:46 | INFO     | core.video_composer:compose:1340 - SFX: placed 2 on numeric words
+2026-06-10 13:21:47 | INFO     | core.cut_sfx:place_at_boundaries:102 - cut_sfx: placed 6/6 boundary SFX (vol=0.30, gap≥0.6s)
+2026-06-10 13:21:47 | INFO     | core.video_composer:compose:1394 - Intro SFX: 'dragon-studio-simple-whoosh-382724.mp3' at vol=0.7
+2026-06-10 13:21:47 | DEBUG    | core.sfx_overlay:build_sfx_audio_clips:377 - sfx_overlay: text_reveal keyboard → 1 events (skipped 0: no matching SFX)
+2026-06-10 13:21:47 | DEBUG    | core.sfx_overlay:build_sfx_audio_clips:405 - sfx_overlay: pattern_interrupt SFX → 3 events (skipped 0: no matching SFX)
+2026-06-10 13:21:47 | DEBUG    | core.sfx_overlay:build_sfx_audio_clips:443 - sfx_overlay: riser+impact → 2 candidates, 0 clips placed
+2026-06-10 13:21:47 | INFO     | core.sfx_overlay:build_sfx_audio_clips:451 - sfx_overlay: placed 4 overlay-triggered SFX (doodle/reveal/interrupt/riser+impact)
+2026-06-10 13:21:47 | INFO     | core.video_composer:compose:1429 - Video: bg = 5.4s, 2.7s, 2.4s, 15.2s, 2.2s, 1.9s, 5.4s (semantic)
+2026-06-10 13:21:47 | DEBUG    | core.beat_sync:detect_beats:46 - beat_sync: librosa unavailable; skipping detection
+2026-06-10 13:21:47 | INFO     | core.video_composer:compose:1480 - Video: cut-velocity — first scene clamped to 1.8s (donated 3.6s to scene 2)
+2026-06-10 13:21:48 | WARNING  | core.rapid_cut:plan_offsets:111 - rapid_cut: source 'pexels_218_s3.mp4' too short (10.7s) for 15.2s scene — falling back to single hold (visual change rate may suffer)
+2026-06-10 13:22:10 | INFO     | core.step_timer:_record:81 - step_timer: compose.prebake_bg took 18.39s
+2026-06-10 13:22:10 | INFO     | core.video_composer:compose:1632 - BG pre-baked via ffmpeg: scenes=7 ken_burns=pan_right palette=neon_purple transition=cut karaoke=moviepy -> _bg_prebake_218.mp4
+2026-06-10 13:22:11 | INFO     | core.video_composer:_build_karaoke_clips:733 - Karaoke: unified layer (67 active ranges, 67 unique frames cached)
+2026-06-10 13:22:12 | INFO     | core.stat_card:build_overlays:378 - stat_card: headliner=80.0% at t=18.98s
+2026-06-10 13:22:12 | INFO     | core.question_sting:build_overlays:222 - question_sting: placed 1 stings at 26.87s
+2026-06-10 13:22:12 | INFO     | core.impact_frame:build_overlays:228 - impact_frame: placed 2 flashes at 2.50s, 30.28s
+2026-06-10 13:22:13 | INFO     | core.word_burst:build_overlays:199 - word_burst: placed 3 bursts (['3', '60–80%', 'всегда'])
+2026-06-10 13:22:13 | INFO     | core.keyword_cutaway:build_overlays:158 - keyword_cutaway: placed 3 flashes (['3', 'Важно', '60–80%'])
+2026-06-10 13:22:15 | INFO     | core.text_reveal:build_overlays:407 - text_reveal: placed 1 reveal(s): 3.2s='Например, около 60–80% компани'
+2026-06-10 13:22:15 | INFO     | core.citation_overlay:build_overlays:257 - citation_overlay: placed 1 citation(s): 5.0s=Habr · Локальный запуск…
+2026-06-10 13:22:15 | INFO     | core.dynamic_zoom:apply_dynamic_zoom:251 - dynamic_zoom: 3 scale-cuts at [5.4, 8.1, 10.5, 18.1, 25.7, 27.9] (zoom=1.12x, min_gap=2.0s)
+2026-06-10 13:22:16 | INFO     | core.loop_ending:build_overlay:80 - loop_ending: morphed last 0.45s → first-frame snapshot
+2026-06-10 13:22:18 | INFO     | core.next_video_teaser:build_overlay:197 - next_video_teaser: overlay built from 'video_213.mp4' (3 frames, 1.6s)
+2026-06-10 13:22:18 | INFO     | core.replay_bait:build_overlay:115 - replay_bait: outro 'Кто заметил подвох? Пересмотри ↺' at last 1.00s
+2026-06-10 13:22:18 | INFO     | core.speed_ramp:build_overlays:141 - speed_ramp: placed 1 freeze-frames at [18.98]
+2026-06-10 13:22:19 | INFO     | core.pattern_interrupt:build_overlays:166 - pattern_interrupt: placed 3 interrupts at [4.5, 9.0, 13.5] (styles=alternating glitch/flash)
+2026-06-10 13:22:19 | DEBUG    | core.quiz_card:build_quiz_overlay:330 - quiz_card: no quiz data found in script, skipping
+2026-06-10 13:22:19 | INFO     | core.video_composer:compose:2784 - Stop-scroll opener: variant=split_diag 0.60s '3 ошибки, которые большинство людей сове'
+2026-06-10 13:22:19 | INFO     | core.video_composer:compose:2804 - Brand stamp: 1.50s
+2026-06-10 13:22:20 | DEBUG    | core.subscribe_cta:create_subscribe_overlay:142 - subscribe_cta: created overlay (dur=2.0s, sfx=no)
+2026-06-10 13:22:20 | INFO     | core.subscribe_cta:add_subscribe_cta_to_video:240 - subscribe_cta: added to video at t=35.3s
+2026-06-10 13:22:20 | INFO     | core.video_composer:compose:2820 - Subscribe CTA: added at end (2.0s)
+2026-06-10 13:22:20 | INFO     | core.video_composer:compose:2855 - Encode: NVENC (h264_nvenc preset=p5 cq=23)
+2026-06-10 13:23:00 | INFO     | core.analytics_persist:refresh_video_analytics:130 - analytics_persist: updated 145/152 videos
+2026-06-10 13:23:00 | INFO     | core.cta_optimizer:refresh_weights:173 - cta_optimizer: weights refreshed: {'save_share': 0.0, 'sub_daily': 0.021, 'sub_smart': 0.002, 'sub_part2': 0.007, 'comm_share_case': 0.003, 'comm_disagree': 0.003, 'sub_miss': 0.0, 'share_team': 0.005, 'share_friend': 0.008, 'save_later': 0.0, 'comm_opinion': 0.002}
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: cta movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.viral_templates:refresh_weights:128 - viral_templates: weights refreshed: {'pov_protagonist': 0.527, 'nobody_talks_about': 0.527, 'did_you_know': 0.468, 'i_was_wrong': 0.587, 'wait_for_it': 0.645, 'contrarian_claim': 0.607, 'stop_scrolling': 0.476, 'things_only_x_notice': 0.53, 'outdated_in_year': 0.388, 'stop_doing_x': 0.578, 'lifehack': 0.655, 'checklist': 0.802, 'youre_doing_it_wrong': 0.425}
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: viral_template movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.hook_perf:refresh_weights:202 - hook_perf weights refreshed: {'counter_intuitive': 0.262, 'personal_fail': 0.308, 'prediction': 0.271, 'three_mistakes': 0.287, 'shock_stat': 0.333, 'named_entity': 0.224, 'time_bomb': 0.262, 'forbidden_trick': 0.171, 'before_after': 0.334, 'quiz_pick': 0.273, 'secret_cost': 0.28, 'math_check': 0.236, 'i_was_today_old': 0.296, 'promise_payoff': 0.388, 'two_camps': 0.328, 'tier_list': 0.165, 'wait_what': 0.177, 'checklist_n': 0.162, 'x_is_dead': 0.235, 'everyone_wrong': 0.159, 'youre_in_year': 0.129, 'lifehack_payoff': 0.184}
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: hook_formula movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.transitions:refresh_weights:111 - transitions: weights refreshed: {'cut': 0.547}
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: transition movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.ken_burns:refresh_weights:116 - ken_burns: weights refreshed: {'pan_right': 0.518, 'zoom_out_center': 0.538, 'pan_left': 0.606, 'ken_burns_diagonal': 0.58, 'pan_up': 0.5, 'zoom_in_center': 0.497}
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: ken_burns movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: title movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:00 | INFO     | core.music_perf:refresh_weights:124 - music_perf: refreshed 10 weighted tracks; top: [('paulyudin_cinematic_trailer_cinematic_trailer.mp3', 1.0), ('absolutesound_corporate_music_background.mp3', 1.0), ('nastelbom_epic_cinematic.mp3', 0.9892)]
+2026-06-10 13:23:00 | INFO     | core.meta_bandit:observe:207 - meta_bandit: music movement=0.000 epsilon -> 0.056
+2026-06-10 13:23:00 | INFO     | core.broll_perf:refresh_weights:135 - broll_perf weights refreshed: 28 keywords scored
+2026-06-10 13:23:01 | INFO     | core.meta_bandit:observe:207 - meta_bandit: broll movement=0.000 epsilon -> 0.055
+2026-06-10 13:23:01 | INFO     | core.visual_hook:refresh_weights:130 - visual_hook: weights refreshed: {'slide_in_text': 0.549, 'zoom_pulse': 0.509, 'static_pop': 0.565, 'flash_invert': 0.622, 'split_diag': 0.526}
+2026-06-10 13:23:01 | INFO     | core.meta_bandit:observe:207 - meta_bandit: visual_hook movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:01 | INFO     | core.meta_bandit:observe:207 - meta_bandit: comment_bait movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:01 | INFO     | core.meta_bandit:observe:207 - meta_bandit: hook_length movement=0.000 epsilon -> 0.050
+2026-06-10 13:23:01 | INFO     | core.overlay_bandits:_refresh_one:323 - overlay_bandits[quiz_card]: refreshed (on n=34 mean=41.5%, off n=30 mean=35.9%) -> p_on=0.67
+2026-06-10 13:23:01 | INFO     | core.overlay_bandits:_refresh_one:323 - overlay_bandits[audio_waveform]: refreshed (on n=28 mean=35.6%, off n=36 mean=41.4%) -> p_on=0.33
+2026-06-10 13:23:01 | INFO     | core.overlay_bandits:_refresh_one:323 - overlay_bandits[neon_glow]: refreshed (on n=30 mean=40.7%, off n=34 mean=37.3%) -> p_on=0.60
+2026-06-10 13:23:01 | INFO     | core.overlay_bandits:_refresh_one:323 - overlay_bandits[split_screen]: refreshed (on n=13 mean=37.1%, off n=51 mean=39.3%) -> p_on=0.43
+2026-06-10 13:23:01 | INFO     | core.meta_bandit:observe:207 - meta_bandit: overlays movement=0.000 epsilon -> 0.054
+2026-06-10 13:23:01 | INFO     | core.bandit_feedback:refresh_all:109 - bandit_feedback: refreshed 12/12 bandits (0 skipped)
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: cta top -> sub_daily=0.02, share_friend=0.01, sub_part2=0.01
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: viral_template top -> checklist=0.80, lifehack=0.66, wait_for_it=0.65
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: hook_formula top -> promise_payoff=0.39, before_after=0.33, shock_stat=0.33
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: transition top -> cut=0.55
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: ken_burns top -> pan_left=0.61, ken_burns_diagonal=0.58, zoom_out_center=0.54
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: music top -> paulyudin_cinematic_trailer_cinematic_trailer.mp3=1.00, absolutesound_corporate_music_background.mp3=1.00, nastelbom_epic_cinematic.mp3=0.99
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: broll top -> programmer coding=0.97, subscribe to channel=0.86, data processing=0.74
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: visual_hook top -> flash_invert=0.62, static_pop=0.56, slide_in_text=0.55
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: comment_bait top -> agree_disagree=0.00, challenge_try=0.00, more_examples=0.00
+2026-06-10 13:23:01 | DEBUG    | core.bandit_feedback:refresh_all:122 - bandit_feedback: hook_length top -> 18=1.00, 26=0.97, 15=0.37
+2026-06-10 13:23:01 | INFO     | core.regression_guard:log_evaluation:243 - regression_guard: ok — not enough config history yet (1 distinct hash(es))
+2026-06-10 13:23:01 | INFO     | core.topic_performance:refresh_banlist:188 - topic banlist updated: banned=4 favored=44 weighted=116
+2026-06-10 13:23:01 | INFO     | core.hook_perf:refresh_weights:202 - hook_perf weights refreshed: {'counter_intuitive': 0.262, 'personal_fail': 0.308, 'prediction': 0.271, 'three_mistakes': 0.287, 'shock_stat': 0.333, 'named_entity': 0.224, 'time_bomb': 0.262, 'forbidden_trick': 0.171, 'before_after': 0.334, 'quiz_pick': 0.273, 'secret_cost': 0.28, 'math_check': 0.236, 'i_was_today_old': 0.296, 'promise_payoff': 0.388, 'two_camps': 0.328, 'tier_list': 0.165, 'wait_what': 0.177, 'checklist_n': 0.162, 'x_is_dead': 0.235, 'everyone_wrong': 0.159, 'youre_in_year': 0.129, 'lifehack_payoff': 0.184}
+2026-06-10 13:23:01 | INFO     | core.cta_optimizer:refresh_weights:173 - cta_optimizer: weights refreshed: {'save_share': 0.0, 'sub_daily': 0.021, 'sub_smart': 0.002, 'sub_part2': 0.007, 'comm_share_case': 0.003, 'comm_disagree': 0.003, 'sub_miss': 0.0, 'share_team': 0.005, 'share_friend': 0.008, 'save_later': 0.0, 'comm_opinion': 0.002}
+2026-06-10 13:23:01 | INFO     | core.visual_hook:refresh_weights:130 - visual_hook: weights refreshed: {'slide_in_text': 0.549, 'zoom_pulse': 0.509, 'static_pop': 0.565, 'flash_invert': 0.622, 'split_diag': 0.526}
+2026-06-10 13:23:01 | INFO     | core.viral_templates:refresh_weights:128 - viral_templates: weights refreshed: {'pov_protagonist': 0.527, 'nobody_talks_about': 0.527, 'did_you_know': 0.468, 'i_was_wrong': 0.587, 'wait_for_it': 0.645, 'contrarian_claim': 0.607, 'stop_scrolling': 0.476, 'things_only_x_notice': 0.53, 'outdated_in_year': 0.388, 'stop_doing_x': 0.578, 'lifehack': 0.655, 'checklist': 0.802, 'youre_doing_it_wrong': 0.425}
+2026-06-10 13:23:01 | INFO     | core.transitions:refresh_weights:111 - transitions: weights refreshed: {'cut': 0.547}
+2026-06-10 13:23:01 | INFO     | core.ken_burns:refresh_weights:116 - ken_burns: weights refreshed: {'pan_right': 0.518, 'zoom_out_center': 0.538, 'pan_left': 0.606, 'ken_burns_diagonal': 0.58, 'pan_up': 0.5, 'zoom_in_center': 0.497}
+2026-06-10 13:23:02 | INFO     | core.broll_perf:refresh_weights:135 - broll_perf weights refreshed: 28 keywords scored
+2026-06-10 13:23:02 | INFO     | core.music_perf:refresh_weights:124 - music_perf: refreshed 10 weighted tracks; top: [('paulyudin_cinematic_trailer_cinematic_trailer.mp3', 1.0), ('absolutesound_corporate_music_background.mp3', 1.0), ('nastelbom_epic_cinematic.mp3', 0.9892)]
+2026-06-10 13:26:56 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:26:56 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:26:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 2/3 in 4s
+2026-06-10 13:26:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:27:55 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-10 13:27:55 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-10 13:27:55 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-10 13:27:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:27:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 2/3 in 4s
+2026-06-10 13:30:59 | INFO     | core.title_ab:maybe_swap_titles:206 - title_ab cycle: {'checked': 0, 'swapped': 0, 'skipped_low_age': 152, 'skipped_capped': 0}
+2026-06-10 13:32:09 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-10 13:33:08 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-10 13:33:08 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-10 13:33:08 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s

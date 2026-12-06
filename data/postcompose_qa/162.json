@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780391673,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 30.45,
+    "video_duration_s": 32.38,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person but does not visually represent the concept of B-tier or qualifications",
+      "frame 2 shows hands typing but does not connect to the narrator's mention of Claude causing doubt in qualifications",
+      "frame 3 shows a person looking away from the screen, which does not align with the discussion about documentation and understanding capabilities",
+      "frame 4 is unrelated to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

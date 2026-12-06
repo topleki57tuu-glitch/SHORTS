@@ -1,0 +1,52 @@
+[
+  {
+    "ts": 1780471028,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 32.69,
+    "video_duration_s": 34.63,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.2,
+    "vlm_issues": [
+      "frame 1 shows a person with a laptop but does not visually represent the concept of indexing in SQL",
+      "frame 2 features a car interior, which is unrelated to SQL indexing",
+      "frame 3 shows a person holding a poster, which does not connect to the topic of SQL or indexing",
+      "frame 4 is a generic outro with no relevant content related to the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.20 below block threshold 0.40: frame 1 shows a person with a laptop but does not visually represent the concept of indexing in SQL; frame 2 features a car interior, which is unrelated to SQL indexing; frame 3 shows a person holding a poster, which does not connect to the topic of SQL or indexing",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.2,
+          "issues": [
+            "frame 1 shows a person with a laptop but does not visually represent the concept of indexing in SQL",
+            "frame 2 features a car interior, which is unrelated to SQL indexing",
+            "frame 3 shows a person holding a poster, which does not connect to the topic of SQL or indexing",
+            "frame 4 is a generic outro with no relevant content related to the narration"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1780472060,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.69,
+    "video_duration_s": 34.63,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a cityscape while discussing query speed, which is not directly related",
+      "frame 2 shows 'REVENUE' which does not match the context of SQL indexes",
+      "frame 3 shows a street scene that does not illustrate the concept of indexes or query optimization",
+      "frame 4 is unrelated to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

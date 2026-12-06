@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Cover — 100 промптов</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1a1a1a; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  }
+  .cover {
+    width: 1280px; height: 720px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(0,255,209,0.18), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(255,61,139,0.22), transparent 50%),
+      linear-gradient(135deg, #0a0a18 0%, #14142b 50%, #0a0a18 100%);
+    color: #fff;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,0,0,0.7);
+  }
+  .cover::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 39px,
+        rgba(255,255,255,0.03) 39px 40px
+      );
+    pointer-events: none;
+  }
+  .badge {
+    color: #00ffd1; font-size: 14pt; letter-spacing: 8px;
+    font-weight: 600; margin-bottom: 24px; text-transform: uppercase;
+    border: 1px solid rgba(0,255,209,0.4);
+    padding: 8px 20px; border-radius: 4px;
+  }
+  h1 {
+    font-size: 110pt; font-weight: 900; margin: 0;
+    letter-spacing: -3px; line-height: 0.95;
+    background: linear-gradient(180deg, #fff 0%, #c9c9d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    font-size: 28pt; color: #fff; margin: 14px 0 6px;
+    letter-spacing: 6px; font-weight: 500; text-transform: uppercase;
+  }
+  .year {
+    color: #ff3d8b; font-size: 96pt; font-weight: 900;
+    margin: 16px 0 0; letter-spacing: -3px; line-height: 1;
+    text-shadow: 0 0 30px rgba(255,61,139,0.4);
+  }
+  .tools {
+    color: #c9c9d6; font-size: 16pt; margin-top: 36px;
+    letter-spacing: 6px; font-weight: 500;
+  }
+  .tools span { color: #00ffd1; margin: 0 14px; font-weight: 700; }
+  .corner {
+    position: absolute; top: 30px; right: 40px;
+    color: rgba(255,255,255,0.4); font-size: 11pt;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;
+  }
+  .price {
+    position: absolute; bottom: 30px; right: 40px;
+    color: #00ffd1; font-size: 22pt; font-weight: 800;
+    border: 2px solid #00ffd1; padding: 8px 18px; border-radius: 4px;
+    transform: rotate(-3deg);
+  }
+  .author {
+    position: absolute; bottom: 30px; left: 40px;
+    color: rgba(255,255,255,0.5); font-size: 11pt; letter-spacing: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .hint {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    color: #888; font-size: 11pt; background: #000; padding: 8px 14px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="corner">// AI · CODE · 2026</div>
+    <div class="badge">PROMPT PACK</div>
+    <h1>100 ПРОМПТОВ</h1>
+    <div class="sub">для разработчика</div>
+    <div class="year">2026</div>
+    <div class="tools">CURSOR<span>·</span>CLAUDE<span>·</span>GPT</div>
+    <div class="author">@AIDEVSHORTS</div>
+    <div class="price">$9</div>
+  </div>
+  <div class="hint">
+    Сохрани: правый клик → "Сделать снимок" /
+    Win+Shift+S → выдели обложку → сохрани как cover.png
+  </div>
+</body></html>

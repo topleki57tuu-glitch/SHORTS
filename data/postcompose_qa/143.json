@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781101631,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.72,
+    "video_duration_s": 36.75,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows code but does not visually represent the context of antivirus recognition",
+      "frame 2 features a person using a laptop but does not relate to the discussion of false positives in antivirus software",
+      "frame 3 shows a camera setup, which is unrelated to the topic of programming and libraries",
+      "frame 4 is a call to action but does not connect to the preceding content about programming advice"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

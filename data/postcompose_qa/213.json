@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780995030,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 29.15,
+    "video_duration_s": 31.08,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person using a phone, which aligns with the mention of technology dependence, but lacks specific context about checking the phone every minute.",
+      "frame 2 features a man with a phone but does not visually represent the statistic about 60-80% of people checking their phones every minute.",
+      "frame 3 discusses AI changing decision-making but shows a meeting context that does not directly relate to the narrator's point about AI's impact on perception.",
+      "frame 4 is unrelated to the narration and serves as a call to action rather than supporting the main message."
+    ],
+    "vlm_cost_usd": 0.00182,
+    "anomalies": []
+  }
+]

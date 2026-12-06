@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1781098072,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.45,
+    "video_duration_s": 36.46,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows code on a screen but does not visually represent the time-saving aspect mentioned in the narration",
+      "frame 2 features a person with a VR headset, which does not relate to prototyping models or AI tools",
+      "frame 3 shows a meeting but does not connect to the discussion of free AI platforms or prototyping",
+      "frame 4 displays a computer screen with photo editing software, which is unrelated to programming or AI tools"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows code on a screen but does not visually represent the time-saving aspect mentioned in the narration; frame 2 features a person with a VR headset, which does not relate to prototyping models or AI tools; frame 3 shows a meeting but does not connect to the discussion of free AI platforms or prototyping",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows code on a screen but does not visually represent the time-saving aspect mentioned in the narration",
+            "frame 2 features a person with a VR headset, which does not relate to prototyping models or AI tools",
+            "frame 3 shows a meeting but does not connect to the discussion of free AI platforms or prototyping",
+            "frame 4 displays a computer screen with photo editing software, which is unrelated to programming or AI tools"
+          ]
+        }
+      }
+    ]
+  }
+]

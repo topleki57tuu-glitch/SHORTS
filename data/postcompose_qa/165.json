@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780426620,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 43.66,
+    "video_duration_s": 45.58,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.8,
+    "vlm_issues": [
+      "frame 1 shows code but does not visually represent the time wasted on incorrect SQL queries",
+      "frame 2 shows an INSERT command but does not include context for other SQL commands mentioned",
+      "frame 3 does not visually connect to the discussion about SQL commands and their functions"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

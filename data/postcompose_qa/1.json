@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1781090793,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 28.66,
+    "video_duration_s": 28.68,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a cityscape but does not visually represent lightning or temperature",
+      "frame 2 shows a red light instead of clouds accumulating static electricity",
+      "frame 3 shows unrelated images and a person working, not related to energy release from lightning",
+      "frame 4 is a generic call to action and does not relate to the content discussed"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a cityscape but does not visually represent lightning or temperature; frame 2 shows a red light instead of clouds accumulating static electricity; frame 3 shows unrelated images and a person working, not related to energy release from lightning",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a cityscape but does not visually represent lightning or temperature",
+            "frame 2 shows a red light instead of clouds accumulating static electricity",
+            "frame 3 shows unrelated images and a person working, not related to energy release from lightning",
+            "frame 4 is a generic call to action and does not relate to the content discussed"
+          ]
+        }
+      }
+    ]
+  }
+]

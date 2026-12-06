@@ -1,0 +1,78 @@
+# Environment / secrets
+.env
+.env.*
+client_secret.json
+youtube_token.pickle
+*.pickle
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+ai_shorts_factory.db
+
+# Generated output
+output/
+logs/
+
+# Published video copies — already on YouTube, ~3.6GB. Never in a public repo.
+data/cross_post/
+assets/music_incoming/
+assets/satisfying_broll/*.mp4
+data/.backup/
+
+# MoviePy temp files
+*TEMP_MPY*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Editor / IDE
+.windsurf/
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Built / heavy artifacts (keep source, not output)
+products/100_prompts/100_prompts.pdf
+products/100_prompts/100_prompts.html
+products/100_prompts/cover.png
+products/100_prompts/22123.png
+
+# Music/SFX assets (commit only .gitkeep — re-download locally)
+assets/music/*.mp3
+assets/sfx/*.mp3
+!assets/**/.gitkeep
+
+# Asset backups — duplicates of music/, often with .mp3.mp3 extension
+# from a buggy export. Heavyweight and never needed in git.
+assets/music_ai_backup/
+
+# Backups
+*.bak
+*.bak.yaml
+prompts/topics_queue.*.bak.yaml
+
+# Ad-hoc rescue / debug scripts — anything matching these patterns at
+# the repo root is by convention transient (rescue_video_NN.py,
+# _task_status.py, etc.). Shouldn't be tracked.
+/_rescue_*.py
+/_task_*.py
+/_polish_*.py
+/=
+
+# Legacy scratch files from misdirected shell redirection
+# (e.g. `pip install >= 1.0`).
+=
+
+# Ad-hoc debug render artifacts (_test_vNN_frame.png, _test_*_audio.wav)
+/_test_*

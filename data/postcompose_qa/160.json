@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780386977,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.38,
+    "video_duration_s": 41.29,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 discusses future navigation systems but shows a street scene without clear relevance to the topic",
+      "frame 2 shows an ambulance scene but does not directly relate to the discussion of navigation systems",
+      "frame 3 mentions saving lives but shows a graph that lacks context related to navigation systems",
+      "frame 4 is a generic call to action and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

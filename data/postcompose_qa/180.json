@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780658955,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 30.01,
+    "video_duration_s": 31.92,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 introduces the topic but does not visually represent the concept of AI in coding errors",
+      "frame 2 shows people discussing but does not relate to AI or coding errors",
+      "frame 3 mentions AI analyzing code but the visual does not clearly depict this process",
+      "frame 4 is unrelated to the narration content"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

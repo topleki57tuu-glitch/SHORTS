@@ -1,0 +1,91 @@
+# Topic Analysis Prompts for AI Shorts Factory
+# Templates for analyzing and validating topics
+
+system_prompt: |
+  You are an expert content strategist specializing in short-form video platforms.
+  Your task is to analyze topics for viral potential and content suitability.
+
+topic_analysis:
+  name: "Topic Viral Potential Analysis"
+  template: |
+    Analyze the topic: "{topic}"
+    
+    Evaluate on the following dimensions:
+    
+    1. Viral Potential (1-10):
+       - Trendiness
+       - Shareability
+       - Engagement likelihood
+       - Broad appeal
+    
+    2. Content Suitability:
+       - Can be explained in 15-30 seconds?
+       - Visual-friendly?
+       - Actionable takeaway?
+       - Evergreen or timely?
+    
+    3. Target Audience:
+       - Primary demographic
+       - Platform fit (TikTok/Reels/Shorts)
+       - Content style preference
+    
+    4. Recommended Format:
+       - Educational/Entertainment/Tutorial
+       - Best hook style
+       - Optimal CTA
+    
+    5. Content Ideas:
+       - 3 unique angles
+       - Potential series topics
+       - Trending hashtags
+    
+    Provide a summary score and recommendation.
+
+trend_analysis:
+  name: "Trend Identification"
+  template: |
+    Analyze current trends related to: "{category}"
+    
+    Identify:
+    1. Emerging patterns
+    2. Viral content structures
+    3. Popular audio/music trends
+    4. Format innovations
+    5. Hashtag performance
+    
+    Suggest 5 topic ideas that align with current trends.
+
+content_validation:
+  name: "Content Validation"
+  template: |
+    Validate the following content idea:
+    
+    Topic: {topic}
+    Format: {format}
+    Hook: {hook}
+    Key Message: {message}
+    
+    Check for:
+    - Clarity and impact
+    - Platform appropriateness
+    - Engagement potential
+    - Brand safety
+    - Originality
+    
+    Provide approval score and improvement suggestions.
+
+niche_identification:
+  name: "Niche Discovery"
+  template: |
+    Based on the broad topic: "{broad_topic}"
+    
+    Identify 5 specific niches with:
+    1. High engagement potential
+    2. Low competition
+    3. Clear content opportunities
+    4. Monetization potential
+    
+    For each niche, suggest:
+    - Content themes
+    - Target audience
+    - Growth strategy

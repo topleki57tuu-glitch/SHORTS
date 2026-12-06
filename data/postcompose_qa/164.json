@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780417365,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 34.28,
+    "video_duration_s": 36.21,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a futuristic interface but does not visually represent SQL queries or data structure as mentioned in the narration",
+      "frame 2 features abstract visuals that do not relate to SQL queries or their components",
+      "frame 3 includes a code snippet but lacks a clear connection to the overall explanation of SQL query structure",
+      "frame 4 is a call to action and does not relate to the content of SQL queries or their importance"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

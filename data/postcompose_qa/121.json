@@ -1,0 +1,33 @@
+[
+  {
+    "ts": 1779871642,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.17,
+    "video_duration_s": 39.08,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a road and driving, which does not relate to LLM or recommendation systems",
+      "frame 2 has a focus on abstract visuals and does not illustrate the concept of LLM in context of recommendations",
+      "frame 3 shows a person using a phone but lacks clear connection to the discussion of algorithms and user needs"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a road and driving, which does not relate to LLM or recommendation systems; frame 2 has a focus on abstract visuals and does not illustrate the concept of LLM in context of recommendations; frame 3 shows a person using a phone but lacks clear connection to the discussion of algorithms and user needs",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a road and driving, which does not relate to LLM or recommendation systems",
+            "frame 2 has a focus on abstract visuals and does not illustrate the concept of LLM in context of recommendations",
+            "frame 3 shows a person using a phone but lacks clear connection to the discussion of algorithms and user needs"
+          ]
+        }
+      }
+    ]
+  }
+]

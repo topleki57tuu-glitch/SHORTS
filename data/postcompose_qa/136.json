@@ -1,0 +1,85 @@
+[
+  {
+    "ts": 1779992236,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.27,
+    "video_duration_s": 38.21,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 does not visually represent GitHub or coding issues",
+      "frame 2 shows unrelated content and does not depict GitHub or development challenges",
+      "frame 3 features an unrelated message and does not connect to the narrator's mention of GitHub's availability issues",
+      "frame 4 is a generic outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 does not visually represent GitHub or coding issues; frame 2 shows unrelated content and does not depict GitHub or development challenges; frame 3 features an unrelated message and does not connect to the narrator's mention of GitHub's availability issues",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 does not visually represent GitHub or coding issues",
+            "frame 2 shows unrelated content and does not depict GitHub or development challenges",
+            "frame 3 features an unrelated message and does not connect to the narrator's mention of GitHub's availability issues",
+            "frame 4 is a generic outro and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1779993425,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.27,
+    "video_duration_s": 38.21,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 does not visually represent the question about code stability vs development flexibility",
+      "frame 2 shows unrelated text and imagery that does not connect to GitHub's reliability",
+      "frame 3 features a person looking at documents, which does not illustrate GitHub's accessibility issues",
+      "frame 4 is a generic outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 does not visually represent the question about code stability vs development flexibility; frame 2 shows unrelated text and imagery that does not connect to GitHub's reliability; frame 3 features a person looking at documents, which does not illustrate GitHub's accessibility issues",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 does not visually represent the question about code stability vs development flexibility",
+            "frame 2 shows unrelated text and imagery that does not connect to GitHub's reliability",
+            "frame 3 features a person looking at documents, which does not illustrate GitHub's accessibility issues",
+            "frame 4 is a generic outro and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1779994853,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.27,
+    "video_duration_s": 38.21,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a question about code stability vs flexibility, but visuals do not directly relate to GitHub or its reliability",
+      "frame 2 shows a warning sign, which does not match the narration about GitHub's reliability issues",
+      "frame 3 discusses accessibility issues but shows unrelated visuals of pouring sand",
+      "frame 4 is a generic end screen and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

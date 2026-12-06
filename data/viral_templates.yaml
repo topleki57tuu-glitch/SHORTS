@@ -1,0 +1,143 @@
+# Viral hook templates for YT Shorts.
+# Each template has an id, a friendly name, a target_lang ('ru'/'en'/'any'),
+# a prompt_instruction (used by the LLM generator to enforce the template),
+# and a regex `validation_pattern` to verify the rendered first sentence
+# actually matches.
+templates:
+  - id: pov_protagonist
+    name: "POV / От первого лица"
+    target_lang: any
+    prompt_instruction: |
+      Hook должен начинаться с конструкции "POV:" или "От первого лица:" и
+      описывать сцену глазами протагониста (одно предложение, 8-14 слов).
+      Пример: "POV: ты — джун, которого попросили оптимизировать прод за ночь."
+    validation_pattern: "^(POV|От первого лица|From the POV)"
+
+  - id: wait_for_it
+    name: "Wait for it / Сейчас будет"
+    target_lang: any
+    prompt_instruction: |
+      Hook должен начинаться с фразы "Сейчас будет" / "Wait for it" / "Подожди,
+      сейчас покажу" и обещать неожиданный поворот в следующих 5 секундах.
+    validation_pattern: "(Сейчас будет|Wait for it|Подожди|Через \\d+ секунд)"
+
+  - id: nobody_talks_about
+    name: "Никто не говорит / Nobody talks about"
+    target_lang: any
+    prompt_instruction: |
+      Hook начинается с "Никто не говорит об этом, но..." / "Nobody talks
+      about this, but..." и заявляет контр-интуитивную правду.
+    validation_pattern: "(Никто не говорит|Nobody talks about|Никто не расскаж)"
+
+  - id: stop_scrolling
+    name: "Stop scrolling / Остановись"
+    target_lang: any
+    prompt_instruction: |
+      Hook начинается с прямого императива "Остановись" / "Stop scrolling" /
+      "Не пролистывай" и обещает конкретную выгоду за 30 секунд.
+    validation_pattern: "(Остановис|Stop scroll|Не пролистывай|Не проматывай)"
+
+  - id: things_only_x_notice
+    name: "Things only X notice"
+    target_lang: any
+    prompt_instruction: |
+      Hook формата "Вещи, которые видят только [роль]:" / "Things only [role]
+      notice:" с конкретным сегментом (девы, инвесторы, маркетологи).
+    validation_pattern: "(Только .+ замеч|Things only .+ notice|видят только)"
+
+  - id: i_was_wrong
+    name: "I was wrong about / Я ошибался насчёт"
+    target_lang: any
+    prompt_instruction: |
+      Hook формата "Я 5 лет ошибался насчёт X" / "I was wrong about X for
+      years" — личное признание с конкретным сроком.
+    validation_pattern: "(Я .* ошиб|I was wrong|годами думал|долго ошибался)"
+
+  - id: contrarian_claim
+    name: "Контр-мнение / Contrarian claim"
+    target_lang: any
+    prompt_instruction: |
+      Hook делает СПОРНОЕ утверждение, противоречащее общему мнению, БЕЗ
+      смягчений и оговорок. Заканчивается точкой, не вопросом.
+      Пример: "Все, кто учит Python через книги — теряют время."
+    validation_pattern: "(\\.|!) *$"
+
+  - id: did_you_know
+    name: "Did you know / Знал ли ты"
+    target_lang: any
+    prompt_instruction: |
+      Hook начинается с шокирующего факта в формате "Знаешь, что..." /
+      "Did you know that..." с конкретным числом или процентом.
+    validation_pattern: "(Знаешь|Знал ли ты|Did you know|А ты знал)"
+
+  # ── Checklist / лайфхак форматы — для образовательных Shorts ──
+  - id: checklist
+    name: "Чек-лист N пунктов"
+    target_lang: any
+    prompt_instruction: |
+      Hook должен заявить чек-лист с КОНКРЕТНЫМ числом пунктов и
+      обещанием пользы за <60 секунд. Формат: "Чек-лист из <N>
+      пунктов: <тема> за <время>" или "<N> шагов чтобы <результат>".
+      В битах 1-N перечисли пункты СТРОГО по одному на бит,
+      нумеруй "Один.", "Два.", "Три." (без цифр в речи —
+      TTS их прочтёт как «1», «2»). Финальный бит — payoff/CTA.
+      Пример: "Чек-лист из 5 пунктов: настрой Cursor за 60 секунд."
+    validation_pattern: "(Чек-лист|Чеклист|Checklist|\\d+ (шаг|пункт|способ|трюк))"
+
+  - id: lifehack
+    name: "Лайфхак-payoff"
+    target_lang: any
+    prompt_instruction: |
+      Hook должен начинаться со слова "Лайфхак:" / "Хак:" / "Lifehack:"
+      и заявлять конкретную выгоду ЗА КОНКРЕТНОЕ ВРЕМЯ
+      ("за 30 секунд", "за минуту", "в один клик"). Никаких
+      обтекаемых "ускорьте работу" — только измеримый результат.
+      Пример: "Лайфхак: ChatGPT пишет 30 идей для постов за минуту."
+    validation_pattern: "^(Лайфхак|Лайф-хак|Хак|Lifehack|Life hack|Pro tip)"
+
+  - id: stop_doing_x
+    name: "Перестань делать X (провокация)"
+    target_lang: any
+    prompt_instruction: |
+      Прямой императив зрителю в первом предложении. Формат:
+      "Перестань <привычное действие>." — точка, без оговорок.
+      Дальше второе предложение: "Делай так:" / "Вот что вместо:".
+      Хук должен задеть — атакуй массовую привычку
+      (гуглить ошибки, копировать со Stack Overflow, писать тесты
+      руками, держать 5 вкладок ChatGPT).
+      Пример: "Перестань гуглить ошибки Python. Спроси Cursor."
+    validation_pattern: "^(Перестань|Прекрати|Хватит|Stop|Quit) "
+
+  - id: youre_doing_it_wrong
+    name: "Ты делаешь это неправильно"
+    target_lang: any
+    prompt_instruction: |
+      Hook утверждает, что зритель делает что-то неправильно — без
+      смягчений. Формат: "Если ты <привычка> — ты <последствие>"
+      или "Ты используешь <инструмент> неправильно. Вот доказательство:".
+      Выбирай конкретную привычку tech-аудитории (ChatGPT-промпты,
+      git-команды, настройки IDE), чтобы зритель узнал себя.
+      Пример: "Если у тебя 4 вкладки ChatGPT — ты делаешь это неправильно."
+    validation_pattern: "(неправильно|wrong|ошиб|ты в \\d{4}|устарел)"
+
+  - id: outdated_in_year
+    name: "Ты в <год> (устарел)"
+    target_lang: any
+    prompt_instruction: |
+      Атакуй устаревшую практику через год. Формат:
+      "Если ты ещё <действие> — ты в <год>." Год должен быть
+      на 2-4 года в прошлом от текущего, чтобы укол попал.
+      Дальше — что делать в 2026.
+      Пример: "Если ты ещё гуглишь stack overflow — ты в 2022."
+    validation_pattern: "(в 20\\d{2}|all the way back in 20\\d{2}|устарел)"
+
+  - id: x_is_dead
+    name: "X мёртв (полярное)"
+    target_lang: any
+    prompt_instruction: |
+      Заяви, что популярный инструмент/подход «мёртв», и сразу
+      назови преемника с конкретной цифрой превосходства.
+      Формат: "<Старый инструмент> мёртв. <Новый> в <N> раз
+      <быстрее/дешевле/проще>. Вот цифры:"
+      Пример: "Pandas мёртв. Polars в 30 раз быстрее. Вот цифры."
+    validation_pattern: "(мёртв|умир|is dead|устарел|больше не нужен)"

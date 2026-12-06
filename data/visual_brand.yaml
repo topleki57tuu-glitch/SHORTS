@@ -1,0 +1,22 @@
+# Visual brand lock (DH).
+# These three constants are NEVER touched by bandits/randomizers — they
+# guarantee viewers recognise this channel across videos. Owner edits
+# this file once; everything else flows.
+
+# Accent colour for active subtitle word (RGBA tuple).
+accent_color: [255, 232, 0, 255]
+
+# Stroke / outline colour for ALL captions and overlays.
+stroke_color: [0, 0, 0, 255]
+
+# Default music genre (when topic-mood mapping doesn't pick something stronger).
+# Must match a folder name under assets/music/ or be one of the keys in
+# music_mood.MOOD_MAP. Set to null to disable the default-genre lock.
+default_music_genre: null
+
+# Default visual hook variant (for stop-scroll opener). Locks the bandit
+# in `visual_hook.py` to one variant if set; null = bandit free.
+locked_visual_hook: null
+
+# Default Ken Burns motion kind (zoom_in / zoom_out / pan_l / pan_r / null).
+locked_ken_burns: null

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781093666,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 42.57,
+    "video_duration_s": 42.59,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a programmer but does not clearly illustrate the comparison between traditional programming and AI agents",
+      "frame 2 mentions AI agents but lacks specific visuals of Cursor and Claude Code",
+      "frame 3 is unrelated to the topic and shows only the floor",
+      "frame 4 promotes subscription but does not connect to the content about programming or AI agents"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

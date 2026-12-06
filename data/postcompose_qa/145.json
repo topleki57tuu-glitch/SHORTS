@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780169655,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 27.29,
+    "video_duration_s": 29.21,
+    "karaoke_coverage": 0.993,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person holding a coffee cup, which does not relate to the AI integration mentioned in the narration",
+      "frame 2 shows a child and an adult interacting with a device, which does not clearly illustrate the API integration or AI context",
+      "frame 3 shows a person typing on a laptop but does not visually connect to the specific mention of OpenAI or chatbots",
+      "frame 4 is a generic call to action and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "ts": 1780381874,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 32.44,
+    "video_duration_s": 34.38,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows a scientist but does not relate to the specific mention of drone technology for flood data collection",
+      "frame 2 shows a person at a computer but does not visually represent the use of drone technology or real-time data collection",
+      "frame 3 is irrelevant as it shows an abstract surface and does not connect to the narration about sensors or drones",
+      "frame 4 is an outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows a scientist but does not relate to the specific mention of drone technology for flood data collection; frame 2 shows a person at a computer but does not visually represent the use of drone technology or real-time data collection; frame 3 is irrelevant as it shows an abstract surface and does not connect to the narration about sensors or drones",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows a scientist but does not relate to the specific mention of drone technology for flood data collection",
+            "frame 2 shows a person at a computer but does not visually represent the use of drone technology or real-time data collection",
+            "frame 3 is irrelevant as it shows an abstract surface and does not connect to the narration about sensors or drones",
+            "frame 4 is an outro and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1780383837,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.44,
+    "video_duration_s": 34.38,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a phone while narrator discusses sensor signals, which may not directly relate",
+      "frame 2 shows flood imagery but does not clearly connect to the specific drone technology mentioned",
+      "frame 3 shows a clock, which does not relate to the content about sensors or drones",
+      "frame 4 is an unrelated call to action and does not match the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

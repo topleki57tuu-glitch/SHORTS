@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779907729,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.52,
+    "video_duration_s": 39.46,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a speaker but does not illustrate the concept of query performance or statistics",
+      "frame 2 shows a person looking at a computer but does not visually represent the execution plan or statistics",
+      "frame 3 shows a person at a desk but lacks context related to query performance or updating statistics",
+      "frame 4 is a generic call to action and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

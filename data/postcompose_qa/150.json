@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780252312,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.9,
+    "video_duration_s": 38.83,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person looking at a screen while the narrator discusses ignoring indexes, which is somewhat relevant but lacks direct visual context about SQL or databases",
+      "frame 2 shows a person using a laptop in a library, which does not visually connect to the discussion about query execution times and indexing",
+      "frame 3 features a person at a whiteboard, but does not illustrate the concept of filtering or indexing directly",
+      "frame 4 is an unrelated call to action and does not match the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00182,
+    "anomalies": []
+  }
+]

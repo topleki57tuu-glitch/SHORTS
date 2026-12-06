@@ -1,0 +1,101 @@
+[
+  {
+    "ts": 1781091874,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 35.48,
+    "video_duration_s": 35.5,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.2,
+    "vlm_issues": [
+      "frame 1 shows reading a book while narrator talks about reading code",
+      "frame 2 shows students studying but does not relate to code or tests",
+      "frame 3 shows a dental model, unrelated to coding or tests",
+      "frame 4 has a call to action that does not match the narration about coding"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.20 below block threshold 0.40: frame 1 shows reading a book while narrator talks about reading code; frame 2 shows students studying but does not relate to code or tests; frame 3 shows a dental model, unrelated to coding or tests",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.2,
+          "issues": [
+            "frame 1 shows reading a book while narrator talks about reading code",
+            "frame 2 shows students studying but does not relate to code or tests",
+            "frame 3 shows a dental model, unrelated to coding or tests",
+            "frame 4 has a call to action that does not match the narration about coding"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781093172,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 35.48,
+    "video_duration_s": 35.5,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.0,
+    "vlm_issues": [
+      "frame 1 shows a person in a dark setting, not related to reading code or tests",
+      "frame 2 shows an abstract image of a wall, unrelated to the narration about code or tests",
+      "frame 3 shows a woman behind a curtain, not relevant to the process of reading tests or code",
+      "frame 4 features a man presenting, which does not match the context of searching for tests in code"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.00 below block threshold 0.40: frame 1 shows a person in a dark setting, not related to reading code or tests; frame 2 shows an abstract image of a wall, unrelated to the narration about code or tests; frame 3 shows a woman behind a curtain, not relevant to the process of reading tests or code",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.0,
+          "issues": [
+            "frame 1 shows a person in a dark setting, not related to reading code or tests",
+            "frame 2 shows an abstract image of a wall, unrelated to the narration about code or tests",
+            "frame 3 shows a woman behind a curtain, not relevant to the process of reading tests or code",
+            "frame 4 features a man presenting, which does not match the context of searching for tests in code"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781094608,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 35.48,
+    "video_duration_s": 35.5,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows a book, which does not relate to reading code or tests",
+      "frame 2 shows abstract shapes, not relevant to coding or tests",
+      "frame 3 shows a person at a computer but lacks context about searching for tests",
+      "frame 4 shows hands typing but does not illustrate the specific actions mentioned in the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows a book, which does not relate to reading code or tests; frame 2 shows abstract shapes, not relevant to coding or tests; frame 3 shows a person at a computer but lacks context about searching for tests",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows a book, which does not relate to reading code or tests",
+            "frame 2 shows abstract shapes, not relevant to coding or tests",
+            "frame 3 shows a person at a computer but lacks context about searching for tests",
+            "frame 4 shows hands typing but does not illustrate the specific actions mentioned in the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

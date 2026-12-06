@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780642063,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 30.96,
+    "video_duration_s": 32.88,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person at a computer but does not visually represent the statistic about developers not preparing for interviews",
+      "frame 2 features abstract visuals that do not relate to the advice about studying the company",
+      "frame 3 shows someone studying but does not clearly connect to the specific advice about algorithms and data structures",
+      "frame 4 is unrelated to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person at a computer but does not visually represent the statistic about developers not preparing for interviews; frame 2 features abstract visuals that do not relate to the advice about studying the company; frame 3 shows someone studying but does not clearly connect to the specific advice about algorithms and data structures",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person at a computer but does not visually represent the statistic about developers not preparing for interviews",
+            "frame 2 features abstract visuals that do not relate to the advice about studying the company",
+            "frame 3 shows someone studying but does not clearly connect to the specific advice about algorithms and data structures",
+            "frame 4 is unrelated to the content of the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

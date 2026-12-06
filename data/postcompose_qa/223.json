@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796480696,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.37,
+    "video_duration_s": 31.38,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a woman with a device while narrator discusses free tokens, which is not visually represented",
+      "frame 2 shows a person at a computer but does not illustrate the process of using tokens or the command line",
+      "frame 3 shows a phone screen but does not clearly depict the command `claude-cli --token <ваш_токен>`",
+      "frame 4 does not relate to the topic of free tokens or subscriptions, focusing instead on a person from behind"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

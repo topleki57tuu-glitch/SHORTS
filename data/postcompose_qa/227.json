@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796556282,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.35,
+    "video_duration_s": 37.46,
+    "karaoke_coverage": 0.993,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a robot but does not illustrate AI agents managing homes as described in the narration",
+      "frame 2 shows letters and does not visually represent AI agents or home management",
+      "frame 3 shows a tablet with tasks but does not connect to the idea of managing homes or planning trips",
+      "frame 4 is a call to action and does not relate to the content of AI agents or their impact on daily life"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

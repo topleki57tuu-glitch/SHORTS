@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1779963356,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.95,
+    "video_duration_s": 38.88,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person with text overlay but does not provide specific data or context about GitHub's traffic decline",
+      "frame 2 does not relate to the mention of user dissatisfaction or management changes",
+      "frame 3 shows people working but does not illustrate the specific issues mentioned in the narration",
+      "frame 4 is unrelated to the content of the narration and serves as a call to action instead"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person with text overlay but does not provide specific data or context about GitHub's traffic decline; frame 2 does not relate to the mention of user dissatisfaction or management changes; frame 3 shows people working but does not illustrate the specific issues mentioned in the narration",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person with text overlay but does not provide specific data or context about GitHub's traffic decline",
+            "frame 2 does not relate to the mention of user dissatisfaction or management changes",
+            "frame 3 shows people working but does not illustrate the specific issues mentioned in the narration",
+            "frame 4 is unrelated to the content of the narration and serves as a call to action instead"
+          ]
+        }
+      }
+    ]
+  }
+]

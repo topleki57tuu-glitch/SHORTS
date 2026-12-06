@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1781090004,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.18,
+    "video_duration_s": 37.29,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a graphic related to AI but does not illustrate the risks mentioned in the narration",
+      "frames 2 and 3 depict a group of people in a meeting, which does not directly relate to the specific points about AI manipulation and company adaptation",
+      "frame 4 is unrelated to the content of the narration, focusing instead on a call to action"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

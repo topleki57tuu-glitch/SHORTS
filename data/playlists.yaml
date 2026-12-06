@@ -1,0 +1,34 @@
+series:
+  llm:
+    playlist_id: PLZwp1vdrsB-aWFIU2TkeExOO_C3yXIPg3
+    title: Как LLM научила рекомендательную модель видеть больше, чем историю взаимодействий
+  sql-10:
+    playlist_id: PLZwp1vdrsB-bsamXueHt_3-x61C2MovAX
+    title: Один SQL-запрос, который ускоряет всё в 10 раз
+  microsoft-github:
+    playlist_id: PLZwp1vdrsB-ZjZK4Y2BR2gzjc0lv8PWSQ
+    title: 'Microsoft теряет GitHub: сервис захлестнули сбои, хаос и массовый уход
+      разработчиков'
+  series-1780034671:
+    playlist_id: PLZwp1vdrsB-Y9YxoOrexVxAHeNpeGVaTM
+    title: 'ИИ‑спасатель в кармане: как мы сделали агента для помощи при ЧС, который
+      работает без интернета'
+  series-1780314000:
+    playlist_id: PLZwp1vdrsB-ZvvMarcbh4sSFuSomqExrU
+    title: Основные технологии, использованные для создания автономного агента помощи
+      при ЧС.
+  python:
+    playlist_id: PLZwp1vdrsB-aELnN8_hIzJ7lb-vC5mAo9
+    title: Скрытые фишки Python для продвинутых
+  series-1780586427:
+    playlist_id: PLZwp1vdrsB-aRAC7PFxCl5xfqyVle5aW4
+    title: Как ИИ-ассистенты меняют работу разработчика
+  series-1780734648:
+    playlist_id: PLZwp1vdrsB-ZXBZXNzJq-RIHST-1AKbBk
+    title: Нейросети, которыми реально пользуются на работе
+  ai:
+    playlist_id: PLZwp1vdrsB-a2uvq0lPuO86dAa2iBO-if
+    title: Тёмная сторона популярных AI-инструментов
+  sql:
+    playlist_id: PLS9kfMR7dyVk
+    title: Как работают SQL-запросы и что влияет на их производительность?

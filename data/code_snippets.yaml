@@ -1,0 +1,90 @@
+# Curated code snippets keyed on common abstract IT keywords. When a
+# Pexels b-roll search returns nothing useful for one of these phrases,
+# the pipeline renders a typewriter animation of the matching snippet
+# instead of leaving the scene blank.
+#
+# Match logic: substring + case-insensitive. The first key whose `aliases`
+# overlap with the search keyword wins. Aliases live below each entry.
+#
+# Keep snippets ≤ 6 lines, ≤ 60 chars per line — anything longer doesn't
+# fit the 1080×1920 frame at our default font size.
+
+snippets:
+  enumerate:
+    lang: python
+    code: |-
+      for i, item in enumerate(items):
+          print(i, item)
+    aliases: [enumerate, "iterate index", "index loop"]
+
+  zip:
+    lang: python
+    code: |-
+      for a, b in zip(xs, ys):
+          print(a, b)
+    aliases: [zip, "two lists together", "parallel iteration"]
+
+  list_comprehension:
+    lang: python
+    code: |-
+      squares = [x*x for x in nums if x > 0]
+    aliases: ["list comprehension", "comprehension"]
+
+  dict_comprehension:
+    lang: python
+    code: |-
+      lookup = {k: v.upper() for k, v in data.items()}
+    aliases: ["dict comprehension", "dictionary comprehension"]
+
+  lambda:
+    lang: python
+    code: |-
+      sorted_pairs = sorted(items, key=lambda p: p[1])
+    aliases: [lambda, "anonymous function", "inline function"]
+
+  generator:
+    lang: python
+    code: |-
+      def squares(n):
+          for i in range(n):
+              yield i * i
+    aliases: [generator, yield, "yield example"]
+
+  decorator:
+    lang: python
+    code: |-
+      @cache
+      def fib(n):
+          return n if n < 2 else fib(n-1) + fib(n-2)
+    aliases: [decorator, "decorators example"]
+
+  async_await:
+    lang: python
+    code: |-
+      async def fetch(url):
+          async with session.get(url) as r:
+              return await r.text()
+    aliases: [async, await, asyncio, "async function", "coroutine"]
+
+  context_manager:
+    lang: python
+    code: |-
+      with open("file.txt") as f:
+          data = f.read()
+    aliases: ["context manager", "with statement"]
+
+  exception_handling:
+    lang: python
+    code: |-
+      try:
+          result = parse(data)
+      except ValueError as e:
+          logger.warning(f"bad input: {e}")
+    aliases: ["try except", "exception handling", "error handling"]
+
+  f_string:
+    lang: python
+    code: |-
+      name = "world"
+      print(f"Hello, {name}!")
+    aliases: [f-string, "f string", "string formatting"]

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780929826,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.92,
+    "video_duration_s": 37.83,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 discusses ignoring AI but does not visually represent AI technology",
+      "frame 2 mentions using AI for data analysis but shows an abstract image instead of relevant visuals",
+      "frame 3 talks about protecting information but shows a person pointing at a sign, which is unrelated",
+      "frame 4 is a call to subscribe but does not connect to the previous content about AI and privacy"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

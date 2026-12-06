@@ -1,0 +1,17 @@
+e.write took 908.31s
+2026-06-09 18:48:38 | INFO     | core.step_timer:_record:81 - step_timer: pipeline.compose took 942.76s
+2026-06-09 18:48:38 | ERROR    | core.pipeline:execute_task:201 - Task 392 failed permanently: could not broadcast input array from shape (1920,1080,4) into shape (1920,1080,3)
+2026-06-09 18:48:43 | WARNING  | core.pipeline:run:116 - Pipeline: detected ~1009s gap (likely OS wake). Waiting for network...
+2026-06-09 18:48:44 | INFO     | core.net_resilience:wait_for_network:180 - net_resilience: network OK (https://www.google.com -> 200)
+2026-06-09 18:48:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-09 18:48:58 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-09 18:49:01 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (SSLError); retry 1/3 in 2s
+2026-06-09 18:49:57 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-09 18:49:57 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-09 18:49:57 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-09 18:50:01 | WARNING  | core.youtube_stats:_log_failure:38 - YouTube stats fetch failed ('NoneType' object has no attribute 'read')
+2026-06-09 18:51:01 | INFO     | core.net_resilience:with_retry:94 - net_resilience: youtube_stats.list transient error (TimeoutError); retry 1/3 in 2s
+2026-06-09 18:51:54 | INFO     | core.thumbnail_ab:maybe_reroll_thumbnails:152 - thumbnail_ab cycle: {'checked': 0, 'swapped': 0, 'skipped_no_signal': 9, 'skipped_capped': 0}
+2026-06-09 18:51:54 | WARNING  | core.anomaly_detector:scan:186 - anomaly_detector: 1 alerts: [{'metric': 'task_failure_rate', 'today': 0.1667, 'baseline_mean': 0.0048, 'z_score': 9.72}]
+2026-06-09 18:51:55 | INFO     | core.anomaly_detector:_notify_owner:284 - anomaly_detector: DM'd owner with 1 fresh alert(s)
+2026-

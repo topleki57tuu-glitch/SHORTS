@@ -1,0 +1,52 @@
+[
+  {
+    "ts": 1780325483,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.05,
+    "video_duration_s": 37.96,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.3,
+    "vlm_issues": [
+      "frame 1 shows text about Excel being dead but lacks context about AI's efficiency",
+      "frame 2 shows a person exercising, which does not relate to AI or data analysis",
+      "frame 3 shows a person drinking, which is unrelated to the topic of AI decision-making",
+      "frame 4 is a call to action and does not connect to the narration about AI and data analysis"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.30 below block threshold 0.40: frame 1 shows text about Excel being dead but lacks context about AI's efficiency; frame 2 shows a person exercising, which does not relate to AI or data analysis; frame 3 shows a person drinking, which is unrelated to the topic of AI decision-making",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.3,
+          "issues": [
+            "frame 1 shows text about Excel being dead but lacks context about AI's efficiency",
+            "frame 2 shows a person exercising, which does not relate to AI or data analysis",
+            "frame 3 shows a person drinking, which is unrelated to the topic of AI decision-making",
+            "frame 4 is a call to action and does not connect to the narration about AI and data analysis"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1780329004,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.05,
+    "video_duration_s": 37.96,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a visual related to data analysis but does not clearly connect to the statement about AI being five times more efficient than Excel",
+      "frame 2 shows a person drawing, which does not directly relate to the discussion of autonomous agents using AI for decision-making",
+      "frame 3 shows a person looking at a laptop but does not illustrate the concept of AI making informed decisions or the statistics about pull requests",
+      "frame 4 is an outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "ts": 1780499548,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 34.51,
+    "video_duration_s": 36.42,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.0,
+    "vlm_issues": [
+      "frame 2 shows a car interior while narrator discusses database optimization",
+      "frame 4 is a generic outro with no relevance to the topic of query optimization"
+    ],
+    "vlm_cost_usd": 0.00177,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.00 below block threshold 0.40: frame 2 shows a car interior while narrator discusses database optimization; frame 4 is a generic outro with no relevance to the topic of query optimization",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.0,
+          "issues": [
+            "frame 2 shows a car interior while narrator discusses database optimization",
+            "frame 4 is a generic outro with no relevance to the topic of query optimization"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1780500593,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 34.51,
+    "video_duration_s": 36.42,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a person but does not visually represent query optimization or databases",
+      "frame 2 is abstract and does not relate to the topic of database optimization",
+      "frame 3 shows a dancer, which is unrelated to the analysis of indexes or caching",
+      "frame 4 is a promotional screen and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a person but does not visually represent query optimization or databases; frame 2 is abstract and does not relate to the topic of database optimization; frame 3 shows a dancer, which is unrelated to the analysis of indexes or caching",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a person but does not visually represent query optimization or databases",
+            "frame 2 is abstract and does not relate to the topic of database optimization",
+            "frame 3 shows a dancer, which is unrelated to the analysis of indexes or caching",
+            "frame 4 is a promotional screen and does not connect to the content of the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

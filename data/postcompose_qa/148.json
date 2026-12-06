@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780235599,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 40.65,
+    "video_duration_s": 42.58,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a graph but does not visually represent the concept of optimization or execution statistics",
+      "frame 2 features a person studying but lacks a direct connection to analyzing execution statistics or performance metrics",
+      "frame 3 shows a person gaming, which does not relate to the topic of query execution plans or efficiency",
+      "frame 4 is a call to action but does not tie back to the content discussed in the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,322 @@
+# Image-cutaway trigger manifest.
+#
+# Each entry maps a list of trigger phrases (case-insensitive, normalised) to
+# a single icon + display label + accent color. When any alias matches a
+# spoken word the renderer pops a small icon card on the side of the screen
+# for ~0.7s.
+#
+# To attach a REAL icon image (instead of the auto-generated monogram):
+#   drop a PNG at `assets/icons/<icon>.png` (transparent background, square).
+#   The pipeline picks it up automatically — no code change needed.
+#
+# Matching rules:
+#   - ASCII aliases (e.g. "python", "react") need EXACT match.
+#   - Cyrillic aliases (e.g. "питон", "докер") match on prefix so case
+#     endings (питона, питоном, докером) all fire the same icon.
+
+triggers:
+  # ---------- Languages ----------
+  - icon: python
+    label: PYTHON
+    color: "#3776AB"
+    aliases: [python, питон, питоновский]
+  - icon: javascript
+    label: JS
+    color: "#F7DF1E"
+    aliases: [javascript, js, джаваскрипт]
+  - icon: typescript
+    label: TS
+    color: "#3178C6"
+    aliases: [typescript, ts, тайпскрипт]
+  - icon: rust
+    label: RUST
+    color: "#DEA584"
+    aliases: [rust, раст]
+  - icon: golang
+    label: GO
+    color: "#00ADD8"
+    aliases: [golang]
+  - icon: cpp
+    label: C++
+    color: "#00599C"
+    aliases: ["c++", cpp]
+  - icon: csharp
+    label: C#
+    color: "#239120"
+    aliases: ["c#", csharp]
+  - icon: java
+    label: JAVA
+    color: "#ED8B00"
+    aliases: [java, джава]
+  - icon: kotlin
+    label: KOTLIN
+    color: "#7F52FF"
+    aliases: [kotlin, котлин]
+  - icon: swift
+    label: SWIFT
+    color: "#F05138"
+    aliases: [swift, свифт]
+  - icon: ruby
+    label: RUBY
+    color: "#CC342D"
+    aliases: [ruby, руби]
+  - icon: php
+    label: PHP
+    color: "#777BB4"
+    aliases: [php]
+
+  # ---------- Frontend ----------
+  - icon: react
+    label: REACT
+    color: "#61DAFB"
+    aliases: [react, реакт]
+  - icon: vue
+    label: VUE
+    color: "#42B883"
+    aliases: [vue, vuejs]
+  - icon: angular
+    label: ANGULAR
+    color: "#DD0031"
+    aliases: [angular, ангуляр]
+  - icon: nextjs
+    label: NEXT.JS
+    color: "#000000"
+    aliases: [nextjs, "next.js"]
+  - icon: tailwind
+    label: TAILWIND
+    color: "#06B6D4"
+    aliases: [tailwind, тейлвинд]
+
+  # ---------- Backend / runtimes ----------
+  - icon: nodejs
+    label: NODE.JS
+    color: "#339933"
+    aliases: [nodejs, "node.js", нода, ноде]
+  - icon: deno
+    label: DENO
+    color: "#000000"
+    aliases: [deno, дено]
+  - icon: bun
+    label: BUN
+    color: "#FBF0DF"
+    aliases: [bun]
+  - icon: django
+    label: DJANGO
+    color: "#092E20"
+    aliases: [django, джанго]
+  - icon: flask
+    label: FLASK
+    color: "#000000"
+    aliases: [flask, фласк]
+  - icon: fastapi
+    label: FASTAPI
+    color: "#009688"
+    aliases: [fastapi, фастапи]
+  - icon: express
+    label: EXPRESS
+    color: "#000000"
+    aliases: [expressjs]
+
+  # ---------- Data / ML ----------
+  - icon: numpy
+    label: NUMPY
+    color: "#013243"
+    aliases: [numpy, нампай]
+  - icon: pandas
+    label: PANDAS
+    color: "#150458"
+    aliases: [pandas, пандас]
+  - icon: tensorflow
+    label: TF
+    color: "#FF6F00"
+    aliases: [tensorflow, тензорфлоу]
+  - icon: pytorch
+    label: PYTORCH
+    color: "#EE4C2C"
+    aliases: [pytorch, пайторч]
+  - icon: huggingface
+    label: HF
+    color: "#FFD21E"
+    aliases: [huggingface]
+
+  # ---------- AI services ----------
+  - icon: openai
+    label: OPENAI
+    color: "#10A37F"
+    aliases: [openai, опенаи, "open-ai"]
+  - icon: chatgpt
+    label: CHATGPT
+    color: "#10A37F"
+    aliases: [chatgpt, чатгпт, гпт]
+  - icon: claude
+    label: CLAUDE
+    color: "#D97757"
+    aliases: [claude, клод, клода, клоду]
+  - icon: anthropic
+    label: ANTHROPIC
+    color: "#D97757"
+    aliases: [anthropic, антропик]
+  - icon: gemini
+    label: GEMINI
+    color: "#4796E3"
+    aliases: [gemini, джемини]
+  - icon: llama
+    label: LLAMA
+    color: "#0866FF"
+    aliases: [llama]
+  - icon: midjourney
+    label: MIDJOURNEY
+    color: "#000000"
+    aliases: [midjourney, миджорни]
+
+  # ---------- DevOps / cloud ----------
+  - icon: github
+    label: GITHUB
+    color: "#181717"
+    aliases: [github, гитхаб]
+  - icon: gitlab
+    label: GITLAB
+    color: "#FC6D26"
+    aliases: [gitlab, гитлаб]
+  - icon: git
+    label: GIT
+    color: "#F05032"
+    aliases: [git]
+  - icon: docker
+    label: DOCKER
+    color: "#2496ED"
+    aliases: [docker, докер, докером]
+  - icon: kubernetes
+    label: K8S
+    color: "#326CE5"
+    aliases: [kubernetes, k8s, кубер, кубернетес]
+  - icon: aws
+    label: AWS
+    color: "#FF9900"
+    aliases: [aws]
+  - icon: azure
+    label: AZURE
+    color: "#0078D4"
+    aliases: [azure, ажур]
+  - icon: gcp
+    label: GCP
+    color: "#4285F4"
+    aliases: [gcp]
+  - icon: vercel
+    label: VERCEL
+    color: "#000000"
+    aliases: [vercel, версель]
+
+  # ---------- OS ----------
+  - icon: linux
+    label: LINUX
+    color: "#FCC624"
+    aliases: [linux, линукс, линукса]
+  - icon: ubuntu
+    label: UBUNTU
+    color: "#E95420"
+    aliases: [ubuntu, убунту]
+  - icon: windows
+    label: WINDOWS
+    color: "#0078D4"
+    aliases: [windows, виндовс, винды]
+  - icon: macos
+    label: MACOS
+    color: "#000000"
+    aliases: [macos, макос]
+
+  # ---------- Companies ----------
+  - icon: apple
+    label: APPLE
+    color: "#000000"
+    aliases: [apple, эппл, эпл]
+  - icon: google
+    label: GOOGLE
+    color: "#4285F4"
+    aliases: [google, гугл, гугла, гуглу]
+  - icon: microsoft
+    label: MS
+    color: "#5E5E5E"
+    aliases: [microsoft, майкрософт, мicrosoft]
+  - icon: amazon
+    label: AMAZON
+    color: "#FF9900"
+    aliases: [amazon, амазон]
+  - icon: meta
+    label: META
+    color: "#0866FF"
+    aliases: [meta, мета]
+  - icon: nvidia
+    label: NVIDIA
+    color: "#76B900"
+    aliases: [nvidia, нвидиа]
+
+  # ---------- Databases ----------
+  - icon: postgres
+    label: POSTGRES
+    color: "#4169E1"
+    aliases: [postgresql, postgres, постгрес, постгрес]
+  - icon: mysql
+    label: MYSQL
+    color: "#4479A1"
+    aliases: [mysql]
+  - icon: mongodb
+    label: MONGO
+    color: "#47A248"
+    aliases: [mongodb, монго, монги]
+  - icon: redis
+    label: REDIS
+    color: "#DC382D"
+    aliases: [redis, редис, редиса]
+  - icon: sqlite
+    label: SQLITE
+    color: "#003B57"
+    aliases: [sqlite, скулайт]
+  - icon: elasticsearch
+    label: ELASTIC
+    color: "#005571"
+    aliases: [elasticsearch]
+
+  # ---------- Protocols / formats ----------
+  - icon: json
+    label: JSON
+    color: "#000000"
+    aliases: [json, джейсон]
+  - icon: yaml
+    label: YAML
+    color: "#CB171E"
+    aliases: [yaml, ямл]
+  - icon: sql
+    label: SQL
+    color: "#336791"
+    aliases: [sql, скуль]
+  - icon: graphql
+    label: GRAPHQL
+    color: "#E10098"
+    aliases: [graphql]
+  - icon: http
+    label: HTTP
+    color: "#005A9C"
+    aliases: [http]
+  - icon: https
+    label: HTTPS
+    color: "#22A06B"
+    aliases: [https]
+  - icon: api
+    label: API
+    color: "#7C3AED"
+    aliases: [api]
+
+  # ---------- Editors / IDE ----------
+  - icon: vscode
+    label: VS CODE
+    color: "#007ACC"
+    aliases: [vscode]
+  - icon: cursor
+    label: CURSOR
+    color: "#000000"
+    aliases: [cursor]
+  - icon: vim
+    label: VIM
+    color: "#019733"
+    aliases: [vim, вим]

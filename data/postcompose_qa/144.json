@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780167902,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 38.66,
+    "video_duration_s": 40.58,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person but does not visually represent the concept of Android developers or GPT vs Gemini",
+      "frame 2 shows a filing cabinet which does not relate to the simplification of the development process",
+      "frame 3 shows charts and graphs but does not clearly illustrate the secrets of successful usage mentioned in the narration",
+      "frame 4 is a call to action but lacks visual context related to the content discussed"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779975635,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.02,
+    "video_duration_s": 38.96,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a keyboard while discussing the loss of innovation, which is not directly related",
+      "frame 2 shows a man at a desk with a screen, but does not visually represent the statistic about developers leaving",
+      "frame 3 shows a woman but does not connect to the narrative about product quality and competitiveness",
+      "frame 4 is an unrelated call to action and does not match the narrative"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

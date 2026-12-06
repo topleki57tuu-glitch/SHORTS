@@ -1,0 +1,48 @@
+[
+  {
+    "ts": 1780061364,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.35,
+    "video_duration_s": 37.25,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a cocktail while discussing AI rescuer, which is unrelated",
+      "frame 2 features abstract visuals that do not relate to the narrator's mention of adaptability",
+      "frame 3 shows people in an office setting but does not clearly illustrate the processing of messages in crisis situations",
+      "frame 4 is a generic outro and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  },
+  {
+    "ts": 1781101164,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.35,
+    "video_duration_s": 35.38,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a robot in an outdoor setting while narrator discusses AI capabilities in emergencies",
+      "frames 2-4 depict a business meeting, which does not relate to the topic of AI in emergency situations"
+    ],
+    "vlm_cost_usd": 0.00178,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a robot in an outdoor setting while narrator discusses AI capabilities in emergencies; frames 2-4 depict a business meeting, which does not relate to the topic of AI in emergency situations",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a robot in an outdoor setting while narrator discusses AI capabilities in emergencies",
+            "frames 2-4 depict a business meeting, which does not relate to the topic of AI in emergency situations"
+          ]
+        }
+      }
+    ]
+  }
+]

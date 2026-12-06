@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796553290,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.22,
+    "video_duration_s": 32.25,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows unrelated images while narrator mentions MCP transforming Claude",
+      "frame 2 shows a hand drawing on a tablet, which does not directly relate to the narrator's mention of setting up a working environment",
+      "frame 3 shows a computer screen with photo editing software, not programming tools as mentioned in the narration",
+      "frame 4 features a classroom setting with no connection to the topic of coding or MCP"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

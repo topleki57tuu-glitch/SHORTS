@@ -1,0 +1,44 @@
+impressions:
+  agree_disagree:
+    last_at: '2026-06-10T09:40:01.047195+00:00'
+    last_video_id: '219'
+    replies: 0
+    shown: 7
+    views: 0
+  challenge_try:
+    last_at: '2026-05-29T16:02:43.554193+00:00'
+    last_video_id: '142'
+    replies: 0
+    shown: 2
+    views: 0
+  more_examples:
+    last_at: '2026-06-05T11:15:28.216330+00:00'
+    last_video_id: '180'
+    replies: 0
+    shown: 5
+    views: 0
+  question_use:
+    last_at: '2026-12-06T11:54:11.654614+00:00'
+    last_video_id: '229'
+    replies: 0
+    shown: 9
+    views: 0
+  rate_1_to_10:
+    last_at: '2026-12-06T11:30:58.096769+00:00'
+    last_video_id: '228'
+    replies: 0
+    shown: 116
+    views: 0
+  vote_two:
+    last_at: '2026-06-08T18:05:37.321861+00:00'
+    last_video_id: '211'
+    replies: 0
+    shown: 6
+    views: 0
+weights:
+  agree_disagree: 0.0
+  challenge_try: 0.0
+  more_examples: 0.0
+  question_use: 0.0
+  rate_1_to_10: 0.0
+  vote_two: 0.0

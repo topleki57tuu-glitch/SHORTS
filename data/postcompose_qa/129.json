@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779952858,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 30.7,
+    "video_duration_s": 32.63,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person while narrator talks about stopping time wasting, which is not visually represented",
+      "frame 2 shows a red-tinted image that does not relate to SQL queries or performance improvement",
+      "frame 3 includes SQL code but the visual context of the medical setting is unrelated to the topic of database performance",
+      "frame 4 is an outro with no relevant content to the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

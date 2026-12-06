@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780560233,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 38.61,
+    "video_duration_s": 40.54,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person looking at a computer, but does not visually represent the concept of generators vs iterators",
+      "frame 2 features a woman with a digital overlay, which does not directly illustrate the loading of elements",
+      "frame 3 shows code related to generators, but lacks a clear connection to the previous narration about memory savings and readability",
+      "frame 4 is an unrelated call to action and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

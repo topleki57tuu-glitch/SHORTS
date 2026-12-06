@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780472967,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.87,
+    "video_duration_s": 34.79,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.7,
+    "vlm_issues": [
+      "frame 1 shows a general statement about losing hours without specific context or visuals related to automation or AI agents",
+      "frame 2 and frame 3 focus on individuals with headsets, which may not directly relate to the automation of tasks or AI agents as described in the narration",
+      "frame 4 is a call to action but does not visually connect to the content about AI agents or efficiency"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

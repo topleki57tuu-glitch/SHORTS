@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779954253,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.79,
+    "video_duration_s": 39.71,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a car interior while narrator discusses API keys, which is not relevant",
+      "frame 2 features a person in an office setting, not directly related to the topic of AI APIs",
+      "frame 3 shows a person using a phone, which does not visually represent the concept of simplifying project budgeting",
+      "frame 4 is a call to action but lacks visual context related to the previous narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,64 @@
+#!/usr/bin/env sh
+# Pre-commit hook for the AI shorts factory repo.
+#
+# Runs three lightweight checks BEFORE the commit lands. Designed to
+# stay under ~15 seconds total so it doesn't get disabled out of
+# frustration; everything heavyweight (full pytest, video render,
+# YouTube live calls) belongs in CI, not here.
+#
+# Checks:
+#   1. LICENSES.md is in sync with assets/ (real audit-defensible state).
+#   2. The narrow "core invariants" test subset passes — the same tests
+#      we keep close to during polish sessions because regressions in
+#      these areas have shipped bugs in the past.
+#
+# Skip via:  git commit --no-verify
+#
+# This file lives under version control at ``scripts/git-hooks/pre-commit``
+# and is installed into ``.git/hooks/pre-commit`` by
+# ``python scripts/install_hooks.py``.
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+# Use the project's Python — same one the pipeline uses. The project's
+# deps live under Python 3.13; a bare `python` on this machine resolves
+# to a different install (3.14) with no deps, so prefer the Windows
+# launcher pinned to 3.13 and verify the interpreter actually imports a
+# project dep before trusting it. Override with HOOK_PY if needed.
+_py_has_deps() {
+    $@ -c "import pytest, pydantic_settings" >/dev/null 2>&1
+}
+PY=""
+for cand in "$HOOK_PY" "py -3.13" python python3; do
+    [ -n "$cand" ] || continue
+    if _py_has_deps $cand; then
+        PY="$cand"
+        break
+    fi
+done
+if [ -z "$PY" ]; then
+    echo "[pre-commit] no Python with project deps found" >&2
+    echo "[pre-commit] set HOOK_PY to an interpreter that has pytest + deps" >&2
+    exit 1
+fi
+
+PYTHONIOENCODING=utf-8
+export PYTHONIOENCODING
+
+echo "[pre-commit] using interpreter: $PY"
+
+echo "[pre-commit] 1/2 verifying licenses..."
+$PY scripts/refresh_licenses.py --check
+$PY scripts/verify_licenses.py
+
+echo "[pre-commit] 2/2 running invariants test set..."
+$PY -m pytest -q --no-header -x \
+    tests/test_visual_keywords_anchor.py \
+    tests/test_script_quality.py \
+    tests/test_system_check_alert.py \
+    tests/test_comments_bot_post_reply.py \
+    tests/test_dashboard_port_fallback.py
+
+echo "[pre-commit] OK"

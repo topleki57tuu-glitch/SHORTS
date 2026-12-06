@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779982641,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 33.26,
+    "video_duration_s": 35.17,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 introduces the checklist but does not visually represent GitHub or its issues",
+      "frame 2 shows a discussion between two people but does not relate to GitHub's security measures or transparency",
+      "frame 3 mentions monitoring and reports but does not visually depict these actions or GitHub's response",
+      "frame 4 is an unrelated call to action and does not connect to the narrative"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

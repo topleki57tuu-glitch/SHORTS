@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1779890288,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 41.1,
+    "video_duration_s": 43.0,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.7,
+    "vlm_issues": [
+      "frame 1 shows a checklist but does not visually represent the integration of LLM in a recommendation system",
+      "frame 2 features a person but does not illustrate outdated algorithms or their impact",
+      "frame 3 shows a computer screen with images but lacks a clear connection to user behavior analysis or personalization",
+      "frame 4 is a generic outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

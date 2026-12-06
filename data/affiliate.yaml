@@ -1,0 +1,78 @@
+# Affiliate / referral links injected into video descriptions.
+#
+# 1) Sign up to each program (links in `signup_url`).
+# 2) Replace `url:` with YOUR personal referral URL.
+# 3) Set `enabled: true` once your link is live.
+#
+# The injector picks 1-2 products whose `keywords` match the video topic+script
+# and adds a "Tools used" block to the description with UTM tags so each
+# platform's dashboard shows clicks per video.
+
+# Default block header (russian)
+header_ru: "🛠 Инструменты из видео:"
+footer_ru: "(партнёрские ссылки — поддержи канал)"
+
+products:
+  - id: cursor
+    enabled: false
+    name: "Cursor"
+    url: "https://cursor.com/?ref=YOUR_REF"
+    signup_url: "https://cursor.com/settings → Referrals"
+    pitch_ru: "AI-редактор кода со встроенным Claude"
+    keywords: [cursor, vs code, vscode, ide, редактор, autocomplete, copilot, ai coding]
+
+  - id: claude
+    enabled: false
+    name: "Claude"
+    url: "https://claude.ai/?ref=YOUR_REF"
+    signup_url: "anthropic.com (референсная программа в развитии)"
+    pitch_ru: "Лучший LLM для кода"
+    keywords: [claude, anthropic, llm, чат, mcp, sonnet, opus]
+
+  - id: notion
+    enabled: false
+    name: "Notion AI"
+    url: "https://www.notion.so/?aff=YOUR_REF"
+    signup_url: "https://www.notion.com/affiliates"
+    pitch_ru: "Заметки и AI-ассистент в одном месте"
+    keywords: [notion, заметки, документы, knowledge, productivity]
+
+  - id: replit
+    enabled: true
+    name: "Replit"
+    url: "https://replit.com/refer/aacopov"
+    signup_url: "https://replit.com/site/teams (внизу)"
+    pitch_ru: "AI-агенты для кодинга в облаке"
+    keywords: [replit, agent, агент, deploy, cloud ide]
+
+  - id: skillshare
+    enabled: false
+    name: "Skillshare"
+    url: "https://www.skillshare.com/r/profile/YOUR_REF"
+    signup_url: "https://www.skillshare.com/teach"
+    pitch_ru: "Курсы по AI и программированию (1 месяц бесплатно)"
+    keywords: [курс, обучение, начинающий, python, javascript, learn, изучить]
+
+  - id: brilliant
+    enabled: false
+    name: "Brilliant"
+    url: "https://brilliant.org/YOUR_REF"
+    signup_url: "https://brilliant.org/affiliates"
+    pitch_ru: "Интерактивные курсы по AI и алгоритмам"
+    keywords: [алгоритм, математика, нейросет, machine learning, neural network]
+
+  - id: digitalocean
+    enabled: false
+    name: "DigitalOcean"
+    url: "https://m.do.co/c/YOUR_REF"
+    signup_url: "https://www.digitalocean.com/referral-program"
+    pitch_ru: "$200 бонуса на хостинг для AI-проектов"
+    keywords: [сервер, хостинг, deploy, kubernetes, docker, devops]
+
+  - id: gumroad_prompts
+    enabled: false
+    name: "100 промптов для разработчика"
+    url: "https://YOURNAME.gumroad.com/l/prompts100"
+    signup_url: "Свой продукт на Gumroad — самая высокая маржа"
+    pitch_ru: "Готовые промпты, которые я использую каждый день"
+    keywords: [промпт, prompt, gpt, claude, чат]

@@ -1,0 +1,17 @@
+[
+  {
+    "ts": 1781100649,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 34.73,
+    "video_duration_s": 34.75,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.8,
+    "vlm_issues": [
+      "frame 1 shows a camera focusing on a person, which does not directly relate to the statement about underestimating AI",
+      "frame 4 displays technical data on a screen, which does not visually represent the concept of AI imitating human speech"
+    ],
+    "vlm_cost_usd": 0.00178,
+    "anomalies": []
+  }
+]

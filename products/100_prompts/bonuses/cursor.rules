@@ -1,0 +1,49 @@
+# .cursorrules — настройки для Cursor IDE
+# Положи этот файл в корень своего проекта.
+# Cursor автоматически применит правила к каждому запросу.
+
+## Code style
+- Always prefer existing utilities in this codebase over importing new dependencies.
+- Comments only when WHY is non-obvious; never describe WHAT the code does.
+- Type hints (Python) / TypeScript types — обязательно для всех публичных функций.
+- No print statements; use the existing logger.
+- No bare except: clauses; always catch specific exceptions.
+
+## Edits
+- Make minimal, focused changes. Don't refactor unrelated code.
+- Preserve existing patterns and naming conventions.
+- If you see a better pattern, suggest it as a comment but don't apply unless asked.
+
+## Tests
+- When fixing a bug, first reproduce it with a failing test, then fix.
+- Don't delete or weaken existing tests without explicit permission.
+- Test names: `test_<what>_<condition>_<expected>` (e.g. `test_login_invalid_email_returns_400`).
+
+## File operations
+- Never create new files unless absolutely necessary.
+- Prefer editing existing files over creating duplicates.
+- If creating a new module, ask first.
+
+## Communication
+- Be terse. Explain only what's non-obvious.
+- After making changes, list what files were modified, one line each.
+- If uncertain about intent, ask one clarifying question instead of guessing.
+
+## Imports
+- Imports always at the top of the file, sorted: stdlib → third-party → local.
+- No imports inside functions unless required (circular import or lazy load).
+
+## Errors
+- Errors should fail loudly in dev, gracefully in prod.
+- Never catch-and-swallow without logging.
+- Never write `except: pass`.
+
+## Performance
+- Don't optimize prematurely.
+- If you see an O(n²) loop on user-facing data, mention it.
+- Prefer streaming over loading everything in memory for files >10MB.
+
+## Security
+- Never log secrets, API keys, or PII.
+- Always validate user input before using it in queries/paths/commands.
+- Use parameterized queries — never string concatenation for SQL.

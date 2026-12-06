@@ -1,0 +1,2075 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Shorts Factory · Дашборд</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .pill { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-fuchsia-500 to-amber-400 grid place-items-center font-black text-slate-900">AS</div>
+        <div>
+          <h1 class="text-lg font-semibold">AI Shorts Factory</h1>
+          <p class="text-xs text-slate-400">Автоматизация коротких видео · дашборд</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Управление пайплайном -->
+        <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 mr-2">
+          <div class="flex items-center gap-1.5">
+            <span id="pipelineStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            <span id="pipelineStatusText" class="text-xs font-semibold text-slate-400">Опрос...</span>
+          </div>
+          <div class="h-4 w-[1px] bg-slate-800 mx-1"></div>
+          <button id="pipelineStartBtn" class="p-1 hover:bg-slate-800 rounded text-emerald-400 disabled:opacity-30 disabled:hover:bg-transparent" title="Запустить пайплайн" disabled>
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          </button>
+          <button id="pipelineStopBtn" class="p-1 hover:bg-slate-800 rounded text-rose-400 disabled:opacity-30 disabled:hover:bg-transparent" title="Остановить пайплайн" disabled>
+            <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+          </button>
+          <button id="pipelineRecoverBtn" class="p-1 hover:bg-slate-800 rounded text-amber-400" title="Самовосстановление (Self-Heal / Сброс блокировок)">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <button id="refreshBtn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm flex items-center gap-2">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i> Обновить
+        </button>
+        <a href="/api/export/csv" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i> CSV
+        </a>
+        <button id="trendBtn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm flex items-center gap-2">
+          <i data-lucide="trending-up" class="w-4 h-4"></i> Из тренда
+        </button>
+        <button id="newBtn" class="px-3 py-2 rounded-lg bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:brightness-110 text-sm font-medium flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Новая задача
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+
+    <!-- KPI -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpis"></section>
+
+    <!-- Pipeline / config strip -->
+    <section class="rounded-xl bg-slate-900 border border-slate-800 p-5" id="cfg">
+      <div class="text-xs uppercase tracking-wider text-slate-500 mb-2">Конфигурация пайплайна</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm" id="cfgGrid"></div>
+    </section>
+
+    <!-- Chart + Top -->
+    <section class="grid lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500">Динамика за 14 дней</div>
+            <div class="text-sm text-slate-300">Создано · опубликовано · просмотры</div>
+          </div>
+          <select id="chartDays" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs">
+            <option value="7">7 дней</option>
+            <option value="14" selected>14 дней</option>
+            <option value="30">30 дней</option>
+          </select>
+        </div>
+        <div class="h-64"><canvas id="chart"></canvas></div>
+      </div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-xs uppercase tracking-wider text-slate-500">Топ по просмотрам</div>
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <ol id="topList" class="space-y-2 text-sm"></ol>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <section>
+      <div class="flex gap-2 border-b border-slate-800 mb-4">
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2" data-tab="videos">Видео</button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="tasks">Задачи</button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="comments">Комментарии <span id="cmtPendingBadge" class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 hidden"></span></button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="growth">📈 Рост</button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="assets">🎵 Медиатека</button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="prompts">🧪 Лаборатория</button>
+        <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-transparent text-slate-400" data-tab="settings">⚙️ Настройки</button>
+      </div>
+
+      <div id="tab-videos">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="videoSearch" type="text" placeholder="Поиск по теме..." class="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-slate-600">
+          </div>
+          <select id="videoStatus" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm">
+            <option value="">Все статусы</option>
+            <option value="pending">pending</option>
+            <option value="generating">generating</option>
+            <option value="completed">completed</option>
+            <option value="published">published</option>
+            <option value="failed">failed</option>
+          </select>
+          <button id="clearFilter" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-400 hover:text-white">Сброс</button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="min-w-full text-sm">
+            <thead class="bg-slate-900 text-slate-400 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-3 text-left">#</th>
+                <th class="px-4 py-3 text-left">Тема</th>
+                <th class="px-4 py-3 text-left">Статус</th>
+                <th class="px-4 py-3 text-right">Просмотры</th>
+                <th class="px-4 py-3 text-right">Удержание</th>
+                <th class="px-4 py-3 text-right">👍</th>
+                <th class="px-4 py-3 text-right">💬</th>
+                <th class="px-4 py-3 text-left">Создано</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody id="videosTbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-tasks" class="hidden">
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="min-w-full text-sm">
+            <thead class="bg-slate-900 text-slate-400 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-3 text-left">#</th>
+                <th class="px-4 py-3 text-left">Тип</th>
+                <th class="px-4 py-3 text-left">Статус</th>
+                <th class="px-4 py-3 text-left">Тема / Тайтл</th>
+                <th class="px-4 py-3 text-right">Попыток</th>
+                <th class="px-4 py-3 text-left">Ошибка</th>
+                <th class="px-4 py-3 text-left">Создано</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody id="tasksTbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-comments" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-sm text-slate-400">Драфты ответов на комментарии. Проверь и одобри — пост пойдёт в YouTube.</div>
+          <div class="flex gap-2">
+            <select id="cmtFilter" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm">
+              <option value="pending" selected>pending</option>
+              <option value="posted">posted</option>
+              <option value="rejected">rejected</option>
+              <option value="skipped">skipped</option>
+              <option value="">все</option>
+            </select>
+            <button id="cmtPoll" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm flex items-center gap-2">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Проверить сейчас
+            </button>
+          </div>
+        </div>
+        <div id="cmtList" class="space-y-3"></div>
+      </div>
+
+      <div id="tab-growth" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-sm text-slate-400">
+            Кто реально приводит подписчиков. Метрика sub-rate = subs / views × 100%.
+            Хорошо: <span class="text-emerald-400">≥3%</span>, отлично: <span class="text-emerald-300">≥5%</span>.
+          </div>
+          <button id="growthRefresh" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm flex items-center gap-2">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Пересчитать веса
+          </button>
+        </div>
+
+        <!-- Totals -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Всего видео</div>
+            <div id="g-videos" class="text-2xl font-bold mt-1">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Просмотров</div>
+            <div id="g-views" class="text-2xl font-bold mt-1">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Подписчиков</div>
+            <div id="g-subs" class="text-2xl font-bold mt-1 text-emerald-400">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Sub-rate</div>
+            <div id="g-rate" class="text-2xl font-bold mt-1 text-emerald-400">—</div>
+          </div>
+        </div>
+
+        <!-- Hook formula leaderboard -->
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 mb-4">
+          <div class="text-sm font-semibold mb-3">🏆 Рейтинг хук-формул</div>
+          <div id="g-formulas" class="text-sm text-slate-400">—</div>
+        </div>
+
+        <!-- Per-video table -->
+        <div class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+          <div class="px-5 py-3 border-b border-slate-800 text-sm font-semibold">
+            🎬 Все ролики (по убыванию sub-rate)
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="bg-slate-950 text-slate-400 uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-2 text-left">Тема</th>
+                  <th class="px-4 py-2 text-right">Просм.</th>
+                  <th class="px-4 py-2 text-right">Subs</th>
+                  <th class="px-4 py-2 text-right">Sub-rate</th>
+                  <th class="px-4 py-2 text-right">Retention</th>
+                  <th class="px-4 py-2 text-left">Hook formula</th>
+                  <th class="px-4 py-2"></th>
+                </tr>
+              </thead>
+              <tbody id="g-videos-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="g-noscope" class="hidden mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+          ⚠ YouTube Analytics scope не предоставлен. Удалите <code>youtube_token.pickle</code>
+          и при следующем upload разрешите все права — иначе sub-rate работать не будет.
+        </div>
+      </div>
+
+      <div id="tab-settings" class="hidden space-y-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-100">⚙️ Конфигурация системы (.env)</h2>
+            <p class="text-sm text-slate-400">Настройки движка генерации, качества и планировщика. Изменение настроек автоматически перезапустит воркер с новыми параметрами.</p>
+          </div>
+          <button id="saveSettingsBtn" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> Сохранить настройки
+          </button>
+        </div>
+
+        <div id="settingsContainer" class="space-y-6">
+          <div class="text-center py-12 text-slate-500">Загрузка настроек...</div>
+        </div>
+      </div>
+
+      <div id="tab-assets" class="hidden space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-100">🎵 Медиатека и менеджер ассетов</h2>
+          <p class="text-sm text-slate-400">Управляйте фоновой музыкой, звуковыми эффектами (SFX) и залипательными фоновыми видеорядами. Новые файлы будут сразу доступны для озвучки и монтажа ролика.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Блок музыки -->
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <i data-lucide="music" class="w-4 h-4 text-emerald-400"></i> Музыка (.mp3)
+              </h3>
+              <label class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 text-xs font-semibold text-emerald-400 cursor-pointer transition-colors flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3"></i> Загрузить
+                <input type="file" class="hidden asset-file-input" data-folder="music" accept=".mp3,.wav,.m4a,.ogg">
+              </label>
+            </div>
+            <div class="space-y-2 max-h-[500px] overflow-y-auto pr-1" id="assetsList-music">
+              <div class="text-center py-8 text-slate-500 text-xs">Загрузка музыкальных треков...</div>
+            </div>
+          </div>
+
+          <!-- Блок SFX -->
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <i data-lucide="volume-2" class="w-4 h-4 text-cyan-400"></i> Эффекты (SFX)
+              </h3>
+              <label class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 text-xs font-semibold text-cyan-400 cursor-pointer transition-colors flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3"></i> Загрузить
+                <input type="file" class="hidden asset-file-input" data-folder="sfx" accept=".mp3,.wav,.m4a,.ogg">
+              </label>
+            </div>
+            <div class="space-y-2 max-h-[500px] overflow-y-auto pr-1" id="assetsList-sfx">
+              <div class="text-center py-8 text-slate-500 text-xs">Загрузка звуковых эффектов...</div>
+            </div>
+          </div>
+
+          <!-- Блок B-roll -->
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <i data-lucide="film" class="w-4 h-4 text-amber-400"></i> Фоны (.mp4)
+              </h3>
+              <label class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 text-xs font-semibold text-amber-400 cursor-pointer transition-colors flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3"></i> Загрузить
+                <input type="file" class="hidden asset-file-input" data-folder="satisfying_broll" accept=".mp4,.mov,.mkv">
+              </label>
+            </div>
+            <div class="space-y-2 max-h-[500px] overflow-y-auto pr-1" id="assetsList-satisfying_broll">
+              <div class="text-center py-8 text-slate-500 text-xs">Загрузка фонового геймплея...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка Промпты и Лаборатория -->
+      <div id="tab-prompts" class="hidden space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-100">🧪 Лаборатория сценариев и Промптов</h2>
+          <p class="text-sm text-slate-400">Тонкая настройка ИИ-генератора, редактирование системных инструкций, разработка ИИ-брендинга и мгновенная генерация изображений.</p>
+        </div>
+
+        <!-- Под-вкладки -->
+        <div class="flex gap-1.5 border-b border-slate-800 pb-3">
+          <button class="lab-sub-tab-btn px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-slate-100 border border-slate-700/50" data-subtab="prompts_editor">🧪 Сценарии и Промпты</button>
+          <button class="lab-sub-tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200" data-subtab="branding_generator">🍌 ИИ-Брендинг & Изображения</button>
+        </div>
+
+        <div id="subtab-prompts_editor" class="grid lg:grid-cols-12 gap-6">
+          <!-- Редактор промптов (7 колонок) -->
+          <div class="lg:col-span-7 rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4 flex flex-col h-[680px]">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="edit-3" class="w-4 h-4 text-emerald-400"></i>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Редактор промптов</h3>
+              </div>
+              <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs">
+                <button class="prompt-file-tab-btn px-2.5 py-1 rounded-md font-medium text-emerald-400 bg-slate-850" data-file="generator">Генератор</button>
+                <button class="prompt-file-tab-btn px-2.5 py-1 rounded-md font-medium text-slate-400 hover:text-slate-200 animate-transition" data-file="topics">Анализ тем</button>
+                <button class="prompt-file-tab-btn px-2.5 py-1 rounded-md font-medium text-slate-400 hover:text-slate-200 animate-transition" data-file="viral_templates">Хуки</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col min-h-0 relative">
+              <textarea id="promptEditorText" class="w-full h-full bg-slate-950 text-slate-300 font-mono text-xs p-4 rounded-lg border border-slate-850 focus:outline-none focus:border-slate-750 resize-none leading-relaxed" placeholder="Загрузка промпта..."></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[10px] text-slate-500">Поддерживается полный синтаксис YAML</span>
+              <button id="savePromptBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/20">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> Сохранить промпт
+              </button>
+            </div>
+          </div>
+
+          <!-- Тестовая генерация (5 колонок) -->
+          <div class="lg:col-span-5 rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4 flex flex-col h-[680px]">
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+              <i data-lucide="beaker" class="w-4 h-4 text-amber-400"></i>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Песочница сценариста</h3>
+            </div>
+
+            <!-- Форма настроек теста -->
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block text-slate-400 mb-1">Тема для генерации:</label>
+                <input id="testPromptTopic" type="text" placeholder="Например: Зачем нужен Docker простыми словами" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-400 mb-1">Формат (Format):</label>
+                  <select id="testPromptFormat" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="educational" selected>educational</option>
+                    <option value="tutorial">tutorial</option>
+                    <option value="entertainment">entertainment</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Тип хука (Hook Style):</label>
+                  <select id="testPromptHook" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="curiosity" selected>curiosity</option>
+                    <option value="question">question</option>
+                    <option value="shocking">shocking</option>
+                    <option value="relatable">relatable</option>
+                    <option value="challenge">challenge</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-400 mb-1">Контент (Content Type):</label>
+                  <select id="testPromptContent" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="fact" selected>fact</option>
+                    <option value="list">list</option>
+                    <option value="comparison">comparison</option>
+                    <option value="myth_busting">myth_busting</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Действие (CTA Type):</label>
+                  <select id="testPromptCta" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="follow" selected>follow</option>
+                    <option value="save">save</option>
+                    <option value="share">share</option>
+                    <option value="comment">comment</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="runPromptTestBtn" class="w-full py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-amber-950/20">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Сгенерировать сценарий
+              </button>
+            </div>
+
+            <!-- Результат генерации -->
+            <div class="flex-1 flex flex-col min-h-0 bg-slate-950 border border-slate-850 rounded-lg p-3 space-y-3 overflow-y-auto">
+              <!-- Диагностическая сводка -->
+              <div id="testPromptMetrics" class="grid grid-cols-3 gap-2 text-center hidden">
+                <div class="bg-slate-900 border border-slate-800 rounded p-1.5">
+                  <div class="text-[10px] text-slate-500 uppercase">Длина</div>
+                  <div class="text-xs font-bold text-slate-300" id="testMetricWords">— слов</div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded p-1.5">
+                  <div class="text-[10px] text-slate-500 uppercase font-semibold text-emerald-400">Хронометраж</div>
+                  <div class="text-xs font-bold text-emerald-300" id="testMetricDuration">~— сек</div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded p-1.5">
+                  <div class="text-[10px] text-slate-500 uppercase">Генерация</div>
+                  <div class="text-xs font-bold text-slate-300" id="testMetricTime">— сек</div>
+                </div>
+              </div>
+
+              <!-- Бандиты и шаблоны -->
+              <div id="testPromptBandits" class="text-[10px] text-slate-400 space-y-1 bg-slate-900/50 border border-slate-900 rounded p-2 hidden">
+                <div class="flex justify-between"><span>Вирусный шаблон хука:</span> <span class="text-amber-400 font-semibold" id="testBanditViral">—</span></div>
+                <div class="flex justify-between"><span>Отработанная формула:</span> <span class="text-cyan-400 font-semibold" id="testBanditFormula">—</span></div>
+                <div class="flex justify-between"><span>Picked CTA:</span> <span class="text-emerald-400 font-semibold" id="testBanditCta">—</span></div>
+              </div>
+
+              <!-- Окно сценария -->
+              <div id="testPromptResultContainer" class="flex-1 flex flex-col justify-center items-center text-slate-600 text-xs min-h-[150px]">
+                <i data-lucide="sparkles" class="w-8 h-8 text-slate-800 mb-2"></i>
+                <p class="text-center px-4">Здесь будет отображен сгенерированный ИИ текст сценария с разбивкой по сценам.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-branding_generator" class="hidden grid lg:grid-cols-12 gap-6">
+          <!-- Левая колонка - настройки генератора (5 колонок) -->
+          <div class="lg:col-span-5 rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4 h-[640px] flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                <i data-lucide="palette" class="w-4 h-4 text-emerald-400"></i>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Настройки аватара / обложки</h3>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="block text-slate-400 mb-1">Стиль (на основе Nano Banana Pro):</label>
+                  <select id="brandStyle" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="cyberpunk">Cyberpunk / Киберпанк (Неон, 8K)</option>
+                    <option value="isometric_3d">Isometric 3D / Объемная 3D-модель</option>
+                    <option value="photo" selected>Realism Photo / Студийное фото (35mm)</option>
+                    <option value="ghibli">Studio Ghibli / Ретро-аниме рисовка</option>
+                    <option value="minimalist">Minimalist / Плоский векторный арт</option>
+                    <option value="thumbnail">Viral Thumbnail / Взрывная обложка (High CTR)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Формат (Aspect Ratio):</label>
+                  <select id="brandAspect" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-slate-750">
+                    <option value="1:1" selected>1:1 (Аватар, Логотип)</option>
+                    <option value="16:9">16:9 (Шапка канала, Обложка)</option>
+                    <option value="9:16">9:16 (Вертикальный фон, Shorts)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Что изобразить (описание на английском/русском):</label>
+                  <textarea id="brandDescription" class="w-full h-32 bg-slate-950 border border-slate-850 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-slate-750 resize-none" placeholder="Например: A cute happy banana character wearing retro gaming headset, looking into a computer monitor, neon-lit room, detailed, vector art..."></textarea>
+                </div>
+              </div>
+            </div>
+            
+            <button id="generateBrandBtn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/20 text-xs">
+              <i data-lucide="image" class="w-4 h-4"></i> Сгенерировать изображение
+            </button>
+          </div>
+
+          <!-- Правая колонка - предпросмотр результата (7 колонок) -->
+          <div class="lg:col-span-7 rounded-xl bg-slate-900 border border-slate-800 p-5 h-[640px] flex flex-col justify-between space-y-4">
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+              <i data-lucide="eye" class="w-4 h-4 text-emerald-400"></i>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Готовый результат</h3>
+            </div>
+            
+            <div id="brandResultContainer" class="flex-1 bg-slate-950 border border-slate-850 rounded-lg flex flex-col items-center justify-center text-slate-600 text-xs min-h-[300px] overflow-hidden p-4 relative">
+              <i data-lucide="image" class="w-12 h-12 text-slate-800 mb-2"></i>
+              <p class="text-center px-8">Изображение будет отображено здесь после генерации.</p>
+            </div>
+            
+            <div id="brandPromptResult" class="hidden text-[10px] text-slate-500 bg-slate-950/50 p-3 rounded-lg border border-slate-850 select-text leading-relaxed">
+              <span class="font-bold text-slate-400 uppercase block mb-1">Финальный примененный промпт:</span>
+              <span id="brandFinalPromptText">...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Series + Reports -->
+    <section class="grid lg:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500">Серия эпизодов</div>
+            <div class="text-sm text-slate-300" id="seriesActiveTitle">—</div>
+          </div>
+          <button id="seriesNew" class="px-3 py-1 rounded-md bg-gradient-to-r from-fuchsia-600 to-pink-600 text-xs">+ Новая серия</button>
+        </div>
+        <ol id="seriesList" class="space-y-1 text-sm max-h-56 overflow-auto pr-1"></ol>
+        <div id="seriesOther" class="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-500"></div>
+      </div>
+      <div class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500">Еженедельные отчёты</div>
+            <div class="text-sm text-slate-300">Анализ retention и рекомендации</div>
+          </div>
+          <button id="reportGen" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs">Сгенерировать сейчас</button>
+        </div>
+        <ol id="reportList" class="space-y-1 text-sm mb-3"></ol>
+        <article id="reportView" class="prose prose-invert max-w-none text-sm text-slate-200 bg-slate-950/40 rounded-lg p-3 hidden border border-slate-800 max-h-80 overflow-auto"></article>
+      </div>
+    </section>
+
+    <!-- Topic performance -->
+    <section class="rounded-xl bg-slate-900 border border-slate-800 p-5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-slate-500">Темы: производительность</div>
+          <div class="text-sm text-slate-300">По словам в теме · автопрунинг низкого удержания</div>
+        </div>
+        <button id="refreshTopics" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i> Пересчитать
+        </button>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <div class="text-xs text-slate-500 mb-2">Лучшие ключевые слова</div>
+          <ol id="kwFavored" class="space-y-1 text-sm"></ol>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 mb-2">Все темы (rank)</div>
+          <ol id="kwAll" class="space-y-1 text-sm max-h-48 overflow-auto pr-2"></ol>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 mb-2">Заблокированные</div>
+          <ol id="kwBanned" class="space-y-1 text-sm"></ol>
+          <div class="flex gap-2 mt-3">
+            <input id="banInput" type="text" placeholder="добавить слово" class="flex-1 bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs">
+            <button id="banAdd" class="px-3 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs">Бан</button>
+          </div>
+        </div>
+      </div>
+      <div id="kwMeta" class="text-[11px] text-slate-600 mt-3"></div>
+    </section>
+
+    <!-- Live logs -->
+    <section class="rounded-xl bg-slate-900 border border-slate-800">
+      <button id="logsToggle" class="w-full flex items-center justify-between px-5 py-3 text-sm">
+        <span class="flex items-center gap-2 text-slate-300 font-bold"><i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i> Продвинутая консоль логов</span>
+        <span class="flex items-center gap-2 text-xs text-slate-500"><span id="logsStatus" class="w-2 h-2 rounded-full bg-slate-600"></span><i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="logsChevron"></i></span>
+      </button>
+      
+      <div id="logsBox" class="hidden border-t border-slate-800 p-4 space-y-3 bg-slate-950/40">
+        <!-- Контролы фильтрации логов -->
+        <div class="flex flex-col md:flex-row gap-3 items-center justify-between text-xs">
+          <!-- Фильтр по уровням -->
+          <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 self-start md:self-auto" id="logFilterContainer">
+            <button class="log-filter-btn px-3 py-1.5 rounded-md font-semibold text-slate-100 bg-slate-800" data-level="ALL">ALL</button>
+            <button class="log-filter-btn px-3 py-1.5 rounded-md font-semibold text-slate-400 hover:text-white" data-level="INFO">INFO</button>
+            <button class="log-filter-btn px-3 py-1.5 rounded-md font-semibold text-slate-400 hover:text-white" data-level="WARNING">WARN</button>
+            <button class="log-filter-btn px-3 py-1.5 rounded-md font-semibold text-slate-400 hover:text-white" data-level="ERROR">ERROR</button>
+          </div>
+
+          <!-- Поиск по ключевым словам -->
+          <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="logSearch" type="text" placeholder="Поиск по логам..." class="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-slate-600 text-slate-200" />
+          </div>
+
+          <!-- Настройки скролла, очистки и скачивания лог-файла -->
+          <div class="flex items-center gap-4 text-slate-400 self-end md:self-auto">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="logAutoscroll" type="checkbox" checked class="rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-0 w-3.5 h-3.5">
+              <span>Автоскролл</span>
+            </label>
+            <button id="clearLogsBtn" class="hover:text-white flex items-center gap-1 text-slate-400 transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Очистить
+            </button>
+            <a href="/api/logs/download" download class="hover:text-white flex items-center gap-1 text-emerald-400 transition-colors font-semibold">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Скачать .log
+            </a>
+          </div>
+        </div>
+
+        <pre id="logs" class="text-[11px] leading-relaxed text-slate-300 font-mono h-80 overflow-auto p-4 bg-slate-950/90 rounded-xl border border-slate-800/80 shadow-inner"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: new task -->
+  <div id="modal" class="fixed inset-0 bg-black/60 hidden grid place-items-center z-20">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold">Создать задачу генерации</h2>
+        <button id="closeModal" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <label class="block">
+          <span class="text-xs text-slate-400">Тема</span>
+          <input id="t-topic" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" placeholder="например: Как работает attention в трансформерах" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs text-slate-400">Формат</span>
+            <select id="t-format" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              <option value="educational">educational</option>
+              <option value="entertainment">entertainment</option>
+              <option value="tutorial">tutorial</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-400">Privacy</span>
+            <select id="t-privacy" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              <option value="public">public</option>
+              <option value="unlisted">unlisted</option>
+              <option value="private" selected>private</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          <input id="t-publish" type="checkbox" checked class="rounded border-slate-700 bg-slate-800">
+          Авто-публикация на YouTube
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelModal" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Отмена</button>
+        <button id="submitModal" class="px-4 py-2 rounded-lg bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:brightness-110 text-sm font-medium">Создать</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const fmtNum = (n) => (n||0).toLocaleString('ru-RU');
+    const fmtDate = (s) => s ? new Date(s).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+
+    const STATUS_COLORS = {
+      pending: 'bg-slate-700 text-slate-200',
+      generating: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
+      completed: 'bg-sky-500/20 text-sky-300 border border-sky-500/40',
+      published: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40',
+      failed: 'bg-rose-500/20 text-rose-300 border border-rose-500/40',
+      in_progress: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
+    };
+
+    function statusPill(s) {
+      const cls = STATUS_COLORS[s] || 'bg-slate-700 text-slate-200';
+      return `<span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls}">${s}</span>`;
+    }
+
+    async function loadStats() {
+      const s = await fetch('/api/stats').then(r => r.json());
+      const kpis = [
+        { label: 'Видео всего', value: s.videos_total, icon: 'film' },
+        { label: 'Опубликовано', value: s.published_count, icon: 'upload-cloud', accent: 'from-emerald-500 to-teal-500' },
+        { label: 'Просмотры', value: fmtNum(s.total_views), icon: 'eye', accent: 'from-fuchsia-500 to-pink-500' },
+        { label: 'Лайки + комменты', value: fmtNum((s.total_likes||0)+(s.total_comments||0)), icon: 'heart', accent: 'from-amber-400 to-orange-500' },
+      ];
+      $('#kpis').innerHTML = kpis.map(k => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs uppercase tracking-wider text-slate-500">${k.label}</div>
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${k.accent || 'from-sky-500 to-indigo-500'} grid place-items-center">
+              <i data-lucide="${k.icon}" class="w-4 h-4 text-slate-900"></i>
+            </div>
+          </div>
+          <div class="mt-3 text-3xl font-semibold">${k.value}</div>
+        </div>
+      `).join('');
+
+      $('#cfgGrid').innerHTML = `
+        <div><div class="text-slate-500 text-xs">Интервал планировщика</div><div>${s.scheduler_interval_min} мин</div></div>
+        <div><div class="text-slate-500 text-xs">Батч за тик</div><div>${s.batch_per_tick}</div></div>
+        <div><div class="text-slate-500 text-xs">A/B вариантов скрипта</div><div>${s.ab_variants}</div></div>
+        <div><div class="text-slate-500 text-xs">Задачи pending / failed</div><div>${(s.tasks_by_status||{}).pending||0} / ${(s.tasks_by_status||{}).failed||0}</div></div>
+      `;
+      lucide.createIcons();
+    }
+
+    let ALL_VIDEOS = [];
+    let ANALYTICS_BY_EID = {};
+    async function loadVideos() {
+      const [videosResp, analyticsResp] = await Promise.all([
+        fetch('/api/videos?limit=100').then(r => r.json()),
+        fetch('/api/analytics?days=60').then(r => r.ok ? r.json() : { items: [], has_scope: false }).catch(() => ({ items: [], has_scope: false })),
+      ]);
+      ALL_VIDEOS = videosResp.videos || [];
+      ANALYTICS_BY_EID = {};
+      (analyticsResp.items || []).forEach(x => { ANALYTICS_BY_EID[x.external_id] = x; });
+      renderVideos();
+    }
+
+    function retentionCell(r) {
+      if (!r) return '<span class="text-slate-600">—</span>';
+      const pct = r.avg_view_percentage || 0;
+      if (!pct) return '<span class="text-slate-600">—</span>';
+      const color = pct >= 70 ? 'text-emerald-300' : pct >= 50 ? 'text-amber-300' : 'text-rose-300';
+      return `<span class="${color} tabular-nums">${pct.toFixed(1)}%</span>`;
+    }
+
+    function renderVideos() {
+      const q = ($('#videoSearch').value || '').toLowerCase().trim();
+      const status = $('#videoStatus').value;
+      const rows = ALL_VIDEOS.filter(v => {
+        if (status && v.status !== status) return false;
+        if (q && !(v.topic || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $('#videosTbody').innerHTML = rows.map(v => {
+        const r = v.external_id ? ANALYTICS_BY_EID[v.external_id] : null;
+        return `
+        <tr class="hover:bg-slate-900/60">
+          <td class="px-4 py-3 text-slate-500">${v.id}</td>
+          <td class="px-4 py-3">
+            <div class="font-medium">${(v.topic||'').replace(/</g,'&lt;')}</div>
+            <div class="text-xs text-slate-500">${v.format_type} · ${fmtDate(v.created_at)}</div>
+          </td>
+          <td class="px-4 py-3">${statusPill(v.status)}</td>
+          <td class="px-4 py-3 text-right tabular-nums">${fmtNum(v.stats?.viewCount)}</td>
+          <td class="px-4 py-3 text-right">${retentionCell(r)}</td>
+          <td class="px-4 py-3 text-right tabular-nums">${fmtNum(v.stats?.likeCount)}</td>
+          <td class="px-4 py-3 text-right tabular-nums">${fmtNum(v.stats?.commentCount)}</td>
+          <td class="px-4 py-3 text-slate-400">${fmtDate(v.published_at) || fmtDate(v.created_at)}</td>
+          <td class="px-4 py-3 text-right">
+            <div class="flex justify-end gap-2">
+              <a class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs" href="/video/${v.id}">Открыть</a>
+              ${(v.status === 'generating' || v.status === 'pending') ? `<button class="abort-video-btn px-2 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-semibold" data-id="${v.id}">Прервать</button>` : ''}
+              ${v.youtube_url ? `<a target="_blank" class="px-2 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs" href="${v.youtube_url}">YouTube</a>` : ''}
+            </div>
+          </td>
+        </tr>
+      `;}).join('') || `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500">Ничего не найдено</td></tr>`;
+    }
+
+    $('#videoSearch').addEventListener('input', renderVideos);
+    $('#videoStatus').addEventListener('change', renderVideos);
+    $('#clearFilter').addEventListener('click', () => {
+      $('#videoSearch').value = ''; $('#videoStatus').value = ''; renderVideos();
+    });
+
+    async function loadTasks() {
+      const { tasks } = await fetch('/api/tasks?limit=50').then(r => r.json());
+      $('#tasksTbody').innerHTML = tasks.map(t => `
+        <tr class="hover:bg-slate-900/60">
+          <td class="px-4 py-3 text-slate-500">${t.id}</td>
+          <td class="px-4 py-3">${t.task_type}</td>
+          <td class="px-4 py-3">${statusPill(t.status)}</td>
+          <td class="px-4 py-3">${(t.title || t.topic || '').replace(/</g,'&lt;')}</td>
+          <td class="px-4 py-3 text-right">${t.retry_count}</td>
+          <td class="px-4 py-3 text-rose-300 text-xs">${(t.error_message || '').slice(0, 80)}</td>
+          <td class="px-4 py-3 text-slate-400">${fmtDate(t.created_at)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            ${t.status === 'failed' ? `<button class="retry-btn px-2 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs" data-id="${t.id}">Retry</button>` : ''}
+            ${t.status === 'in_progress' && t.video_id ? `<button class="abort-video-btn px-2 py-1 rounded-md bg-rose-500/20 text-rose-300 text-xs font-semibold" data-id="${t.video_id}">Abort</button>` : ''}
+            ${(t.status === 'pending' || t.status === 'failed') ? `<button class="cancel-btn ml-1 px-2 py-1 rounded-md bg-rose-500/20 text-rose-300 text-xs" data-id="${t.id}">Cancel</button>` : ''}
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-500">Нет задач</td></tr>`;
+
+      $$('.retry-btn').forEach(b => b.addEventListener('click', async () => {
+        await fetch(`/api/tasks/${b.dataset.id}/retry`, { method: 'POST' });
+        loadAll();
+      }));
+      $$('.cancel-btn').forEach(b => b.addEventListener('click', async () => {
+        if (!confirm(`Отменить задачу #${b.dataset.id}?`)) return;
+        const r = await fetch(`/api/tasks/${b.dataset.id}/cancel`, { method: 'POST' });
+        if (!r.ok) {
+          const e = await r.json().catch(() => ({}));
+          alert(`Ошибка: ${e.detail || r.statusText}`);
+        }
+        loadAll();
+      }));
+    }
+
+    // ---- Chart ----
+    let chart;
+    async function loadChart() {
+      const days = parseInt($('#chartDays').value, 10) || 14;
+      const d = await fetch('/api/timeseries?days=' + days).then(r => r.json());
+      const ctx = document.getElementById('chart');
+      const cfg = {
+        type: 'line',
+        data: {
+          labels: d.labels.map(s => s.slice(5)),
+          datasets: [
+            { label: 'Создано', data: d.created, borderColor: '#818cf8', backgroundColor: 'rgba(129,140,248,.15)', tension: 0.35, yAxisID: 'y' },
+            { label: 'Опубликовано', data: d.published, borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,.15)', tension: 0.35, yAxisID: 'y' },
+            { label: 'Просмотры', data: d.views, borderColor: '#f472b6', backgroundColor: 'rgba(244,114,182,.15)', tension: 0.35, yAxisID: 'y1' },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,.08)' } },
+            y: { ticks: { color: '#64748b', precision: 0 }, grid: { color: 'rgba(148,163,184,.08)' }, beginAtZero: true },
+            y1: { position: 'right', ticks: { color: '#64748b' }, grid: { drawOnChartArea: false }, beginAtZero: true },
+          },
+        },
+      };
+      if (chart) { chart.data = cfg.data; chart.update(); } else { chart = new Chart(ctx, cfg); }
+    }
+    $('#chartDays').addEventListener('change', loadChart);
+
+    // ---- Top ----
+    async function loadTop() {
+      const { videos } = await fetch('/api/top?limit=10').then(r => r.json());
+      $('#topList').innerHTML = videos.map((v, i) => {
+        const ret = v.retention_pct ? `<span class="text-[10px] text-slate-500">${v.retention_pct.toFixed(1)}%</span>` : '';
+        return `
+        <li class="flex items-center gap-3">
+          <span class="w-6 text-right text-slate-500 tabular-nums">${i + 1}.</span>
+          <a href="${v.youtube_url}" target="_blank" class="flex-1 truncate hover:text-white">${(v.topic||'').replace(/</g,'&lt;')}</a>
+          <div class="flex flex-col items-end leading-tight">
+            <span class="tabular-nums text-fuchsia-300">${fmtNum(v.viewCount)}</span>
+            ${ret}
+          </div>
+        </li>
+      `;}).join('') || `<li class="text-slate-500 text-sm">Ещё нет опубликованных видео</li>`;
+    }
+
+    // ---- Trend button ----
+    $('#trendBtn').addEventListener('click', async () => {
+      const btn = $('#trendBtn');
+      const prev = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Подбираю...';
+      lucide.createIcons();
+      try {
+        const r = await fetch('/api/tasks/from-trend', { method: 'POST' });
+        if (!r.ok) throw new Error(await r.text());
+        const j = await r.json();
+        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> ' + (j.topic || 'OK').slice(0, 40);
+        loadAll();
+      } catch (e) {
+        btn.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i> Ошибка';
+      } finally {
+        setTimeout(() => { btn.disabled = false; btn.innerHTML = prev; lucide.createIcons(); }, 2500);
+      }
+    });
+
+    // ---- Live logs via SSE (Продвинутая консоль) ----
+    let evt;
+    let LOG_HISTORY = [];
+    let CURRENT_LOG_LEVEL = 'ALL';
+
+    const colorize = (line) => {
+      let c = 'text-slate-400';
+      if (/ERROR/.test(line)) c = 'text-rose-400 font-semibold';
+      else if (/WARNING/.test(line)) c = 'text-amber-300';
+      else if (/INFO/.test(line)) c = 'text-sky-300';
+      return `<span class="${c}">${line.replace(/</g, '&lt;')}</span>`;
+    };
+
+    function renderLogs() {
+      const pre = $('#logs');
+      const query = ($('#logSearch').value || '').toLowerCase().trim();
+      
+      const filtered = LOG_HISTORY.filter(line => {
+        // Filter by Level
+        if (CURRENT_LOG_LEVEL === 'INFO') {
+          if (!/INFO|WARNING|ERROR|CRITICAL/.test(line)) return false;
+        } else if (CURRENT_LOG_LEVEL === 'WARNING') {
+          if (!/WARNING|ERROR|CRITICAL/.test(line)) return false;
+        } else if (CURRENT_LOG_LEVEL === 'ERROR') {
+          if (!/ERROR|CRITICAL/.test(line)) return false;
+        }
+        
+        // Filter by Search Query
+        if (query) {
+          if (!line.toLowerCase().includes(query)) return false;
+        }
+        
+        return true;
+      });
+      
+      pre.innerHTML = filtered.map(line => colorize(line)).join('\n') + '\n';
+      
+      // Auto scroll if enabled
+      if ($('#logAutoscroll').checked) {
+        pre.scrollTop = pre.scrollHeight;
+      }
+    }
+
+    function startLogs() {
+      if (evt) return;
+      evt = new EventSource('/api/logs/stream');
+      const statusDot = $('#logsStatus');
+      
+      statusDot.classList.remove('bg-slate-600');
+      statusDot.classList.add('bg-emerald-400');
+      
+      evt.onmessage = (e) => {
+        try {
+          const line = JSON.parse(e.data);
+          LOG_HISTORY.push(line);
+          
+          if (LOG_HISTORY.length > 1000) {
+            LOG_HISTORY.shift();
+          }
+          
+          const pre = $('#logs');
+          const query = ($('#logSearch').value || '').toLowerCase().trim();
+          
+          let pass = true;
+          if (CURRENT_LOG_LEVEL === 'INFO' && !/INFO|WARNING|ERROR|CRITICAL/.test(line)) pass = false;
+          else if (CURRENT_LOG_LEVEL === 'WARNING' && !/WARNING|ERROR|CRITICAL/.test(line)) pass = false;
+          else if (CURRENT_LOG_LEVEL === 'ERROR' && !/ERROR|CRITICAL/.test(line)) pass = false;
+          
+          if (query && !line.toLowerCase().includes(query)) pass = false;
+          
+          if (pass) {
+            pre.insertAdjacentHTML('beforeend', colorize(line) + '\n');
+            if (pre.childElementCount > 1000) pre.firstChild?.remove();
+            if ($('#logAutoscroll').checked) {
+              pre.scrollTop = pre.scrollHeight;
+            }
+          }
+        } catch {}
+      };
+      
+      evt.onerror = () => {
+        statusDot.classList.remove('bg-emerald-400');
+        statusDot.classList.add('bg-rose-500');
+      };
+    }
+
+    // Filter Buttons Click
+    $$('.log-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.log-filter-btn').forEach(b => {
+          b.classList.add('text-slate-400');
+          b.classList.remove('text-slate-100', 'bg-slate-800');
+        });
+        btn.classList.remove('text-slate-400');
+        btn.classList.add('text-slate-100', 'bg-slate-800');
+        
+        CURRENT_LOG_LEVEL = btn.dataset.level;
+        renderLogs();
+      });
+    });
+
+    // Realtime search
+    $('#logSearch').addEventListener('input', renderLogs);
+
+    // Clear logs screen
+    $('#clearLogsBtn').addEventListener('click', () => {
+      LOG_HISTORY = [];
+      renderLogs();
+    });
+
+    $('#logsToggle').addEventListener('click', () => {
+      const box = $('#logsBox');
+      box.classList.toggle('hidden');
+      $('#logsChevron').style.transform = box.classList.contains('hidden') ? '' : 'rotate(180deg)';
+      if (!box.classList.contains('hidden')) startLogs();
+    });
+
+    // ---- Topic performance ----
+    async function loadTopicPerf() {
+      const d = await fetch('/api/topic-performance').then(r => r.json());
+      const fmtKw = (r) => {
+        const c = r.avg_retention >= 65 ? 'text-emerald-300' : r.avg_retention >= 50 ? 'text-amber-300' : r.avg_retention < 30 ? 'text-rose-300' : 'text-slate-300';
+        return `<li class="flex items-center gap-2">
+          <span class="flex-1 truncate">${r.keyword}</span>
+          <span class="text-[10px] text-slate-500">${r.videos}×</span>
+          <span class="${c} tabular-nums text-xs">${r.avg_retention}%</span>
+        </li>`;
+      };
+      const perf = d.performance || [];
+      const topPerf = [...perf].sort((a, b) => b.avg_retention - a.avg_retention).slice(0, 8);
+      $('#kwFavored').innerHTML = topPerf.length
+        ? topPerf.map(fmtKw).join('')
+        : '<li class="text-slate-600 text-xs">Пока нет данных (нужны просмотры + сутки после публикации)</li>';
+      $('#kwAll').innerHTML = perf.length
+        ? perf.map(fmtKw).join('')
+        : '<li class="text-slate-600 text-xs">—</li>';
+      $('#kwBanned').innerHTML = (d.banned || []).map(k => {
+        const manual = k.startsWith('!');
+        const kw = manual ? k.slice(1) : k;
+        return `<li class="flex items-center gap-2">
+          <span class="flex-1 truncate ${manual ? 'text-rose-300' : 'text-slate-300'}">${kw}</span>
+          ${manual ? '<span class="text-[10px] text-slate-600">manual</span>' : ''}
+          <button class="unban-btn text-slate-500 hover:text-white" data-kw="${kw}"><i data-lucide="x" class="w-3 h-3"></i></button>
+        </li>`;
+      }).join('') || '<li class="text-slate-600 text-xs">—</li>';
+
+      const th = d.thresholds || {};
+      $('#kwMeta').textContent = `Пороги: бан <${th.ban_below_pct}% · топ ≥${th.favor_above_pct}% · мин. выборка ${th.min_samples} видео · обновлено ${d.updated_at || '—'}`;
+
+      $$('.unban-btn').forEach(b => b.addEventListener('click', async () => {
+        await fetch('/api/topic-performance/unban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keyword: b.dataset.kw }) });
+        loadTopicPerf();
+      }));
+      lucide.createIcons();
+    }
+    $('#refreshTopics').addEventListener('click', async () => {
+      await fetch('/api/topic-performance/refresh', { method: 'POST' });
+      loadTopicPerf();
+    });
+    $('#banAdd').addEventListener('click', async () => {
+      const kw = $('#banInput').value.trim();
+      if (!kw) return;
+      await fetch('/api/topic-performance/ban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keyword: kw }) });
+      $('#banInput').value = '';
+      loadTopicPerf();
+    });
+
+    // ---- Series ----
+    const EP_STATUS = {
+      queued: 'text-slate-400',
+      generating_done: 'text-amber-300',
+      published: 'text-emerald-300',
+      failed: 'text-rose-300',
+    };
+    async function loadSeries() {
+      const d = await fetch('/api/series').then(r => r.json());
+      const sid = d.active_series;
+      const series = d.series || {};
+      if (!sid || !series[sid]) {
+        $('#seriesActiveTitle').textContent = 'Серии ещё не запланированы';
+        $('#seriesList').innerHTML = '<li class="text-slate-600 text-xs">Нажми «+ Новая серия», укажи нишу — LLM построит план из 7 эпизодов</li>';
+        $('#seriesOther').innerHTML = '';
+        return;
+      }
+      const s = series[sid];
+      const done = s.episodes.filter(e => e.status === 'published').length;
+      $('#seriesActiveTitle').innerHTML = `<span class="text-white">${s.theme.replace(/</g,'&lt;')}</span> <span class="text-slate-500 text-xs">· ${done}/${s.episodes.length} готово</span>`;
+      $('#seriesList').innerHTML = s.episodes.map(e => `
+        <li class="flex items-center gap-2">
+          <span class="w-5 text-right text-slate-600 tabular-nums">${e.n}.</span>
+          <span class="flex-1 truncate ${EP_STATUS[e.status] || 'text-slate-400'}">${(e.topic||'').replace(/</g,'&lt;')}</span>
+          <span class="text-[10px] text-slate-500">${e.status}</span>
+        </li>
+      `).join('');
+
+      const others = Object.keys(series).filter(k => k !== sid);
+      if (others.length) {
+        $('#seriesOther').innerHTML = 'Другие серии: ' + others.map(k => `<button class="series-act underline hover:text-white" data-sid="${k}">${series[k].theme.slice(0, 40)}</button>`).join(' · ');
+        $$('.series-act').forEach(b => b.addEventListener('click', async () => {
+          await fetch('/api/series/activate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ series_id: b.dataset.sid }) });
+          loadSeries();
+        }));
+      } else {
+        $('#seriesOther').innerHTML = '';
+      }
+    }
+    $('#seriesNew').addEventListener('click', async () => {
+      const theme = prompt('Тема ниши для серии (одной фразой):');
+      if (!theme) return;
+      const btn = $('#seriesNew'); btn.disabled = true; btn.textContent = 'Планирую…';
+      try {
+        const r = await fetch('/api/series/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme, n: 7 }) });
+        if (!r.ok) throw new Error(await r.text());
+        loadSeries();
+      } catch (e) {
+        alert('Ошибка: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '+ Новая серия';
+      }
+    });
+
+    // ---- Weekly reports ----
+    async function loadReports() {
+      const { items } = await fetch('/api/reports').then(r => r.json());
+      $('#reportList').innerHTML = items.length
+        ? items.map(f => `<li><button class="report-open underline hover:text-white" data-name="${f.name}">${f.name}</button> <span class="text-slate-500 text-[10px]">${(f.size/1024).toFixed(1)} KB</span></li>`).join('')
+        : '<li class="text-slate-600 text-xs">Отчётов пока нет</li>';
+      $$('.report-open').forEach(b => b.addEventListener('click', async () => {
+        const r = await fetch('/api/reports/' + encodeURIComponent(b.dataset.name)).then(x => x.json());
+        const v = $('#reportView');
+        v.classList.remove('hidden');
+        // Very small md -> html
+        v.innerHTML = r.markdown
+          .replace(/^# (.*)$/gm, '<h2 class="text-lg font-semibold mt-2">$1</h2>')
+          .replace(/^## (.*)$/gm, '<h3 class="text-sm font-semibold mt-3 text-slate-300">$1</h3>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a class="text-emerald-300 hover:underline" href="$2" target="_blank">$1</a>')
+          .replace(/^- (.*)$/gm, '<div>• $1</div>')
+          .replace(/\n\n/g, '<br>');
+      }));
+    }
+    $('#reportGen').addEventListener('click', async () => {
+      const btn = $('#reportGen'); btn.disabled = true; btn.textContent = 'Генерация…';
+      try {
+        const r = await fetch('/api/reports/generate', { method: 'POST' });
+        if (!r.ok) alert((await r.json()).detail || 'ошибка');
+        loadReports();
+      } finally {
+        btn.disabled = false; btn.textContent = 'Сгенерировать сейчас';
+      }
+    });
+
+    async function loadAll() {
+      await Promise.all([loadStats(), loadVideos(), loadTasks(), loadChart(), loadTop(), loadTopicPerf(), loadSeries(), loadReports()]);
+      lucide.createIcons();
+    }
+
+    // ---- Comments ----
+    async function loadComments() {
+      const status = $('#cmtFilter').value;
+      const qs = status ? ('?status=' + encodeURIComponent(status)) : '';
+      const { items } = await fetch('/api/comments' + qs).then(r => r.json());
+      const STATUS_CLS = {
+        pending: 'bg-amber-500/20 text-amber-300',
+        posted: 'bg-emerald-500/20 text-emerald-300',
+        rejected: 'bg-slate-700 text-slate-400',
+        skipped: 'bg-slate-800 text-slate-500',
+      };
+      $('#cmtList').innerHTML = items.map(c => `
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs text-slate-500">
+              <a href="${c.youtube_url}" target="_blank" class="hover:text-white">видео #${c.video_id}</a>
+              · ${fmtDate(c.created_at)}
+            </div>
+            <span class="rounded-full px-2 py-0.5 text-xs ${STATUS_CLS[c.status] || 'bg-slate-700 text-slate-300'}">${c.status}${c.reason ? ' · ' + c.reason : ''}</span>
+          </div>
+          <div class="text-sm mb-2"><span class="text-slate-500">${(c.author||'').replace(/</g,'&lt;')}:</span> ${(c.original_text||'').replace(/</g,'&lt;')}</div>
+          ${c.reply_text ? `
+            <div class="pl-3 border-l-2 border-fuchsia-500/40">
+              <textarea class="cmt-reply w-full bg-slate-800 border border-slate-700 rounded-md px-3 py-2 text-sm text-emerald-200" data-id="${c.id}" ${c.status === 'posted' ? 'disabled' : ''}>${(c.reply_text||'').replace(/</g,'&lt;')}</textarea>
+              <div class="flex justify-end gap-2 mt-2">
+                ${c.status === 'pending' ? `
+                  <button class="cmt-reject px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs" data-id="${c.id}">Отклонить</button>
+                  <button class="cmt-save px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs" data-id="${c.id}">Сохранить</button>
+                  <button class="cmt-approve px-3 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs" data-id="${c.id}">Опубликовать</button>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('') || '<div class="text-center text-slate-500 py-8 text-sm">Нет комментариев в этой категории</div>';
+
+      $$('.cmt-save').forEach(b => b.addEventListener('click', async () => {
+        const ta = document.querySelector(`textarea.cmt-reply[data-id="${b.dataset.id}"]`);
+        await fetch(`/api/comments/${b.dataset.id}/edit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reply_text: ta.value }) });
+      }));
+      $$('.cmt-approve').forEach(b => b.addEventListener('click', async () => {
+        const ta = document.querySelector(`textarea.cmt-reply[data-id="${b.dataset.id}"]`);
+        await fetch(`/api/comments/${b.dataset.id}/edit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reply_text: ta.value }) });
+        await fetch(`/api/comments/${b.dataset.id}/approve`, { method: 'POST' });
+        loadComments();
+      }));
+      $$('.cmt-reject').forEach(b => b.addEventListener('click', async () => {
+        await fetch(`/api/comments/${b.dataset.id}/reject`, { method: 'POST' });
+        loadComments();
+      }));
+
+      // Badge with pending count
+      const pending = items.filter(i => i.status === 'pending').length;
+      const badge = $('#cmtPendingBadge');
+      if (pending > 0) { badge.textContent = pending; badge.classList.remove('hidden'); }
+      else { badge.classList.add('hidden'); }
+    }
+    $('#cmtFilter').addEventListener('change', loadComments);
+    $('#cmtPoll').addEventListener('click', async () => {
+      const btn = $('#cmtPoll'); btn.disabled = true;
+      try { await fetch('/api/comments/poll', { method: 'POST' }); loadComments(); }
+      finally { btn.disabled = false; }
+    });
+
+    // tabs
+    $$('.tab-btn').forEach(b => b.addEventListener('click', () => {
+      $$('.tab-btn').forEach(x => x.classList.add('border-transparent','text-slate-400'));
+      b.classList.remove('border-transparent','text-slate-400');
+      $('#tab-videos').classList.toggle('hidden', b.dataset.tab !== 'videos');
+      $('#tab-tasks').classList.toggle('hidden', b.dataset.tab !== 'tasks');
+      $('#tab-comments').classList.toggle('hidden', b.dataset.tab !== 'comments');
+      $('#tab-growth').classList.toggle('hidden', b.dataset.tab !== 'growth');
+      $('#tab-assets').classList.toggle('hidden', b.dataset.tab !== 'assets');
+      $('#tab-prompts').classList.toggle('hidden', b.dataset.tab !== 'prompts');
+      $('#tab-settings').classList.toggle('hidden', b.dataset.tab !== 'settings');
+      if (b.dataset.tab === 'comments') loadComments();
+      if (b.dataset.tab === 'growth') loadGrowth();
+      if (b.dataset.tab === 'assets') loadAssets();
+      if (b.dataset.tab === 'prompts') loadPrompts();
+      if (b.dataset.tab === 'settings') loadSettings();
+    }));
+
+    // ---- Growth tab ----
+    function rateColor(pct) {
+      if (pct >= 5) return 'text-emerald-300 font-semibold';
+      if (pct >= 3) return 'text-emerald-400';
+      if (pct >= 1) return 'text-amber-400';
+      return 'text-slate-500';
+    }
+    async function loadGrowth() {
+      try {
+        const r = await fetch('/api/growth');
+        const d = await r.json();
+        $('#g-videos').textContent = (d.totals?.videos ?? 0);
+        $('#g-views').textContent = (d.totals?.views ?? 0).toLocaleString('ru-RU');
+        $('#g-subs').textContent = '+' + (d.totals?.subs_gained ?? 0);
+        const rate = d.totals?.sub_rate_pct ?? 0;
+        $('#g-rate').textContent = rate.toFixed(2) + '%';
+        $('#g-rate').className = 'text-2xl font-bold mt-1 ' + rateColor(rate);
+        $('#g-noscope').classList.toggle('hidden', !!d.has_scope);
+
+        // formula leaderboard
+        const fEl = $('#g-formulas');
+        if (!d.by_formula?.length) {
+          fEl.innerHTML = '<div class="text-slate-500">Пока нет данных. Нужно ≥2 опубликованных видео на формулу.</div>';
+        } else {
+          fEl.innerHTML = d.by_formula.map((f, i) => `
+            <div class="flex items-center gap-3 py-2 ${i ? 'border-t border-slate-800' : ''}">
+              <div class="w-6 text-slate-500">${i + 1}.</div>
+              <div class="flex-1">
+                <div class="font-mono text-slate-200">${f.formula_id}</div>
+                <div class="text-xs text-slate-500">
+                  retention ${f.retention_pct ?? '—'}% · sub-rate ${f.sub_rate_pct ?? '—'}% ·
+                  ${f.n_samples} видео
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-emerald-400">${(f.score * 100).toFixed(0)}</div>
+                <div class="text-xs text-slate-500">score</div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // per-video rows
+        const tb = $('#g-videos-rows');
+        if (!d.per_video?.length) {
+          tb.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">Нет опубликованных видео</td></tr>';
+        } else {
+          tb.innerHTML = d.per_video.map(v => `
+            <tr class="border-t border-slate-800 hover:bg-slate-950/50">
+              <td class="px-4 py-2"><a href="/video/${v.id}" class="hover:underline">${v.topic || '—'}</a></td>
+              <td class="px-4 py-2 text-right tabular-nums">${(v.views || 0).toLocaleString('ru-RU')}</td>
+              <td class="px-4 py-2 text-right tabular-nums ${v.subs_gained > 0 ? 'text-emerald-400' : 'text-slate-500'}">+${v.subs_gained || 0}</td>
+              <td class="px-4 py-2 text-right tabular-nums ${rateColor(v.sub_rate_pct)}">${(v.sub_rate_pct || 0).toFixed(2)}%</td>
+              <td class="px-4 py-2 text-right tabular-nums text-slate-400">${(v.retention_pct || 0).toFixed(1)}%</td>
+              <td class="px-4 py-2 text-xs font-mono text-slate-500">${v.hook_formula || '—'}</td>
+              <td class="px-4 py-2 text-right">
+                <a href="https://youtube.com/shorts/${v.external_id}" target="_blank" class="text-slate-500 hover:text-slate-200">↗</a>
+              </td>
+            </tr>
+          `).join('');
+        }
+        if (window.lucide) window.lucide.createIcons();
+      } catch (e) {
+        console.error('loadGrowth failed', e);
+      }
+    }
+    $('#growthRefresh')?.addEventListener('click', async () => {
+      const btn = $('#growthRefresh');
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Считаем...';
+      try {
+        await fetch('/api/growth/refresh', { method: 'POST' });
+        await loadGrowth();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4"></i> Пересчитать веса';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    });
+
+    // modal
+    const openModal = () => $('#modal').classList.remove('hidden');
+    const closeModal = () => $('#modal').classList.add('hidden');
+    $('#newBtn').addEventListener('click', openModal);
+    $('#closeModal').addEventListener('click', closeModal);
+    $('#cancelModal').addEventListener('click', closeModal);
+    $('#submitModal').addEventListener('click', async () => {
+      const body = {
+        topic: $('#t-topic').value.trim(),
+        format_type: $('#t-format').value,
+        privacy: $('#t-privacy').value,
+        auto_publish: $('#t-publish').checked,
+      };
+      if (!body.topic) { $('#t-topic').focus(); return; }
+      const resp = await fetch('/api/tasks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (resp.ok) { closeModal(); $('#t-topic').value = ''; loadAll(); }
+    });
+
+    // ---- Pipeline Control ----
+    async function pollPipelineStatus() {
+      try {
+        const data = await fetch('/api/pipeline/status').then(r => r.json());
+        const isRunning = data.pipeline_running || data.watchdog_running;
+        
+        // Update Dot
+        const dot = $('#pipelineStatusDot');
+        if (isRunning) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        }
+        
+        // Update Text
+        const text = $('#pipelineStatusText');
+        if (data.watchdog_running && data.pipeline_running) {
+          text.textContent = 'Активен';
+          text.className = 'text-xs font-semibold text-emerald-400';
+        } else if (data.watchdog_running) {
+          text.textContent = 'Запуск...';
+          text.className = 'text-xs font-semibold text-amber-400';
+        } else {
+          text.textContent = 'Остановлен';
+          text.className = 'text-xs font-semibold text-rose-400';
+        }
+        
+        // Update Buttons
+        $('#pipelineStartBtn').disabled = isRunning || data.watchdog_running;
+        $('#pipelineStopBtn').disabled = !isRunning && !data.watchdog_running;
+      } catch (e) {
+        console.error('Failed to poll pipeline status:', e);
+      }
+    }
+
+    $('#pipelineStartBtn').addEventListener('click', async () => {
+      $('#pipelineStartBtn').disabled = true;
+      const text = $('#pipelineStatusText');
+      text.textContent = 'Запуск...';
+      text.className = 'text-xs font-semibold text-amber-400';
+      $('#pipelineStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+      try {
+        const res = await fetch('/api/pipeline/start', { method: 'POST' }).then(r => r.json());
+        if (!res.success) alert('Ошибка старта: ' + res.message);
+      } catch (e) {
+        alert('Ошибка связи: ' + e);
+      }
+      setTimeout(pollPipelineStatus, 2000);
+    });
+
+    $('#pipelineStopBtn').addEventListener('click', async () => {
+      if (!confirm('Остановить фоновый воркер и watchdog?')) return;
+      $('#pipelineStopBtn').disabled = true;
+      const text = $('#pipelineStatusText');
+      text.textContent = 'Остановка...';
+      text.className = 'text-xs font-semibold text-amber-400';
+      $('#pipelineStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+      try {
+        const res = await fetch('/api/pipeline/stop', { method: 'POST' }).then(r => r.json());
+        if (!res.success) alert('Ошибка остановки: ' + res.message);
+      } catch (e) {
+        alert('Ошибка связи: ' + e);
+      }
+      setTimeout(pollPipelineStatus, 2000);
+    });
+
+    $('#pipelineRecoverBtn').addEventListener('click', async () => {
+      if (!confirm('Вы действительно хотите запустить процедуру восстановления приложения?\n\nЭто остановит зависшие процессы, сбросит блокировки, очистит временные файлы и перезапустит пайплайн.')) return;
+      
+      const btn = $('#pipelineRecoverBtn');
+      btn.disabled = true;
+      const text = $('#pipelineStatusText');
+      text.textContent = 'Лечение...';
+      text.className = 'text-xs font-semibold text-amber-400 animate-pulse';
+      $('#pipelineStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+      
+      try {
+        const res = await fetch('/api/pipeline/recover', { method: 'POST' }).then(r => r.json());
+        if (res.success) {
+          alert('Восстановление успешно завершено!\n\nДетали работы:\n' + res.logs.map(line => '• ' + line).join('\n'));
+        } else {
+          alert('Ошибка восстановления: ' + res.message);
+        }
+      } catch (e) {
+        alert('Ошибка связи: ' + e);
+      } finally {
+        btn.disabled = false;
+        pollPipelineStatus();
+      }
+    });
+
+    // ---- Asset Management ----
+    let currentPlayingAudio = null;
+    let currentPlayingBtn = null;
+
+    async function loadAssets() {
+      const folders = ['music', 'sfx', 'satisfying_broll'];
+      for (const folder of folders) {
+        const container = $(`#assetsList-${folder}`);
+        if (!container) continue;
+        container.innerHTML = '<div class="text-center py-8 text-slate-500 text-xs"><i data-lucide="loader" class="w-4 h-4 animate-spin mx-auto mb-1"></i> Загрузка...</div>';
+      }
+      lucide.createIcons();
+
+      try {
+        const data = await fetch('/api/assets').then(r => r.json());
+        for (const folder of folders) {
+          const container = $(`#assetsList-${folder}`);
+          if (!container) continue;
+          const items = data[folder] || [];
+          if (items.length === 0) {
+            container.innerHTML = `
+              <div class="text-center py-12 text-slate-600 text-xs flex flex-col items-center justify-center gap-2">
+                <i data-lucide="folder-open" class="w-8 h-8 text-slate-700"></i>
+                <span>Нет файлов. Загрузите первый!</span>
+              </div>
+            `;
+            continue;
+          }
+
+          container.innerHTML = '';
+          items.forEach(item => {
+            const sizeMB = (item.size / (1024 * 1024)).toFixed(2);
+            const dateStr = new Date(item.last_modified).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+            
+            const card = document.createElement('div');
+            card.className = 'group flex items-center justify-between p-2.5 rounded-lg bg-slate-950 hover:bg-slate-850 border border-slate-900 transition-all';
+            
+            let iconHtml = '';
+            let actionBtnHtml = '';
+            
+            if (folder === 'music' || folder === 'sfx') {
+              iconHtml = `<i data-lucide="${folder === 'music' ? 'music' : 'volume-2'}" class="w-4 h-4 text-slate-400 group-hover:text-slate-200"></i>`;
+              actionBtnHtml = `
+                <button class="play-audio-btn w-6 h-6 rounded bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-colors" data-url="${item.url}">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                </button>
+              `;
+            } else {
+              iconHtml = `<i data-lucide="video" class="w-4 h-4 text-slate-400 group-hover:text-slate-200"></i>`;
+              actionBtnHtml = `
+                <button class="preview-video-btn w-6 h-6 rounded bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 flex items-center justify-center transition-colors" data-url="${item.url}" data-name="${item.name}">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                </button>
+              `;
+            }
+            
+            card.innerHTML = `
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+                  ${iconHtml}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-medium text-slate-300 truncate" title="${item.name}">${item.name}</div>
+                  <div class="text-[10px] text-slate-500 flex items-center gap-2 mt-0.5">
+                    <span>${sizeMB} MB</span>
+                    <span>•</span>
+                    <span>${dateStr}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                ${actionBtnHtml}
+                <button class="delete-asset-btn w-6 h-6 rounded bg-slate-900 hover:bg-red-950 text-slate-500 hover:text-red-400 flex items-center justify-center transition-colors" data-folder="${folder}" data-filename="${item.name}">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+        lucide.createIcons();
+      } catch (err) {
+        console.error('Error loading assets:', err);
+        for (const folder of folders) {
+          const container = $(`#assetsList-${folder}`);
+          if (container) {
+            container.innerHTML = '<div class="text-center py-8 text-red-400 text-xs">Ошибка загрузки списка ассетов.</div>';
+          }
+        }
+      }
+    }
+
+    // Audio and Video event listeners using delegation
+    document.addEventListener('click', e => {
+      const playBtn = e.target.closest('.play-audio-btn');
+      if (playBtn) {
+        const url = playBtn.dataset.url;
+        
+        if (currentPlayingAudio && currentPlayingBtn === playBtn) {
+          currentPlayingAudio.pause();
+          currentPlayingAudio = null;
+          currentPlayingBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+          lucide.createIcons();
+          currentPlayingBtn = null;
+        } else {
+          if (currentPlayingAudio) {
+            currentPlayingAudio.pause();
+            if (currentPlayingBtn) {
+              currentPlayingBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+            }
+          }
+          
+          currentPlayingAudio = new Audio(url);
+          currentPlayingBtn = playBtn;
+          currentPlayingBtn.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5 text-emerald-400 animate-pulse"></i>';
+          lucide.createIcons();
+          
+          currentPlayingAudio.play().catch(err => {
+            console.error('Audio play blocked/failed:', err);
+            currentPlayingBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+            lucide.createIcons();
+            currentPlayingAudio = null;
+            currentPlayingBtn = null;
+          });
+          
+          currentPlayingAudio.onended = () => {
+            if (currentPlayingBtn === playBtn) {
+              currentPlayingBtn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+              lucide.createIcons();
+              currentPlayingAudio = null;
+              currentPlayingBtn = null;
+            }
+          };
+        }
+        return;
+      }
+
+      const previewBtn = e.target.closest('.preview-video-btn');
+      if (previewBtn) {
+        const url = previewBtn.dataset.url;
+        const name = previewBtn.dataset.name;
+        showVideoPreviewModal(url, name);
+        return;
+      }
+
+      const deleteBtn = e.target.closest('.delete-asset-btn');
+      if (deleteBtn) {
+        const folder = deleteBtn.dataset.folder;
+        const filename = deleteBtn.dataset.filename;
+        if (confirm(`Вы действительно хотите безвозвратно удалить файл "${filename}" из медиатеки?`)) {
+          deleteAsset(folder, filename);
+        }
+        return;
+      }
+    });
+
+    async function deleteAsset(folder, filename) {
+      try {
+        const res = await fetch(`/api/assets/${folder}/${filename}`, { method: 'DELETE' }).then(r => r.json());
+        if (res.success) {
+          loadAssets();
+        } else {
+          alert('Ошибка удаления: ' + res.message);
+        }
+      } catch (e) {
+        alert('Ошибка связи при удалении: ' + e);
+      }
+    }
+
+    document.addEventListener('change', async e => {
+      if (e.target.classList.contains('asset-file-input')) {
+        const fileInput = e.target;
+        if (!fileInput.files || fileInput.files.length === 0) return;
+        
+        const folder = fileInput.dataset.folder;
+        const file = fileInput.files[0];
+        
+        const labelEl = fileInput.closest('label');
+        const originalLabel = labelEl.innerHTML;
+        labelEl.style.pointerEvents = 'none';
+        labelEl.innerHTML = `<i data-lucide="loader" class="w-3 h-3 animate-spin"></i> Загрузка...`;
+        lucide.createIcons();
+        
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        try {
+          const res = await fetch(`/api/assets/upload?folder=${folder}`, {
+            method: 'POST',
+            body: formData
+          }).then(r => r.json());
+          
+          if (res.success) {
+            loadAssets();
+          } else {
+            alert('Ошибка загрузки: ' + (res.detail || res.message || 'Неизвестная ошибка'));
+          }
+        } catch (err) {
+          alert('Ошибка связи при загрузке: ' + err);
+        } finally {
+          labelEl.style.pointerEvents = 'auto';
+          labelEl.innerHTML = originalLabel;
+          fileInput.value = '';
+          lucide.createIcons();
+        }
+      }
+    });
+
+    function showVideoPreviewModal(url, name) {
+      let modal = $('#videoPreviewModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'videoPreviewModal';
+        modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden';
+        modal.innerHTML = `
+          <div class="relative w-full max-w-xl bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-2xl mx-4">
+            <button id="closeVideoPreviewBtn" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-colors shadow-lg">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <h3 id="videoPreviewTitle" class="text-sm font-bold text-slate-200 mb-3 truncate"></h3>
+            <div class="aspect-video bg-black rounded-lg overflow-hidden border border-slate-950">
+              <video id="videoPreviewPlayer" class="w-full h-full" controls loop autoplay muted></video>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        
+        const closeModal = () => {
+          const player = $('#videoPreviewPlayer');
+          if (player) {
+            player.pause();
+            player.src = '';
+          }
+          modal.classList.add('hidden');
+        };
+        
+        $('#closeVideoPreviewBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      
+      $('#videoPreviewTitle').textContent = name;
+      const player = $('#videoPreviewPlayer');
+      player.src = url;
+      player.load();
+      player.play().catch(e => console.log('Video auto-play blocked:', e));
+      
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // ---- Script & Prompt Lab ----
+    let PROMPTS_DATA = { generator: "", topics: "", viral_templates: "" };
+    let CURRENT_PROMPT_FILE = "generator";
+
+    async function loadPrompts() {
+      const editor = $('#promptEditorText');
+      editor.disabled = true;
+      editor.value = "Загрузка инструкций из YAML файлов...";
+      
+      try {
+        const data = await fetch('/api/prompts').then(r => r.json());
+        PROMPTS_DATA = data;
+        editor.value = PROMPTS_DATA[CURRENT_PROMPT_FILE] || "";
+        editor.disabled = false;
+      } catch (e) {
+        editor.value = "Ошибка при загрузке файлов промптов: " + e;
+        console.error(e);
+      }
+    }
+
+    // Switch between files in the YAML editor
+    $$('.prompt-file-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.prompt-file-tab-btn').forEach(b => {
+          b.classList.remove('text-emerald-400', 'bg-slate-850');
+          b.classList.add('text-slate-400', 'hover:text-slate-200');
+        });
+        btn.classList.remove('text-slate-400', 'hover:text-slate-200');
+        btn.classList.add('text-emerald-400', 'bg-slate-850');
+        
+        PROMPTS_DATA[CURRENT_PROMPT_FILE] = $('#promptEditorText').value;
+        
+        CURRENT_PROMPT_FILE = btn.dataset.file;
+        $('#promptEditorText').value = PROMPTS_DATA[CURRENT_PROMPT_FILE] || "";
+      });
+    });
+
+    // Save active prompt YAML file
+    $('#savePromptBtn').addEventListener('click', async () => {
+      const btn = $('#savePromptBtn');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Сохранение...`;
+      lucide.createIcons();
+      
+      const content = $('#promptEditorText').value;
+      
+      try {
+        const res = await fetch('/api/prompts/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file_type: CURRENT_PROMPT_FILE, content: content })
+        }).then(r => r.json());
+        
+        if (res.success) {
+          PROMPTS_DATA[CURRENT_PROMPT_FILE] = content;
+          alert('Успешно сохранено!\n\nИИ-генератор мгновенно применит новые инструкции при следующем создании сценария.');
+        } else {
+          alert('Ошибка сохранения промпта:\n\n' + (res.detail || res.message));
+        }
+      } catch (err) {
+        alert('Ошибка связи при сохранении промпта: ' + err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        lucide.createIcons();
+      }
+    });
+
+    // Run test generation in sandbox
+    $('#runPromptTestBtn').addEventListener('click', async () => {
+      const topic = $('#testPromptTopic').value.trim();
+      if (!topic) {
+        alert('Введите тему для тестирования сценария!');
+        return;
+      }
+      
+      const btn = $('#runPromptTestBtn');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i> Генерируем сценарий...`;
+      lucide.createIcons();
+      
+      $('#testPromptMetrics').classList.add('hidden');
+      $('#testPromptBandits').classList.add('hidden');
+      
+      const container = $('#testPromptResultContainer');
+      container.className = "flex-1 flex flex-col justify-center items-center text-slate-400 text-xs min-h-[150px]";
+      container.innerHTML = `
+        <div class="text-center space-y-3">
+          <i data-lucide="loader" class="w-8 h-8 animate-spin mx-auto text-amber-500"></i>
+          <p class="font-semibold text-slate-300">Соединение с LLM...</p>
+          <p class="text-[10px] text-slate-500 max-w-xs leading-relaxed">Система проводит сбор фактов (grounding), выбирает вирусные формулы и прописывает удержания...</p>
+        </div>
+      `;
+      lucide.createIcons();
+      
+      const payload = {
+        topic: topic,
+        format_type: $('#testPromptFormat').value,
+        hook_style: $('#testPromptHook').value,
+        content_type: $('#testPromptContent').value,
+        cta_type: $('#testPromptCta').value
+      };
+      
+      try {
+        const res = await fetch('/api/prompts/generate-test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+        
+        if (res.success) {
+          $('#testPromptMetrics').classList.remove('hidden');
+          $('#testMetricWords').textContent = `${res.words} слов`;
+          $('#testMetricDuration').textContent = `~${res.estimated_duration_s} сек`;
+          $('#testMetricTime').textContent = `${res.generation_time_s} сек`;
+          
+          $('#testPromptBandits').classList.remove('hidden');
+          $('#testBanditViral').textContent = res.viral_template_id || "default";
+          $('#testBanditFormula').textContent = res.hook_formula_id || "none";
+          $('#testBanditCta').textContent = res.cta_id || "default";
+          
+          container.className = "flex-1 text-slate-300 text-xs space-y-3 pt-2 leading-relaxed";
+          container.innerHTML = "";
+          
+          const paragraphs = res.script.split(/\n\s*\n/).filter(p => p.trim());
+          paragraphs.forEach((p, idx) => {
+            const block = document.createElement('div');
+            block.className = "p-2.5 rounded bg-slate-900 border-l-2 border-amber-500 flex gap-2.5 items-start transition-all hover:bg-slate-850";
+            
+            let label = `Сцена ${idx + 1}`;
+            if (idx === 0) label = "🪝 ХУК";
+            else if (idx === paragraphs.length - 1) label = "🔄 ЛУП / CTA";
+            
+            block.innerHTML = `
+              <div class="text-[10px] uppercase font-bold tracking-wider text-amber-500 w-16 shrink-0 mt-0.5">${label}</div>
+              <div class="flex-1 select-text text-slate-200">${p.replace(/\n/g, '<br>')}</div>
+            `;
+            container.appendChild(block);
+          });
+        } else {
+          container.className = "flex-1 flex flex-col justify-center items-center text-red-400 text-xs min-h-[150px] p-4 text-center";
+          container.innerHTML = `
+            <i data-lucide="alert-triangle" class="w-8 h-8 text-red-500 mb-2"></i>
+            <p class="font-bold">Ошибка генерации сценария</p>
+            <p class="text-[10px] text-slate-500 mt-1">${res.message || 'Неизвестная ошибка'}</p>
+          `;
+          lucide.createIcons();
+        }
+      } catch (err) {
+        container.className = "flex-1 flex flex-col justify-center items-center text-red-400 text-xs min-h-[150px] p-4 text-center";
+        container.innerHTML = `
+          <i data-lucide="wifi-off" class="w-8 h-8 text-red-500 mb-2"></i>
+          <p class="font-bold">Ошибка сетевого соединения</p>
+          <p class="text-[10px] text-slate-500 mt-1">${err}</p>
+        `;
+        lucide.createIcons();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        lucide.createIcons();
+      }
+    });
+
+    // Sub-tab switching inside the Prompt Lab
+    $$('.lab-sub-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.lab-sub-tab-btn').forEach(b => {
+          b.className = "lab-sub-tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200";
+        });
+        btn.className = "lab-sub-tab-btn px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-slate-100 border border-slate-700/50";
+        
+        $('#subtab-prompts_editor').classList.toggle('hidden', btn.dataset.subtab !== 'prompts_editor');
+        $('#subtab-branding_generator').classList.toggle('hidden', btn.dataset.subtab !== 'branding_generator');
+      });
+    });
+
+    // AI Branding Generation handler
+    $('#generateBrandBtn').addEventListener('click', async () => {
+      const desc = $('#brandDescription').value.trim();
+      if (!desc) {
+        alert('Введите текстовое описание того, что вы хотите изобразить!');
+        return;
+      }
+      
+      const btn = $('#generateBrandBtn');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Рисуем изображение...`;
+      lucide.createIcons();
+      
+      $('#brandPromptResult').classList.add('hidden');
+      const container = $('#brandResultContainer');
+      container.className = "flex-1 bg-slate-950 border border-slate-850 rounded-lg flex flex-col items-center justify-center text-slate-400 text-xs min-h-[300px] p-4";
+      container.innerHTML = `
+        <div class="text-center space-y-3">
+          <i data-lucide="loader" class="w-10 h-10 animate-spin mx-auto text-emerald-400"></i>
+          <p class="font-bold text-slate-300">Генерация Imagen AI...</p>
+          <p class="text-[10px] text-slate-500 max-w-xs leading-relaxed">Запрос обрабатывается нейросетью Google Imagen 4. Это может занять до 10-15 секунд...</p>
+        </div>
+      `;
+      lucide.createIcons();
+      
+      const payload = {
+        style: $('#brandStyle').value,
+        description: desc,
+        aspect_ratio: $('#brandAspect').value
+      };
+      
+      try {
+        const res = await fetch('/api/branding/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.detail || errData.message || 'Ошибка сервера');
+        }
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          container.className = "flex-1 bg-slate-950 border border-slate-850 rounded-lg flex flex-col items-center justify-center min-h-[300px] overflow-hidden relative group";
+          
+          let imgClass = "max-h-[340px] rounded-lg shadow-2xl object-contain border border-slate-800 transition-transform duration-300 group-hover:scale-[1.01]";
+          if (payload.aspect_ratio === "16:9") {
+            imgClass += " aspect-video w-full";
+          } else if (payload.aspect_ratio === "9:16") {
+            imgClass += " aspect-[9/16] h-[340px]";
+          } else {
+            imgClass += " aspect-square w-[340px]";
+          }
+          
+          container.innerHTML = `
+            <img src="${data.image_url}" class="${imgClass}" alt="AI Generated Branding">
+            <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+              <a href="${data.image_url}" download="brand_image.jpg" class="px-3 py-1.5 bg-slate-900/90 hover:bg-slate-800 text-white rounded-lg font-semibold text-[10px] flex items-center gap-1.5 backdrop-blur border border-slate-700">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Скачать файл
+              </a>
+            </div>
+          `;
+          
+          $('#brandPromptResult').classList.remove('hidden');
+          $('#brandFinalPromptText').textContent = data.prompt;
+        } else {
+          throw new Error(data.message || 'Ошибка генерации');
+        }
+      } catch (err) {
+        container.className = "flex-1 bg-slate-950 border border-slate-850 rounded-lg flex flex-col items-center justify-center text-red-400 text-xs min-h-[300px] p-4 text-center";
+        container.innerHTML = `
+          <i data-lucide="alert-triangle" class="w-10 h-10 text-red-500 mb-2"></i>
+          <p class="font-bold">Ошибка генерации изображения</p>
+          <p class="text-[10px] text-slate-500 mt-1">${err.message || err}</p>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        lucide.createIcons();
+      }
+    });
+
+    // ---- Settings Management ----
+    let ALL_SETTINGS = [];
+
+    async function loadSettings() {
+      const container = $('#settingsContainer');
+      try {
+        container.innerHTML = '<div class="text-center py-12 text-slate-500"><i data-lucide="loader" class="w-6 h-6 animate-spin mx-auto mb-2 text-emerald-400"></i> Загрузка настроек...</div>';
+        lucide.createIcons();
+        
+        ALL_SETTINGS = await fetch('/api/settings').then(r => r.json());
+        
+        // Group settings
+        const groups = {};
+        ALL_SETTINGS.forEach(s => {
+          if (!groups[s.group]) groups[s.group] = [];
+          groups[s.group].push(s);
+        });
+        
+        container.innerHTML = Object.keys(groups).map(gname => `
+          <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">${gname}</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              ${groups[gname].map(s => {
+                let inputHtml = '';
+                if (s.type === 'bool') {
+                  const checked = s.value ? 'checked' : '';
+                  inputHtml = `
+                    <label class="relative inline-flex items-center cursor-pointer mt-1">
+                      <input type="checkbox" id="setting-${s.key}" class="sr-only peer" ${checked}>
+                      <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                      <span class="ml-3 text-sm font-medium text-slate-300">${s.value ? 'Включено' : 'Выключено'}</span>
+                    </label>
+                  `;
+                } else if (s.type === 'select') {
+                  inputHtml = `
+                    <select id="setting-${s.key}" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-slate-500 focus:outline-none text-slate-200 mt-1">
+                      ${s.options.map(o => `<option value="${o}" ${s.value === o ? 'selected' : ''}>${o}</option>`).join('')}
+                    </select>
+                  `;
+                } else {
+                  const step = s.type === 'float' ? '0.01' : '1';
+                  const typeAttr = (s.type === 'int' || s.type === 'float') ? 'number' : 'text';
+                  inputHtml = `
+                    <input type="${typeAttr}" step="${step}" id="setting-${s.key}" value="${s.value !== null ? s.value : ''}" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-slate-500 focus:outline-none text-slate-200 mt-1" />
+                  `;
+                }
+                
+                return `
+                  <div class="space-y-1">
+                    <label class="block text-sm font-semibold text-slate-200" for="setting-${s.key}">${s.label}</label>
+                    <p class="text-xs text-slate-400 leading-relaxed">${s.description}</p>
+                    <div class="pt-1">${inputHtml}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+        
+        // Toggle labels
+        ALL_SETTINGS.forEach(s => {
+          if (s.type === 'bool') {
+            const el = $(`#setting-${s.key}`);
+            if (el) {
+              el.addEventListener('change', () => {
+                const label = el.nextElementSibling.nextElementSibling;
+                if (label) label.textContent = el.checked ? 'Включено' : 'Выключено';
+              });
+            }
+          }
+        });
+        
+        lucide.createIcons();
+      } catch (e) {
+        container.innerHTML = `<div class="text-center py-12 text-rose-400">Ошибка загрузки настроек: ${e}</div>`;
+      }
+    }
+
+    $('#saveSettingsBtn').addEventListener('click', async () => {
+      const btn = $('#saveSettingsBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Сохранение...';
+      lucide.createIcons();
+      
+      const updates = {};
+      ALL_SETTINGS.forEach(s => {
+        const el = $(`#setting-${s.key}`);
+        if (el) {
+          if (s.type === 'bool') {
+            updates[s.key] = el.checked ? 'true' : 'false';
+          } else {
+            updates[s.key] = el.value;
+          }
+        }
+      });
+      
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ updates })
+        }).then(r => r.json());
+        
+        if (res.success) {
+          alert('Настройки успешно сохранены!\nПайплайн и watchdog перезапущены с новой конфигурацией.');
+          await loadSettings();
+        } else {
+          alert('Ошибка сохранения: ' + res.message);
+        }
+      } catch (e) {
+        alert('Ошибка связи: ' + e);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+        pollPipelineStatus();
+      }
+    });
+
+    // ---- Centralized Abort Video Render ----
+    document.addEventListener('click', async (e) => {
+      const abortBtn = e.target.closest('.abort-video-btn');
+      if (abortBtn) {
+        const vid = abortBtn.dataset.id;
+        if (!vid) return;
+        if (!confirm(`Прервать рендеринг видео #${vid}?\n\nЭто принудительно остановит текущий процесс и пометит видео как FAILED.`)) return;
+        
+        abortBtn.disabled = true;
+        abortBtn.textContent = 'Прерывание...';
+        try {
+          const res = await fetch(`/api/videos/${vid}/abort`, { method: 'POST' }).then(r => r.json());
+          if (res.success) {
+            alert(`Рендеринг видео #${vid} успешно остановлен!`);
+          } else {
+            alert('Ошибка остановки: ' + res.message);
+          }
+        } catch (err) {
+          alert('Ошибка связи: ' + err);
+        } finally {
+          loadAllWithStatus();
+        }
+      }
+    });
+
+    $('#refreshBtn').addEventListener('click', loadAll);
+    async function loadAllWithStatus() {
+      await loadAll();
+      await pollPipelineStatus();
+    }
+
+    loadAllWithStatus();
+    setInterval(loadAllWithStatus, 15000);
+    setInterval(pollPipelineStatus, 5000);
+    lucide.createIcons();
+  </script>
+</body>
+</html>

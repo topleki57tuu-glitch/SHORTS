@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780046758,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 34.33,
+    "video_duration_s": 36.25,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a traffic scene while narrator discusses ChatGPT and Claude, which is not visually represented",
+      "frame 2 shows a medical device but does not connect to the discussion of emergency agents or life-saving technologies",
+      "frame 3 is a black screen with text that does not visually support the narration about real-time data analysis",
+      "frame 4 is a call to action with no visual connection to the content about technology and life-saving"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a traffic scene while narrator discusses ChatGPT and Claude, which is not visually represented; frame 2 shows a medical device but does not connect to the discussion of emergency agents or life-saving technologies; frame 3 is a black screen with text that does not visually support the narration about real-time data analysis",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a traffic scene while narrator discusses ChatGPT and Claude, which is not visually represented",
+            "frame 2 shows a medical device but does not connect to the discussion of emergency agents or life-saving technologies",
+            "frame 3 is a black screen with text that does not visually support the narration about real-time data analysis",
+            "frame 4 is a call to action with no visual connection to the content about technology and life-saving"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781098382,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.72,
+    "video_duration_s": 31.75,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.7,
+    "vlm_issues": [
+      "frame 1 shows a statistic but does not visually represent the concept of context length",
+      "frame 2 shows a kitchen scene that does not relate to the discussion of context length or NLP",
+      "frame 3 does not illustrate the concept of context length, just a person working on a laptop",
+      "frame 4 includes a call to action that is not mentioned in the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

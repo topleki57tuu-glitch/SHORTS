@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1796558836,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 32.24,
+    "video_duration_s": 34.38,
+    "karaoke_coverage": 0.994,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a chessboard while narrator talks about GPT-3, which is not directly related",
+      "frame 2 shows stock footage of a phone and laptop, not specifically related to AI agents or machine learning",
+      "frame 3 shows abstract neural connections but does not visually connect to the previous narration about NLP",
+      "frame 4 is an unrelated call to action and does not match the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

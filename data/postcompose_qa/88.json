@@ -1,0 +1,49 @@
+[
+  {
+    "ts": 1781096092,
+    "ok": false,
+    "action": "quarantine",
+    "audio_duration_s": 36.67,
+    "video_duration_s": 36.71,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.2,
+    "vlm_issues": [
+      "frame 1 shows a road scene while narrator discusses productivity loss from ignoring LLM",
+      "frames 2 and 3 show the same person with glasses, not related to the topic of LLM",
+      "frame 4 is unrelated to the narration, focusing on a park bench and a subscribe prompt"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "critical",
+        "detail": "VLM score 0.20 below block threshold 0.40: frame 1 shows a road scene while narrator discusses productivity loss from ignoring LLM; frames 2 and 3 show the same person with glasses, not related to the topic of LLM; frame 4 is unrelated to the narration, focusing on a park bench and a subscribe prompt",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.2,
+          "issues": [
+            "frame 1 shows a road scene while narrator discusses productivity loss from ignoring LLM",
+            "frames 2 and 3 show the same person with glasses, not related to the topic of LLM",
+            "frame 4 is unrelated to the narration, focusing on a park bench and a subscribe prompt"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "ts": 1781097167,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.67,
+    "video_duration_s": 36.71,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a calendar while narrator discusses productivity loss, which is not directly related",
+      "frames 2 and 3 show abstract visuals that do not illustrate the complexity of LLMs as mentioned in the narration",
+      "frame 4 features people working but does not connect to the specific discussion about LLM capabilities"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

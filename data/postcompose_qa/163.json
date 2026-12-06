@@ -1,0 +1,18 @@
+[
+  {
+    "ts": 1780408646,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.11,
+    "video_duration_s": 41.04,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.8,
+    "vlm_issues": [
+      "frame 1 shows a construction site, which does not relate to SQL queries or data extraction",
+      "frame 2 shows a person looking at a computer screen but does not visually represent the concept of SQL queries",
+      "frame 3 includes a SQL command but lacks context on how it relates to the speed of data extraction mentioned in the narration"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": []
+  }
+]

@@ -1,0 +1,131 @@
+# ─────────────────────────────────────────────────────────────────
+#  Affiliate config — Russian AI niche, 2026.
+#
+#  HOW TO USE:
+#   1. Pick the 3-4 programs that match your channel best (don't enable
+#      all at once — too many links in description = lower CTR).
+#   2. Sign up via signup_url, get your personal ref link.
+#   3. Replace YOUR_REF in `url:` with the real ref ID.
+#   4. Set `enabled: true`.
+#   5. Replace data/affiliate.yaml with this file once 3+ are configured.
+#
+#  PRIORITY (highest expected revenue first for RU + AI niche in 2026):
+#   ★★★  Telegram GPT-боты (CPA $5-30 per signup, мгновенная конверсия)
+#   ★★★  Курсы Skillbox / Нетология (CPA $30-150)
+#   ★★   VPN (нужен для OpenAI/Claude из РФ — высокая релевантность)
+#   ★★   Хостинг (для AI-проектов: Beget, Timeweb, Reg.ru)
+#   ★    AliExpress / Ozon (только если делаешь обзоры техники)
+# ─────────────────────────────────────────────────────────────────
+
+header_ru: "🛠 Полезные ресурсы по AI:"
+footer_ru: "(партнёрские ссылки — поддержи канал, цена для тебя та же)"
+
+products:
+  # ─── ★★★ TIER 1: Telegram GPT-боты ────────────────────────────
+  # Самая высокая конверсия для RU AI канала.
+  # Аудитория уже в Telegram, нужен ChatGPT/Claude → один клик → оплата.
+  - id: tg_gpt_bot_admitad
+    enabled: false
+    name: "GPT в Telegram"
+    url: "https://ad.admitad.com/g/YOUR_REF/"
+    signup_url: "https://www.admitad.com → раздел AI / Telegram-боты"
+    pitch_ru: "ChatGPT-4 + Claude в Telegram без VPN"
+    keywords: [chatgpt, gpt, claude, нейросет, ai, искусственный, чат-бот, telegram-бот]
+
+  - id: salid_ai
+    enabled: false
+    name: "AI-инструменты"
+    url: "https://salid.ru/?ref=YOUR_REF"
+    signup_url: "https://salid.ru (российская CPA-сеть с AI-офферами)"
+    pitch_ru: "Каталог AI-сервисов с оплатой картой РФ"
+    keywords: [нейросет, ai, gpt, midjourney, генерация, изображени]
+
+  # ─── ★★★ TIER 1: Образовательные курсы ────────────────────────
+  # CPA: $30-150 за подписку. Лучший ROI на длинной дистанции.
+  - id: skillbox_ai
+    enabled: false
+    name: "Skillbox AI"
+    url: "https://go.redav.online/YOUR_REF"
+    signup_url: "https://www.admitad.com → Skillbox (через Admitad)"
+    pitch_ru: "Профессия AI-разработчик со скидкой 50%"
+    keywords: [курс, обучение, профессия, изучить, разработчик, специалист, начинающий]
+
+  - id: netology_ai
+    enabled: false
+    name: "Нетология"
+    url: "https://netology.ru/?utm_source=YOUR_REF"
+    signup_url: "https://www.admitad.com → Нетология"
+    pitch_ru: "Курсы по машинному обучению и Data Science"
+    keywords: [машинное обучение, data science, нейросет, ml, обучение]
+
+  - id: yandex_practicum
+    enabled: false
+    name: "Яндекс Практикум"
+    url: "https://practicum.yandex.ru/?ref=YOUR_REF"
+    signup_url: "https://practicum.yandex.ru/partners"
+    pitch_ru: "Бесплатный вводный курс по AI"
+    keywords: [практикум, яндекс, курс, разработчик, программист]
+
+  # ─── ★★ TIER 2: VPN (нужен для AI-сервисов из РФ) ──────────────
+  # Высокая релевантность: каждый кто хочет ChatGPT/Claude → нужен VPN.
+  - id: vpn_admitad
+    enabled: false
+    name: "VPN для AI"
+    url: "https://ad.admitad.com/g/VPN_REF/"
+    signup_url: "https://www.admitad.com → VPN-офферы (AdGuardVPN, HiddifyVPN)"
+    pitch_ru: "VPN для доступа к ChatGPT и Claude из РФ"
+    keywords: [vpn, доступ, заблокирован, openai, обход, америк]
+
+  # ─── ★★ TIER 2: Хостинг для AI-проектов ──────────────────────
+  - id: beget
+    enabled: false
+    name: "Beget"
+    url: "https://beget.com/p/YOUR_REF"
+    signup_url: "https://beget.com/ru/affiliate"
+    pitch_ru: "Хостинг для AI-ботов (есть Python+GPU)"
+    keywords: [хостинг, сервер, python, бот, deploy, vps]
+
+  - id: timeweb_cloud
+    enabled: false
+    name: "Timeweb Cloud"
+    url: "https://timeweb.cloud/?ref=YOUR_REF"
+    signup_url: "https://timeweb.cloud/affiliate"
+    pitch_ru: "Облачный сервер с GPU для нейросетей"
+    keywords: [gpu, сервер, облак, нейросет, обучение модели, cloud]
+
+  # ─── ★ TIER 3: AI-инструменты (для нишевых видео) ────────────
+  - id: midjourney_reseller
+    enabled: false
+    name: "Midjourney через Telegram"
+    url: "https://t.me/MIDJOURNEY_BOT?start=YOUR_REF"
+    signup_url: "Telegram-реселлеры Midjourney с RU-оплатой"
+    pitch_ru: "Midjourney с оплатой картой РФ"
+    keywords: [midjourney, генерация изображени, рисует, картинк, dalle]
+
+  - id: cursor
+    enabled: false
+    name: "Cursor"
+    url: "https://cursor.com/?ref=YOUR_REF"
+    signup_url: "https://cursor.com/settings → Referrals (нужна оплата от тебя)"
+    pitch_ru: "AI-редактор кода со встроенным Claude"
+    keywords: [cursor, vs code, vscode, ide, редактор, кодинг, программирован]
+
+  - id: replit
+    enabled: false
+    name: "Replit"
+    url: "https://replit.com/refer/YOUR_REF"
+    signup_url: "https://replit.com/site/teams → Refer"
+    pitch_ru: "AI-агенты для кодинга в облаке"
+    keywords: [replit, agent, агент, deploy, программирован]
+
+  # ─── ★★★ TIER 1: TELEGRAM-КАНАЛ (САМОЕ ВАЖНОЕ) ────────────────
+  # Это не affiliate в классическом смысле — это твой funnel.
+  # Зрители Shorts → твой TG канал → твой продукт / партнёрки в TG.
+  # Включи В ПЕРВУЮ ОЧЕРЕДЬ, ещё до настройки других ссылок.
+  - id: own_telegram
+    enabled: false   # ВКЛЮЧИ как только создашь TG канал и впиши URL
+    name: "Telegram канал"
+    url: "https://t.me/YOUR_CHANNEL_NAME"
+    signup_url: "Создай канал в Telegram, замени YOUR_CHANNEL_NAME выше"
+    pitch_ru: "Подписывайся: разборы AI-инструментов, промпты, гайды"
+    keywords: []   # пустой — будет подмешиваться в каждое видео как fallback

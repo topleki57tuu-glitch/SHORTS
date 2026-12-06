@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781102420,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 35.43,
+    "video_duration_s": 35.46,
+    "karaoke_coverage": 0.998,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a graph which does not relate to AI threats or local model launches",
+      "frame 2 shows a person coding but does not visually represent local AI model execution",
+      "frame 3 features a man writing but does not connect to the topic of AI privacy or control",
+      "frame 4 shows a camera, which is unrelated to the discussion of AI safety and control"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

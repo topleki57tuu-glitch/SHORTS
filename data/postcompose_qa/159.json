@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780385725,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 38.84,
+    "video_duration_s": 40.75,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 introduces the topic but does not visually represent mechanical constructions or software",
+      "frame 2 is abstract and does not relate to the narration about robots or navigation",
+      "frame 3 shows a phone and a globe, which does not directly illustrate the concept of robot navigation or physical constructs",
+      "frame 4 is a generic outro and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 introduces the topic but does not visually represent mechanical constructions or software; frame 2 is abstract and does not relate to the narration about robots or navigation; frame 3 shows a phone and a globe, which does not directly illustrate the concept of robot navigation or physical constructs",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 introduces the topic but does not visually represent mechanical constructions or software",
+            "frame 2 is abstract and does not relate to the narration about robots or navigation",
+            "frame 3 shows a phone and a globe, which does not directly illustrate the concept of robot navigation or physical constructs",
+            "frame 4 is a generic outro and does not connect to the content of the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

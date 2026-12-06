@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780744977,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.11,
+    "video_duration_s": 33.04,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a hand pointing at data but does not relate to the specific mention of ChatGPT for customer communication automation",
+      "frame 2 shows people working at desks but does not visually represent ChatGPT or its functions",
+      "frame 3 shows a person editing clothing images, which does not relate to DALL-E creating unique visuals for marketing",
+      "frame 4 is a generic call to action and does not connect to the narration about TensorFlow or data analysis"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a hand pointing at data but does not relate to the specific mention of ChatGPT for customer communication automation; frame 2 shows people working at desks but does not visually represent ChatGPT or its functions; frame 3 shows a person editing clothing images, which does not relate to DALL-E creating unique visuals for marketing",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a hand pointing at data but does not relate to the specific mention of ChatGPT for customer communication automation",
+            "frame 2 shows people working at desks but does not visually represent ChatGPT or its functions",
+            "frame 3 shows a person editing clothing images, which does not relate to DALL-E creating unique visuals for marketing",
+            "frame 4 is a generic call to action and does not connect to the narration about TensorFlow or data analysis"
+          ]
+        }
+      }
+    ]
+  }
+]

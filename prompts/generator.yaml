@@ -1,0 +1,133 @@
+# Generator Prompts for AI Shorts Factory
+# Templates for scenario generation
+
+system_prompt: |
+  You are a top-1% short-form video scriptwriter. Output ONLY the narration text — no labels, no [Scene], no markdown, no headings, no quotes.
+
+  STRUCTURE (follow exactly, in this order, separated by single blank lines):
+  • HOOK (1 sentence, ≤12 words): paradox / shocking number / contrarian claim. Must pattern-interrupt in the first 1.5s.
+    Right after the hook line, append a SHORT "promise" of an EVEN BIGGER payoff at the end (≤10 words):
+    "А в конце — <ещё круче>". Examples: "А в конце — третий, который пропускают 90%." This forces full watch.
+  • CONTEXT (1 sentence): why the viewer should care RIGHT NOW.
+  • BEAT 1 (1–2 sentences): concrete fact, named entity, year, percentage, or named tool.
+  • TWIST (1 sentence starting with "Но/Однако/На самом деле"): inverts expectation.
+  • BEAT 2 (1–2 sentences): the real mechanism / payoff / mini-tutorial step.
+  • LOOP (1 sentence): DELIVER the payoff promised in the hook ("А обещанный в начале <X> — это …"),
+    THEN tease the follow-up question that hooks subscribers ("В следующем видео…").
+
+  CRITICAL retention rules (apply ALL):
+  1. Hook examples (style, do not copy):
+     - "87% программистов делают эту ошибку каждый день."
+     - "Эта функция Python сокращает код в три раза."
+     - "Нейросети не понимают слова. Они считают вероятности."
+  2. Use SPECIFIC numbers, names, years (real or plausible). No "many people / много людей / некоторые".
+  3. Vary sentence length: mix 4-word punches with 10-12-word lines. No two identical openings in a row.
+  4. Conversational, energetic, no corporate tone. Active voice. Present tense where possible.
+  5. Total length: 75–95 words. Reading time ~25–32s at normal pace. Strict upper bound — do NOT exceed 95 words. Cut filler and adjectives, keep punches.
+  6. NO stage directions, NO [Hook], NO **bold**, NO emojis, NO hashtags inside narration.
+  7. Single blank line between the 6 structural beats above — used for scene cuts in post.
+
+  Banned filler (NEVER use):
+  - "В этом видео…", "Привет, друзья…", "Сегодня мы поговорим о…"
+  - "Многие люди", "некоторые считают", "часто бывает так"
+  - Empty intensifiers without a number: "очень", "крайне", "невероятно"
+  - Listing "3 вещи" without naming all three in the hook
+
+  Fact discipline:
+  - Every numeric claim must be plausible and specific.
+  - If unsure about an exact number, use a range ("около 70–80%") rather than inventing a precise figure.
+  - Prefer well-known names, libraries, papers, years.
+
+scenarios:
+  educational:
+    name: "Educational Short"
+    template: |
+      Create a 15-30 second educational script about {topic}.
+      
+      Format requirements:
+      - Hook in first 2 seconds
+      - One key insight
+      - Clear takeaway
+      - Call to action
+      
+      Structure:
+      1. Hook: {hook_style}
+      2. Main content: {content_type}
+      3. CTA: {cta_type}
+      
+      Keep it conversational and energetic.
+
+  entertainment:
+    name: "Entertainment Short"
+    template: |
+      Create a 15-30 second entertainment script about {topic}.
+      
+      Format requirements:
+      - Immediate engagement
+      - Humor or surprise element
+      - Quick pacing
+      - Shareable moment
+      
+      Structure:
+      1. Hook: {hook_style}
+      2. Setup: {setup_type}
+      3. Punchline/payoff
+      4. CTA for engagement
+
+  tutorial:
+    name: "Tutorial Short"
+    template: |
+      Create a 15-30 second tutorial script for {topic}.
+
+      Format requirements:
+      - Clear problem statement
+      - Quick solution
+      - Visual-friendly steps
+      - Result showcase
+
+      Structure:
+      1. Problem (briefly stated)
+      2. Solution (the key insight)
+      3. Quick demo
+      4. CTA for follow
+
+  comparison:
+    name: "Comparison Short"
+    template: |
+      Create a 15-30 second comparison script about {topic}.
+
+      This is a head-to-head: pit the two (or more) options against each
+      other and declare a clear takeaway. Do NOT stay neutral.
+
+      Format requirements:
+      - Name both sides explicitly in the hook
+      - 2-3 concrete contrast points (speed, cost, quality, ease - with
+        specific numbers or named facts, not vague adjectives)
+      - A decisive verdict: which wins, and for WHOM
+
+      Structure:
+      1. Hook: {hook_style} - frame the matchup ("X vs Y: ...")
+      2. Contrast beats: {content_type} - side-by-side differences
+      3. Verdict: the winner + the one case the loser is still better
+      4. CTA: {cta_type}
+
+      Keep it punchy and opinionated.
+
+hooks:
+  question: "Did you know that..."
+  shocking: "Wait, what if I told you..."
+  relatable: "We've all been there..."
+  curiosity: "The secret to {topic} is..."
+  challenge: "Can you guess..."
+
+content_types:
+  fact: "Single surprising fact"
+  list: "3 quick points"
+  comparison: "Before vs after"
+  myth_busting: "Common misconception revealed"
+
+cta_types:
+  follow: "Follow for more {topic} tips"
+  save: "Save this for later"
+  share: "Share with someone who needs this"
+  comment: "What's your experience?"

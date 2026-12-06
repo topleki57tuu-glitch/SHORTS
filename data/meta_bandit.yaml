@@ -1,0 +1,169 @@
+last_weights:
+  alpha:
+    a: 0.4
+  beta:
+    b: 1.0
+  gamma:
+    c: 0.5
+  delta:
+    d: 0.7
+  cta:
+    save_share: 0.0
+    sub_daily: 0.018
+    sub_smart: 0.002
+    sub_part2: 0.007
+    comm_share_case: 0.003
+    comm_disagree: 0.003
+    sub_miss: 0.0
+    share_team: 0.005
+    share_friend: 0.008
+    save_later: 0.0
+    comm_opinion: 0.002
+  viral_template:
+    pov_protagonist: 0.615
+    nobody_talks_about: 0.622
+    did_you_know: 0.552
+    i_was_wrong: 0.65
+    wait_for_it: 0.679
+    contrarian_claim: 0.545
+    stop_scrolling: 0.523
+    things_only_x_notice: 0.68
+    outdated_in_year: 0.41
+    stop_doing_x: 0.468
+    lifehack: 0.687
+    checklist: 0.808
+    youre_doing_it_wrong: 0.377
+  hook_formula:
+    named_entity: 0.342
+    personal_fail: 0.582
+    time_bomb: 0.698
+    quiz_pick: 0.744
+    wait_what: 0.512
+    shock_stat: 0.719
+    secret_cost: 0.324
+    math_check: 0.774
+    forbidden_trick: 0.397
+    everyone_wrong: 0.496
+    promise_payoff: 0.636
+    youre_in_year: 0.463
+  transition:
+    cut: 0.574
+  ken_burns:
+    pan_right: 0.537
+    zoom_out_center: 0.632
+    pan_left: 0.647
+    ken_burns_diagonal: 0.615
+    pan_up: 0.509
+    zoom_in_center: 0.473
+  title: {}
+  music:
+    avigeiaavetian_hologram_signal_synthwave.mp3: 0.455015
+    joyinsound_free_corporate_background_music.mp3: 0.8260857142857142
+    paulyudin_cinematic_trailer_cinematic_trailer.mp3: 1.0
+    the_mountain_cinematic.mp3: 0.7750333333333334
+    nastelbom_epic_cinematic.mp3: 0.9892
+    absolutesound_corporate_music_background.mp3: 1.0
+    joyinsound_corporate_background_music_quiet_progress.mp3: 0.74512
+    absolutesound_corporate_music_2.mp3: 0.48685
+    dragon_studio_whoosh_cinematic.mp3: 0.868825
+    penguinmusic-dreamy-cinematic-slideshow-179831.mp3: 0.60465
+    breakzstudios-corporate-tech-cinematic-uplifting-shinning-short-version-184726.mp3: 0.9934499999999999
+    lightbeatsmusic-joyful-rhythm-walk-funk-513936.mp3: 0.441
+    prettyjohn1_workout.mp3: 0.30215
+    prettyjohn1_future_bass.mp3: 0.28585
+    freemusiclab_charming_phonk_i_free_background_music_i_free_m.mp3: 0.3247
+    prettyjohn1-sport-hip-hop-trap-520387.mp3: 0.39625
+    prettyjohn1_retro_funk.mp3: 0.36095
+  broll:
+    python programming code: 0.684
+    subscribe to channel: 0.865
+    programmer debugging code: 0.481
+    programmer coding: 0.974
+    team collaboration: 0.787
+    data processing: 0.872
+    data analysis: 0.666
+    programmer coding on laptop: 0.404
+    subscribe to channel notification screen: 0.489
+    developer team meeting: 0.349
+    data analysis dashboard: 0.382
+    data visualization screen: 0.3
+    subscribe to tech channel screen: 0.389
+    team collaboration meeting screen: 0.365
+    developer coding on laptop: 0.399
+    developer team collaboration: 0.363
+    software development team meeting screen: 0.419
+    data analysis on laptop: 0.554
+    data processing dashboard: 0.342
+    programmer debugging sql code: 0.44
+    database optimization dashboard: 0.586
+    database index analysis dashboard: 0.232
+    data caching visualization screen: 0.483
+    data analysis on screen: 0.415
+    subscribe to channel screen: 0.3
+    memory optimization dashboard: 0.442
+    ai assistant on screen: 0.268
+    ai productivity dashboard: 0.303
+    user behavior prediction screen: 0.218
+  visual_hook:
+    slide_in_text: 0.538
+    zoom_pulse: 0.683
+    static_pop: 0.633
+    flash_invert: 0.613
+    split_diag: 0.495
+  comment_bait:
+    agree_disagree: 0.0
+    challenge_try: 0.0
+    more_examples: 0.0
+    question_use: 0.0
+    rate_1_to_10: 0.0
+    vote_two: 0.0
+  hook_length:
+    '15': 0.1
+    '18': 0.7081
+    '22': 0.1608
+    '26': 1.0
+    '32': 0.165
+  overlays:
+    quiz_card.on: 0.655
+    quiz_card.off: 0.345
+    audio_waveform.on: 0.2
+    audio_waveform.off: 0.8
+    neon_glow.on: 0.398
+    neon_glow.off: 0.602
+    split_screen.on: 0.358
+    split_screen.off: 0.642
+last_movement:
+  alpha: 0.0
+  beta: 0.0
+  gamma: 0.0
+  delta: 0.0
+  cta: 0.0
+  viral_template: 0.0
+  hook_formula: 0.0
+  transition: 0.0
+  ken_burns: 0.0
+  title: 0.0
+  music: 0.0
+  broll: 0.0
+  visual_hook: 0.0
+  comment_bait: 0.0
+  hook_length: 0.0
+  overlays: 0.0
+epsilons:
+  alpha: 0.0501
+  beta: 0.1651
+  gamma: 0.1651
+  delta: 0.1651
+  cta: 0.0501
+  viral_template: 0.1623
+  hook_formula: 0.1339
+  transition: 0.0501
+  ken_burns: 0.1266
+  title: 0.0501
+  music: 0.1687
+  broll: 0.1421
+  visual_hook: 0.1141
+  comment_bait: 0.0501
+  hook_length: 0.1113
+  overlays: 0.1266
+last_updated_at: '2026-12-06T11:12:47.253722+00:00'

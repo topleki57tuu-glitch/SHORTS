@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1780219060,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 29.96,
+    "video_duration_s": 31.88,
+    "karaoke_coverage": 0.995,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a person working on a laptop while discussing system delays, but lacks visual emphasis on productivity loss",
+      "frame 2 shows a phone with notifications, which does not directly relate to the discussion of conversion rates",
+      "frame 3 features a woman thinking, which does not visually connect to the statistics about user behavior",
+      "frame 4 is an unrelated call to action and does not match the narration content"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

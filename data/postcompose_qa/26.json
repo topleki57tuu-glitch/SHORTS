@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1781092326,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 36.27,
+    "video_duration_s": 36.29,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a squirrel while narrator talks about writing code",
+      "frame 2 shows a person coding but does not illustrate algorithm complexity",
+      "frame 3 is abstract visuals that do not relate to program performance",
+      "frame 4 shows a meeting scene unrelated to the topic of algorithm optimization"
+    ],
+    "vlm_cost_usd": 0.00179,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a squirrel while narrator talks about writing code; frame 2 shows a person coding but does not illustrate algorithm complexity; frame 3 is abstract visuals that do not relate to program performance",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a squirrel while narrator talks about writing code",
+            "frame 2 shows a person coding but does not illustrate algorithm complexity",
+            "frame 3 is abstract visuals that do not relate to program performance",
+            "frame 4 shows a meeting scene unrelated to the topic of algorithm optimization"
+          ]
+        }
+      }
+    ]
+  }
+]

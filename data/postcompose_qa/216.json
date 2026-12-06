@@ -1,0 +1,53 @@
+[
+  {
+    "ts": 1781103488,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.58,
+    "video_duration_s": 39.59,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a man working on a laptop but does not clearly relate to the topic of AI threats",
+      "frame 2 is abstract and does not connect to the narration about data control or AI errors",
+      "frame 3 shows a woman reviewing results but lacks a direct link to checking AI system outputs",
+      "frame 4 focuses on a hand and a pen, which does not visually represent subscribing for more tips"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  },
+  {
+    "ts": 1781104672,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.58,
+    "video_duration_s": 39.59,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.6,
+    "vlm_issues": [
+      "frame 1 shows a security expert but does not directly relate to AI threats mentioned in the narration",
+      "frame 2 depicts a person writing but does not connect to the topic of data control or AI errors",
+      "frame 3 shows a group of people posing for a photo, which does not align with checking AI results",
+      "frame 4 focuses on a person working on a laptop but lacks a clear connection to the call to action about subscribing for more tips"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  },
+  {
+    "ts": 1781105852,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 39.58,
+    "video_duration_s": 39.59,
+    "karaoke_coverage": 1.0,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person with a notebook while narrator discusses security experts, lacking direct visual context for AI threats",
+      "frame 2 is abstract and does not relate to the specific content about data control or AI issues",
+      "frame 3 shows a group of people but does not clearly illustrate the checking of AI results as mentioned in the narration",
+      "frame 4 features a phone with unclear relevance to the call to action about subscribing for practical tips"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

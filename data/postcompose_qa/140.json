@@ -1,0 +1,35 @@
+[
+  {
+    "ts": 1780050179,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 31.77,
+    "video_duration_s": 33.71,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.4,
+    "vlm_issues": [
+      "frame 1 shows a camera and laptop but does not visually support the claim about Canva being faster than Photoshop",
+      "frame 2 shows a phone with a Bitcoin graph, which is unrelated to the discussion about earthquakes",
+      "frame 3 shows a computer screen with design software but does not illustrate the AI prediction of earthquakes",
+      "frame 4 is a generic outro and does not relate to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": [
+      {
+        "kind": "vlm_mismatch",
+        "severity": "warning",
+        "detail": "VLM score 0.40 indicates weak script-visual match: frame 1 shows a camera and laptop but does not visually support the claim about Canva being faster than Photoshop; frame 2 shows a phone with a Bitcoin graph, which is unrelated to the discussion about earthquakes; frame 3 shows a computer screen with design software but does not illustrate the AI prediction of earthquakes",
+        "recoverable": false,
+        "metadata": {
+          "score": 0.4,
+          "issues": [
+            "frame 1 shows a camera and laptop but does not visually support the claim about Canva being faster than Photoshop",
+            "frame 2 shows a phone with a Bitcoin graph, which is unrelated to the discussion about earthquakes",
+            "frame 3 shows a computer screen with design software but does not illustrate the AI prediction of earthquakes",
+            "frame 4 is a generic outro and does not relate to the content of the narration"
+          ]
+        }
+      }
+    ]
+  }
+]

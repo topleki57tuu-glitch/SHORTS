@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781094172,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 42.12,
+    "video_duration_s": 42.13,
+    "karaoke_coverage": 0.997,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person coding but does not relate to the time spent watching series mentioned in the narration",
+      "frame 2 shows a car interior and does not match the discussion about the `enumerate()` function",
+      "frame 3 shows coding but does not clearly illustrate the use of `enumerate()` as described",
+      "frame 4 is a generic call to action and does not connect to the content of the narration"
+    ],
+    "vlm_cost_usd": 0.00181,
+    "anomalies": []
+  }
+]

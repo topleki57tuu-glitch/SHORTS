@@ -1,0 +1,19 @@
+[
+  {
+    "ts": 1781098852,
+    "ok": true,
+    "action": "pass",
+    "audio_duration_s": 37.34,
+    "video_duration_s": 37.38,
+    "karaoke_coverage": 0.996,
+    "vlm_score": 0.5,
+    "vlm_issues": [
+      "frame 1 shows a person with a headset but does not relate to AI-agent or scheduling",
+      "frame 2 shows a calendar but lacks context of AI-agent planning meetings",
+      "frame 3 shows a car interior and rain, which is unrelated to the topic",
+      "frame 4 shows a smartwatch and a call to subscribe, but does not connect to productivity or AI-agent"
+    ],
+    "vlm_cost_usd": 0.0018,
+    "anomalies": []
+  }
+]

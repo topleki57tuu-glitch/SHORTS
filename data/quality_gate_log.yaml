@@ -1,0 +1,70 @@
+rejections:
+- ts: 1779084441
+  video_id: 78
+  reason: audio clipping (peak=-0.4dBFS)
+  path: C:\Users\armen\Desktop\SHORTS\output\videos\video_78.mp4
+- ts: 1779427084
+  video_id: 100
+  reason: ffmpeg cannot read duration (corrupt/incomplete encode)
+  path: output\videos\video_100.mp4
+- ts: 1779606095
+  video_id: 108
+  reason: ffmpeg cannot read duration (corrupt/incomplete encode)
+  path: output\videos\video_108.mp4
+- ts: 1779732005
+  video_id: 117
+  reason: audio clipping (peak=-0.5dBFS)
+  path: C:\Users\armen\Desktop\SHORTS\output\videos\video_117.mp4
+- ts: 1779771605
+  video_id: 118
+  reason: audio clipping (peak=-0.4dBFS)
+  path: C:\Users\armen\Desktop\SHORTS\output\videos\video_118.mp4
+- ts: 1779772085
+  video_id: 119
+  reason: audio true-peak clipping (true_peak=0.2dBTP, max -0.5)
+  path: C:\Users\armen\Desktop\SHORTS\output\videos\video_119.mp4
+- ts: 1779860667
+  video_id: 119
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4
+- ts: 1779860668
+  video_id: 118
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4
+- ts: 1779860669
+  video_id: 117
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4
+- ts: 1781100703
+  video_id: 108
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\108\video_108.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\108\video_108.mp4
+- ts: 1781100708
+  video_id: 117
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4
+- ts: 1781100708
+  video_id: 117
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4
+- ts: 1781100708
+  video_id: 118
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4
+- ts: 1781100713
+  video_id: 119
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4
+- ts: 1781100713
+  video_id: 119
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\119\video_119.mp4
+- ts: 1781100713
+  video_id: 118
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\118\video_118.mp4
+- ts: 1781100718
+  video_id: 117
+  reason: 'file not found: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4'
+  path: C:\Users\armen\Desktop\SHORTS\output\quarantine\117\video_117.mp4
+passes: 192
